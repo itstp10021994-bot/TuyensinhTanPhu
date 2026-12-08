@@ -567,15 +567,12 @@ def filters() -> pd.DataFrame:
     elif lop != "Tất cả":
         view = view[view["LopHoc"] == lop]
     if q.strip():
-        ql = q.strip().lower()
-        mask = pd.Series(False, index=view.index)
-        for col in ("HoTen", "MaHocSinh", "TenCha", "TenMe", "NguoiGiamHo", "KhanCap_Ten"):
-            mask |= view[col].str.lower().str.contains(ql, regex=False)
-        phone = services.phone_query(q)
-        if phone:
-            for col in ("DienThoaiSLL", "DienThoaiBo", "DienThoaiMe", "DienThoaiNGH"):
-                mask |= view[col].map(services.normalize_phone).str.contains(phone, regex=False)
-        view = view[mask]
+        view, chinh_xac = services.tim_ho_so(
+            view, q, ("HoTen", "TenCha", "TenMe", "NguoiGiamHo", "KhanCap_Ten"), ("MaHocSinh",),
+            ("DienThoaiSLL", "DienThoaiBo", "DienThoaiMe", "DienThoaiNGH"))
+        if not chinh_xac:
+            st.caption(f"Không có tên nào đúng “{q.strip()}” — đang hiện {len(view)} kết quả "
+                       "gần giống. Kiểm tra lại dấu / chính tả.")
     S["_nh_filter"] = (khoi, lop, tt, q)
     return view.sort_values(["LopHoc", "HoTen"]).reset_index(drop=True)
 
@@ -939,6 +936,10 @@ def render_page():
                              eyebrow="Tuyển sinh")
     view_all = nh
     # Việc ít dùng gom vào "Công cụ"; nút chính để riêng
+    so_dang_hoc = int((~nh["TinhTrangHS"].isin(["Rút hồ sơ", "Không học tiếp"])).sum())
+    actions.html(f'<div class="tp-dang-hoc" title="Học sinh đang học năm {escape(nam_hoc)} '
+                 f'(không tính rút hồ sơ / không học tiếp)"><span>Đang học</span>'
+                 f'<b>{so_dang_hoc:,}</b></div>'.replace(",", "."), width="content")
     cong_cu = actions.popover("Công cụ", icon=":material/construction:")
     export_slot = cong_cu.container()
     tk = S.get("tk")

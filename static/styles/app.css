@@ -286,3 +286,9 @@ section[data-testid="stSidebar"] {border-right: 1px solid var(--border);}
 [data-testid="stPopoverBody"] .stButton button {min-height: 2.15rem; padding-top: .2rem;
   padding-bottom: .2rem;}
 [data-testid="stPopoverBody"] hr {margin: .25rem 0 !important;}
+/* Hồ sơ nhập học: số học sinh đang học cạnh nút Công cụ */
+.tp-dang-hoc {display: flex; align-items: baseline; gap: .45rem; padding: .38rem .85rem;
+  border-radius: .55rem; border: 1px solid var(--border, rgba(128,128,128,.25));
+  background: var(--surface, transparent); white-space: nowrap;}
+.tp-dang-hoc span {font-size: var(--fs-small); color: var(--text-2);}
+.tp-dang-hoc b {font-size: 1.15rem; font-weight: 700; color: var(--primary);}

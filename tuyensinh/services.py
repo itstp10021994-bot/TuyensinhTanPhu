@@ -34,6 +34,44 @@ def phone_query(q: str) -> str:
     return normalize_phone(q) if q and re.fullmatch(r"[\d\s+().-]+", q) else ""
 
 
+def _chuan_ten(s) -> str:
+    """Chữ thường, chuẩn Unicode (NFC), gộp khoảng trắng — giữ nguyên dấu tiếng Việt."""
+    import unicodedata
+    return " ".join(unicodedata.normalize("NFC", str(s or "")).lower().split())
+
+
+def tim_ho_so(df: pd.DataFrame, q: str, cot_ten: tuple, cot_ma: tuple = (),
+              cot_sdt: tuple = ()) -> tuple[pd.DataFrame, bool]:
+    """Tìm chính xác: gõ đủ họ tên (≥ 2 chữ) -> đúng họ tên đó ("lê thiên an" không ra
+    "Lê Thiên Anh" / "Lê Thiên Ân"); gõ một chữ -> tên có đúng chữ đó; mã -> đúng mã; SĐT ->
+    chứa dãy số. Không có kết quả chính xác -> trả kết quả gần đúng (chứa chuỗi), cờ False."""
+    qn = _chuan_ten(q)
+    if not qn or df.empty:
+        return df, True
+    phone = phone_query(q)
+    mask = pd.Series(False, index=df.index)
+    if phone:
+        for c in cot_sdt:
+            if c in df:
+                mask |= df[c].map(normalize_phone).str.contains(phone, regex=False)
+        return df[mask], True
+    nhieu_chu = " " in qn
+    for c in cot_ten:
+        if c in df:
+            ten = df[c].map(_chuan_ten)
+            mask |= (ten == qn) if nhieu_chu else ten.map(lambda t: qn in t.split())
+    for c in cot_ma:
+        if c in df:
+            mask |= df[c].map(_chuan_ten) == qn
+    if mask.any():
+        return df[mask], True
+    gan = pd.Series(False, index=df.index)
+    for c in (*cot_ten, *cot_ma):
+        if c in df:
+            gan |= df[c].map(_chuan_ten).str.contains(qn, regex=False)
+    return df[gan], False
+
+
 def validate(ld: ListDef, data: dict) -> list[str]:
     errors = []
     for f in ld.fields:

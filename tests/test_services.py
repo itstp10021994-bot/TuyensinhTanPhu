@@ -321,3 +321,24 @@ def test_ho_so_can_bo_sung_va_da_thu_du():
     # chưa chọn tình trạng (dữ liệu cũ): còn thiếu = danh mục khối chưa nộp
     t = services.ghi_ho_so(None, {"Giấy khai sinh": "Bản sao"})
     assert len(services.tien_do_giay_to({**rec, "HoSoDaNop": t})[2]) == len(can) - 1
+
+
+def test_tim_ho_so_chinh_xac():
+    import pandas as pd
+    from tuyensinh.services import tim_ho_so
+    df = pd.DataFrame({"HoTen": ["Lê Thiên An", "Lê Thiên Anh", "Lê Thiên Ân", "Nguyễn Văn An",
+                                 "Trần  Lê Thiên An"],
+                       "MaHocSinh": ["HS01", "HS02", "HS03", "HS04", "HS05"],
+                       "DienThoaiSLL": ["0901234567", "", "", "", "0907777777"]})
+    ten = ("HoTen",)
+
+    def ra(q):
+        v, ok = tim_ho_so(df, q, ten, ("MaHocSinh",), ("DienThoaiSLL",))
+        return v["HoTen"].tolist(), ok
+    assert ra("lê thiên an") == (["Lê Thiên An"], True)
+    assert ra("  LÊ  THIÊN  AN ") == (["Lê Thiên An"], True)
+    assert ra("an") == (["Lê Thiên An", "Nguyễn Văn An", "Trần  Lê Thiên An"], True)
+    assert ra("hs03") == (["Lê Thiên Ân"], True)
+    assert ra("0901 234") == (["Lê Thiên An"], True)
+    # không có tên đúng: hiện gần giống, báo cờ False
+    assert ra("thiên a") == (["Lê Thiên An", "Lê Thiên Anh", "Trần  Lê Thiên An"], False)
