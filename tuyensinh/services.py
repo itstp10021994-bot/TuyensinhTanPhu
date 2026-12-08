@@ -627,7 +627,8 @@ def ghi_ho_so(ngay: date | None, docs: dict[str, str], bo_sung: list[str] | None
     return "\n".join(lines)
 
 
-def rut_ho_so_nhap_hoc(storage: Storage, rec: dict, ly_do: str, nguoi: str = "") -> dict:
+def rut_ho_so_nhap_hoc(storage: Storage, rec: dict, ly_do: str, nguoi: str = "",
+                       luu_tru: bool = True) -> dict:
     """Rút hồ sơ sau khi đã nhập học: đánh dấu hồ sơ và chuyển Data tuyển sinh sang Rút hồ sơ."""
     note = f"{date.today():%d/%m/%Y} rút hồ sơ" + (f" ({nguoi})" if nguoi else "") + \
         (f": {ly_do}" if ly_do else "")
@@ -640,8 +641,9 @@ def rut_ho_so_nhap_hoc(storage: Storage, rec: dict, ly_do: str, nguoi: str = "")
     else:
         ts = None
     _bo_khoi_phong(storage, rec["id"])  # rút hồ sơ: không còn ở phòng nội trú
-    _luu_tru_an_toan(storage, ts=ts, nh=rec, ly_do=ly_do or "", nguoi=nguoi,
-                     buoc="Sau nhập học")
+    if luu_tru:
+        _luu_tru_an_toan(storage, ts=ts, nh=rec, ly_do=ly_do or "", nguoi=nguoi,
+                         buoc="Sau nhập học")
     return out
 
 
@@ -783,18 +785,45 @@ def rut_chua_luu_tru(ts_items: list[dict], nh_items: list[dict],
     return out
 
 
-def danh_dau_rut(nh: pd.DataFrame, ts: pd.DataFrame) -> pd.DataFrame:
-    """Hồ sơ nhập học có liên hệ Data tuyển sinh đã "Rút hồ sơ" -> tình trạng "Rút hồ sơ"
-    (một cách đếm chung cho Hồ sơ nhập học, Tổng quan, Báo cáo, Nội trú)."""
-    if nh.empty or ts.empty or "TuyenSinhID" not in nh:
-        return nh
-    rut = set(ts.loc[ts["TrangThai"] == "Rút hồ sơ", "id"].astype(str))
-    m = nh["TuyenSinhID"].astype(str).isin(rut) & (nh["TinhTrangHS"] != "Rút hồ sơ")
-    if not m.any():
-        return nh
-    nh = nh.copy()
-    nh.loc[m, "TinhTrangHS"] = "Rút hồ sơ"
-    return nh
+NGHI_HOC = ("Rút hồ sơ", "Không học tiếp")
+
+
+def lech_tinh_trang(nh_items: list[dict], ts_items: list[dict], nam_hoc: str) -> list[dict]:
+    """Hồ sơ nhập học đang học (theo Tình trạng hồ sơ của Data_NhapHoc) nhưng liên hệ Data tuyển
+    sinh liên kết lại ở bước Rút hồ sơ — hai list nói ngược nhau."""
+    ts = {str(t.get("id")): t for t in ts_items}
+    out = []
+    for r in nh_items:
+        if str(r.get("NamHoc") or "") != nam_hoc or (r.get("TinhTrangHS") or "") in NGHI_HOC:
+            continue
+        t = ts.get(str(r.get("TuyenSinhID") or ""))
+        if t is not None and t.get("TrangThai") == "Rút hồ sơ":
+            out.append({"nh": r, "ts": t})
+    return out
+
+
+def sua_lech_ve_nhap_hoc(storage: Storage, cap: list[dict], progress=None) -> int:
+    """Data_NhapHoc là chuẩn: đưa bước Data tuyển sinh về "Nhập học" (không đổi hồ sơ)."""
+    for i, c in enumerate(cap, 1):
+        storage.update_item(TUYEN_SINH.name, c["ts"]["id"], {"TrangThai": "Nhập học"})
+        if progress:
+            progress(i, len(cap))
+    return len(cap)
+
+
+def sua_lech_rut_ho_so(storage: Storage, cap: list[dict], nguoi: str = "", progress=None) -> int:
+    """Em đã rút thật: chuyển hồ sơ nhập học sang Rút hồ sơ (bỏ khỏi phòng, ghi lưu trữ)."""
+    try:  # em đã có dòng lưu trữ (rút ở Data tuyển sinh) thì không ghi trùng
+        da_luu = {str(r.get("TuyenSinhID")) for r in storage.list_items(RUT_HO_SO.name)}
+    except Exception:  # noqa: BLE001 — list lưu trữ chưa tạo
+        da_luu = set()
+    for i, c in enumerate(cap, 1):
+        _, _, ly_do = _tach_ghi_chu(c["ts"].get("GhiChu"))
+        rut_ho_so_nhap_hoc(storage, c["nh"], ly_do or "rút ở Data tuyển sinh", nguoi,
+                           luu_tru=str(c["ts"]["id"]) not in da_luu)
+        if progress:
+            progress(i, len(cap))
+    return len(cap)
 
 
 def nhap_hoc_df(storage: Storage, nam_hoc: str) -> pd.DataFrame:

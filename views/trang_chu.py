@@ -12,7 +12,7 @@ from tuyensinh.schema import KHOI, NHAP_HOC, TRANG_THAI, TUYEN_SINH
 
 nam_hoc = ui.nam_hoc()
 ts = ui.df(TUYEN_SINH, nam_hoc)
-nh = services.danh_dau_rut(ui.df(NHAP_HOC, nam_hoc), ui.df(TUYEN_SINH))
+nh = ui.df(NHAP_HOC, nam_hoc)
 NGHI = ("Rút hồ sơ", "Không học tiếp")
 H = 172  # chiều cao biểu đồ: hai hàng biểu đồ + hàng chỉ số vừa một màn hình
 
@@ -116,8 +116,7 @@ with st.container(key="tq"):
             BD.ve({"kind": "stack_cat", "data": s, "x": "Khối", "y": "Số HS",
                    "color": "Chế độ"}, height=H, gon=True, key="tq_siso")
     with d3, ui.section("Cần xử lý", "Việc đang chờ trong năm học"):
-        rut = set(ts.loc[ts["TrangThai"] == "Rút hồ sơ", "id"])
-        nh_live = nh[~nh["TuyenSinhID"].isin(rut)]
+        nh_live = nh[~nh["TinhTrangHS"].isin(NGHI)]
         thieu = int((services.completeness(nh_live) < 1).sum()) if len(nh_live) else 0
         cu = ngay_lh.dt.date < hom_nay - timedelta(days=14)
         tu_van_cu = int(((ts["TrangThai"] == "Tư vấn") & cu).sum())

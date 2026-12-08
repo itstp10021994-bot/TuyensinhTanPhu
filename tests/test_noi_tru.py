@@ -473,9 +473,29 @@ def test_rut_o_data_tuyen_sinh_cap_nhat_ho_so_nhap_hoc(st_):
     services.set_trang_thai(st_, t["id"], "Rút hồ sơ", "Chuyển trường")
     assert st_.get_item(NHAP_HOC.name, a["id"])["TinhTrangHS"] == "Rút hồ sơ"
     assert NT.hs_ids(st_.get_item(NOI_TRU_PHONG.name, p["id"])) == []
-    # dữ liệu cũ lệch (rút ở Data tuyển sinh, hồ sơ còn Học tiếp): đếm chung là Rút hồ sơ
-    nh = pd.DataFrame([{"id": "1", "TuyenSinhID": "9", "TinhTrangHS": "Học tiếp"},
-                       {"id": "2", "TuyenSinhID": "", "TinhTrangHS": "Học tiếp"}])
-    ts = pd.DataFrame([{"id": "9", "TrangThai": "Rút hồ sơ"}])
-    assert services.danh_dau_rut(nh, ts)["TinhTrangHS"].tolist() == ["Rút hồ sơ", "Học tiếp"]
-    assert nh["TinhTrangHS"].tolist() == ["Học tiếp", "Học tiếp"]  # không sửa bảng gốc
+
+
+def test_doi_chieu_lech_tinh_trang_va_sua(st_):
+    from tuyensinh import services
+    from tuyensinh.schema import NHAP_HOC, RUT_HO_SO, TUYEN_SINH
+    mk_ts = lambda ten, b: st_.create_item(TUYEN_SINH.name, {  # noqa: E731
+        "HoTenHS": ten, "TrangThai": b, "NamHoc": NAM, "GhiChu": "01/10/2026 rút hồ sơ: Ốm"})
+    mk_nh = lambda ten, t, tt: st_.create_item(NHAP_HOC.name, {  # noqa: E731
+        "HoTen": ten, "NamHoc": NAM, "TinhTrangHS": tt, "TuyenSinhID": str(t["id"])})
+    t1, t2, t3 = mk_ts("G", "Rút hồ sơ"), mk_ts("H", "Rút hồ sơ"), mk_ts("I", "Nhập học")
+    g, h = mk_nh("G", t1, "Học tiếp"), mk_nh("H", t2, "Đang đóng phí")
+    mk_nh("I", t3, "Học tiếp")
+    mk_nh("K", mk_ts("K", "Rút hồ sơ"), "Rút hồ sơ")  # khớp nhau: không lệch
+    lech = services.lech_tinh_trang(st_.list_items(NHAP_HOC.name),
+                                    st_.list_items(TUYEN_SINH.name), NAM)
+    assert sorted(c["nh"]["HoTen"] for c in lech) == ["G", "H"]
+    # G: Data_NhapHoc là chuẩn -> Data tuyển sinh về Nhập học; H: rút thật -> hồ sơ Rút hồ sơ
+    services.sua_lech_ve_nhap_hoc(st_, [c for c in lech if c["nh"]["HoTen"] == "G"])
+    services.sua_lech_rut_ho_so(st_, [c for c in lech if c["nh"]["HoTen"] == "H"], "Cô Q")
+    assert st_.get_item(TUYEN_SINH.name, t1["id"])["TrangThai"] == "Nhập học"
+    assert st_.get_item(NHAP_HOC.name, g["id"])["TinhTrangHS"] == "Học tiếp"
+    assert st_.get_item(NHAP_HOC.name, h["id"])["TinhTrangHS"] == "Rút hồ sơ"
+    (r,) = st_.list_items(RUT_HO_SO.name)
+    assert r["HoTen"] == "H" and r["LyDo"] == "Ốm"
+    assert services.lech_tinh_trang(st_.list_items(NHAP_HOC.name),
+                                    st_.list_items(TUYEN_SINH.name), NAM) == []

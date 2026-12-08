@@ -42,7 +42,6 @@ def _nh_frame() -> pd.DataFrame:
     df = ui.df(NHAP_HOC, nam_hoc)
     if df.empty:
         return df.assign(HoanThien=[], KhoiPH=[])
-    df = services.danh_dau_rut(df, ui.df(TUYEN_SINH))
     df["HoanThien"] = (services.completeness(df) * 100).round()
     df["KhoiPH"] = [f"{k}-{p}" if k and p else k or p for k, p in zip(df["Khoi"], df["PhanHe"])]
     return df
@@ -630,8 +629,6 @@ def load_record(item_id: str) -> tuple[dict | None, pd.DataFrame]:
         return None, hit
     rec = hit.iloc[0].to_dict()
     rec["KhoiPH"] = "-".join(x for x in (rec.get("Khoi"), rec.get("PhanHe")) if x)
-    if rec.get("TuyenSinhID") in rut:
-        rec["TinhTrangHS"] = "Rút hồ sơ"
     # Hồ sơ tạo trước khi có cột Trường cũ: lấy từ Data tuyển sinh (lưu khi bấm Lưu)
     src = ts[ts["id"] == rec.get("TuyenSinhID")]
     if len(src):
@@ -926,6 +923,40 @@ def doi_chieu_dialog():
             st.rerun()
 
 
+@ui.dialog("Đối chiếu với Data tuyển sinh", width="large")
+def lech_dialog():
+    lech = services.lech_tinh_trang(ui.records(NHAP_HOC), ui.records(TUYEN_SINH), nam_hoc)
+    if not lech:
+        st.success("Hồ sơ nhập học và Data tuyển sinh đã khớp nhau.", icon=":material/check:")
+        return
+    st.markdown("Hồ sơ nhập học ghi **đang học**, Data tuyển sinh ghi **Rút hồ sơ**. Chọn em "
+                "rồi bấm cách sửa.")
+    bang_l = pd.DataFrame([{
+        "id": str(c["nh"]["id"]), "Họ tên": c["nh"].get("HoTen") or "",
+        "Lớp": c["nh"].get("LopHoc") or "", "Tình trạng hồ sơ": c["nh"].get("TinhTrangHS") or "",
+        "Data tuyển sinh": "Rút hồ sơ",
+        "Ghi chú Data tuyển sinh": (str(c["ts"].get("GhiChu") or "").strip().splitlines()
+                                    or [""])[-1]} for c in lech])
+    chon = set(ui.bang_chon(bang_l, "lech_bang", {
+        "Ghi chú Data tuyển sinh": st.column_config.TextColumn(width="large")}))
+    cap = [c for c in lech if str(c["nh"]["id"]) in chon]
+    st.caption(f"Đã chọn **{len(cap)}**/{len(lech)} em (bấm ô đầu dòng để chọn; ô tiêu đề để "
+               "chọn tất cả).")
+    c1, c2 = st.columns(2)
+    if c1.button("Vẫn đang học → Data tuyển sinh về Nhập học", type="primary",
+                 icon=":material/school:", width="stretch", disabled=not cap,
+                 help="Giữ nguyên hồ sơ nhập học; sửa bước ở Data tuyển sinh thành Nhập học"):
+        if ui.mutate(services.sua_lech_ve_nhap_hoc, storage, cap,
+                     success=f"Đã đưa {len(cap)} em về Nhập học ở Data tuyển sinh") is not None:
+            st.rerun()
+    if c2.button("Đã rút thật → hồ sơ nhập học Rút hồ sơ", icon=":material/person_remove:",
+                 width="stretch", disabled=not cap,
+                 help="Đổi Tình trạng hồ sơ thành Rút hồ sơ, bỏ khỏi phòng nội trú, ghi lưu trữ"):
+        if ui.mutate(services.sua_lech_rut_ho_so, storage, cap, ui.current_user(),
+                     success=f"Đã chuyển {len(cap)} hồ sơ sang Rút hồ sơ") is not None:
+            st.rerun()
+
+
 @ui.dialog("Lưu trữ rút hồ sơ", width="large")
 def luu_tru_rut_dialog():
     ui_rut_ho_so.render(storage, key="nh_rut")
@@ -950,6 +981,9 @@ def render_page():
         if cong_cu.button("Đối chiếu danh sách hiện hữu", icon=":material/rule:", width="stretch",
                           help="So với file VEMIS học sinh đang học, xóa hồ sơ không còn học"):
             doi_chieu_dialog()
+    if cong_cu.button("Đối chiếu Data tuyển sinh", icon=":material/rule:", width="stretch",
+                      help="Tìm hồ sơ lệch tình trạng giữa Hồ sơ nhập học và Data tuyển sinh"):
+        lech_dialog()
     if cong_cu.button("Lưu trữ rút hồ sơ", icon=":material/inventory_2:", width="stretch",
                       help="Danh sách học sinh đã rút hồ sơ và lý do"):
         luu_tru_rut_dialog()
@@ -970,6 +1004,14 @@ def render_page():
                           success=f"Đã tạo {len(chua_co)} hồ sơ")
             if n is not None:
                 st.rerun()
+
+    lech = services.lech_tinh_trang(ui.records(NHAP_HOC), ui.records(TUYEN_SINH), nam_hoc)
+    if lech:
+        c1, c2 = st.columns([4, 1], vertical_alignment="center")
+        c1.warning(f"**{len(lech)} học sinh** đang học theo hồ sơ nhập học nhưng ở Data tuyển "
+                   "sinh lại ở bước **Rút hồ sơ** — cần thống nhất.", icon=":material/sync_problem:")
+        if c2.button("Đối chiếu & sửa", icon=":material/rule:", width="stretch", key="lech_mo"):
+            lech_dialog()
 
     if view_all.empty:
         ui.empty_state("assignment_ind", "Chưa có hồ sơ nhập học",
