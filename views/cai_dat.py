@@ -155,10 +155,10 @@ with _k[3]:
               width="stretch", help="Đọc lại toàn bộ list từ SharePoint")
     st.caption("Sửa thẳng trên SharePoint sẽ hiện lên app sau tối đa 10 phút, hoặc bấm nút này.")
 
-tab_tk, tab_dl, tab_dm, tab_nk, tab_kn = st.tabs([
+tab_tk, tab_dl, tab_dm, tab_nk, tab_pb, tab_kn = st.tabs([
     ":material/manage_accounts: Tài khoản & phân quyền", ":material/swap_vert: Nhập / xuất dữ liệu",
     ":material/checklist: Danh mục", ":material/history: Nhật ký hoạt động",
-    ":material/cloud_sync: Kết nối SharePoint"],
+    ":material/new_releases: Lịch sử phiên bản", ":material/cloud_sync: Kết nối SharePoint"],
                                         key="cd_tab", on_change="rerun")
 
 # ------------------------------------------------------------------ chuẩn hóa địa giới
@@ -242,6 +242,25 @@ def render_dia_gioi():
 def _xa_moi(tinh: str) -> list[str]:
     from tuyensinh import danh_muc
     return danh_muc.xa_of(tinh) if tinh else []
+
+
+# ------------------------------------------------------------------ lịch sử phiên bản
+def render_phien_ban():
+    """Các lần cập nhật app: phiên bản (tăng dần), ngày, nội dung thay đổi — mới nhất trước."""
+    from tuyensinh import phien_ban as PB
+    k = ui.kpi_row(3, key="pb_kpis")
+    ui.kpi(k[0], "Phiên bản đang chạy", PB.PHIEN_BAN)
+    ui.kpi(k[1], "Cập nhật gần nhất", PB.LICH_SU[0][1])
+    ui.kpi(k[2], "Số lần cập nhật", len(PB.LICH_SU))
+    with ui.section("Lịch sử phiên bản", "Mỗi lần cập nhật app thêm một phiên bản mới (số tăng "
+                    "dần: thêm tính năng tăng số giữa, sửa lỗi / chỉnh nhỏ tăng số cuối)."):
+        for i, (ban, ngay, tieu_de, thay_doi) in enumerate(PB.LICH_SU):
+            with st.expander(f"**{ban}** · {ngay} — {tieu_de}"
+                             + ("  ·  đang chạy" if i == 0 else ""), expanded=i == 0):
+                st.markdown("\n".join(f"- {x}" for x in thay_doi))
+        ui.download_excel("Tải lịch sử (Excel)", pd.DataFrame(
+            [{"Phiên bản": b, "Ngày": n, "Nội dung": t, "Chi tiết": "\n".join(c)}
+             for b, n, t, c in PB.LICH_SU]), "LichSuPhienBan.xlsx", key="pb_xls")
 
 
 # ------------------------------------------------------------------ nhật ký hoạt động
@@ -427,6 +446,10 @@ with tab_dm:
 # ------------------------------------------------------------------ nhật ký
 with tab_nk:
     render_nhat_ky()
+
+# ------------------------------------------------------------------ lịch sử phiên bản
+with tab_pb:
+    render_phien_ban()
 
 # ------------------------------------------------------------------ nhập / xuất
 with tab_dl:

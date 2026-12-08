@@ -1,3 +1,2 @@
-
-
-__version__ = "2.1.0"  # phiên bản app (hiện ở chân thanh bên)
+"""App quản lý tuyển sinh Trường TH, THCS & THPT Tân Phú."""
+from .phien_ban import PHIEN_BAN as __version__  # noqa: F401 — hiện ở chân thanh bên

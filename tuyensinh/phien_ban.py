@@ -1,0 +1,60 @@
+"""Lịch sử phiên bản của app (Quản trị xem ở Cài đặt & đồng bộ → Lịch sử phiên bản).
+
+Mỗi lần cập nhật app: THÊM một mục mới lên ĐẦU danh sách, số phiên bản lớn hơn bản trước
+(MAJOR.MINOR.PATCH — thêm tính năng: tăng MINOR; sửa lỗi / chỉnh nhỏ: tăng PATCH). Phiên bản
+hiện ở chân trang lấy theo mục đầu tiên. tests/test_phien_ban.py kiểm tra số phiên bản tăng dần.
+"""
+from __future__ import annotations
+
+# (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
+LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.6.0", "08/12/2026", "Lịch sử phiên bản", [
+        "Thêm tab Lịch sử phiên bản trong Cài đặt & đồng bộ để Quản trị theo dõi các lần cập "
+        "nhật; số phiên bản tự tăng dần theo mỗi lần cập nhật.",
+    ]),
+    ("2.5.0", "08/12/2026", "Đối chiếu Hồ sơ nhập học với Data tuyển sinh", [
+        "Số học sinh đang học (Hồ sơ nhập học, Tổng quan, Báo cáo, Nội trú) tính theo cột Tình "
+        "trạng hồ sơ của Data_NhapHoc, khớp với lọc trên SharePoint.",
+        "Cảnh báo và hộp thoại Đối chiếu & sửa: liệt kê em hồ sơ ghi đang học nhưng Data tuyển "
+        "sinh ghi Rút hồ sơ; chuyển hồ sơ sang Rút hồ sơ hoặc đưa Data tuyển sinh về Nhập học.",
+        "Rút hồ sơ ở Data tuyển sinh thì hồ sơ nhập học liên kết tự chuyển Rút hồ sơ.",
+    ]),
+    ("2.4.0", "08/12/2026", "Ô Đang học và tìm kiếm đúng tên", [
+        "Trang Hồ sơ nhập học: ô số học sinh đang học cạnh nút Công cụ.",
+        "Tìm kiếm chính xác: gõ đủ họ tên ra đúng em đó; không có kết quả đúng thì hiện kết quả "
+        "gần giống kèm dòng nhắc.",
+    ]),
+    ("2.3.0", "28/11/2026", "Nội trú: đánh giá từ tháng chuyển chế độ", [
+        "Thêm cột Ngày vào nội trú (tự ghi khi chuyển Bán trú → Nội trú).",
+        "Em chuyển giữa năm chỉ có tên trong đánh giá, báo cáo từ tháng chuyển trở đi.",
+    ]),
+    ("2.2.0", "27/11/2026", "Lưu trữ rút hồ sơ", [
+        "List LuuTru_RutHoSo: mỗi lần rút hồ sơ ghi học sinh, lớp, ngày, lý do, người thực hiện.",
+        "Màn hình Lưu trữ rút hồ sơ: lọc, tìm, tải Excel, bổ sung hồ sơ đã rút trước đây.",
+    ]),
+    ("2.1.1", "27/11/2026", "Rút hồ sơ trong hồ sơ nhập học", [
+        "Nút Rút hồ sơ… trong hồ sơ học sinh; rút hồ sơ thì bỏ khỏi phòng nội trú.",
+        "Menu ⋯ trên thẻ: lưới 2 cột gọn, không bị cắt trên màn hình thấp.",
+    ]),
+    ("2.1.0", "25/11/2026", "Nội trú theo tháng, giấy tờ theo khối, bỏ giữ chỗ", [
+        "Nội trú: nhận xét theo tháng từng học sinh (chỉ giáo viên phòng, tổ trưởng, quản trị); "
+        "phòng có thể có 2 giáo viên.",
+        "Đồng bộ chế độ Nội trú ⇄ Bán trú hai chiều; nút Chế độ có xác nhận.",
+        "Trang Giấy tờ cần thu: cấu hình giấy tờ theo khối; chỉ học sinh mới phải nộp.",
+        "Thu hồ sơ: Cần bổ sung / Đã thu đủ; người ký nhận là tài khoản đang thao tác.",
+        "Tốc độ và bảo mật: ghi thẳng vào bản đệm, tải trước nền, chặn công thức Excel.",
+        "Bỏ trợ lý AI và giữ chỗ (kể cả trang Kế toán); thêm dòng bản quyền.",
+    ]),
+    ("2.0.0", "01/11/2026", "Giao diện mới", [
+        "Khung ứng dụng mới, chế độ Bảng, thanh lọc gọn, nhật ký hoạt động, tài khoản và phân "
+        "quyền, chuẩn hóa địa giới hành chính mới.",
+    ]),
+]
+
+
+def so(ban: str) -> tuple[int, ...]:
+    """'2.10.1' -> (2, 10, 1) để so sánh đúng thứ tự."""
+    return tuple(int(x) for x in ban.split("."))
+
+
+PHIEN_BAN = LICH_SU[0][0]
