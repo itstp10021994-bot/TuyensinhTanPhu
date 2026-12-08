@@ -943,13 +943,14 @@ def lech_dialog():
     st.caption(f"Đã chọn **{len(cap)}**/{len(lech)} em (bấm ô đầu dòng để chọn; ô tiêu đề để "
                "chọn tất cả).")
     c1, c2 = st.columns(2)
-    if c1.button("Vẫn đang học → Data tuyển sinh về Nhập học", type="primary",
+    if c1.button("Vẫn đang học → Data tuyển sinh về Nhập học",
                  icon=":material/school:", width="stretch", disabled=not cap,
                  help="Giữ nguyên hồ sơ nhập học; sửa bước ở Data tuyển sinh thành Nhập học"):
         if ui.mutate(services.sua_lech_ve_nhap_hoc, storage, cap,
                      success=f"Đã đưa {len(cap)} em về Nhập học ở Data tuyển sinh") is not None:
             st.rerun()
-    if c2.button("Đã rút thật → hồ sơ nhập học Rút hồ sơ", icon=":material/person_remove:",
+    if c2.button("Đã rút thật → hồ sơ nhập học Rút hồ sơ", type="primary",
+                 icon=":material/person_remove:",
                  width="stretch", disabled=not cap,
                  help="Đổi Tình trạng hồ sơ thành Rút hồ sơ, bỏ khỏi phòng nội trú, ghi lưu trữ"):
         if ui.mutate(services.sua_lech_rut_ho_so, storage, cap, ui.current_user(),
