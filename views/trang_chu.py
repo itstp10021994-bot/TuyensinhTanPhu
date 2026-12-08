@@ -12,7 +12,7 @@ from tuyensinh.schema import KHOI, NHAP_HOC, TRANG_THAI, TUYEN_SINH
 
 nam_hoc = ui.nam_hoc()
 ts = ui.df(TUYEN_SINH, nam_hoc)
-nh = ui.df(NHAP_HOC, nam_hoc)
+nh = services.danh_dau_rut(ui.df(NHAP_HOC, nam_hoc), ui.df(TUYEN_SINH))
 NGHI = ("Rút hồ sơ", "Không học tiếp")
 H = 172  # chiều cao biểu đồ: hai hàng biểu đồ + hàng chỉ số vừa một màn hình
 

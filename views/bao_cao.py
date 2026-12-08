@@ -9,7 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from tuyensinh import bieu_do as BD
-from tuyensinh import dia_ban, reports, ui
+from tuyensinh import dia_ban, reports, services, ui
 from tuyensinh.schema import KHOI, NHAP_HOC, TUYEN_SINH
 
 S = st.session_state
@@ -19,8 +19,9 @@ SCHOOL = "Trường TH, THCS và THPT Tân Phú"
 MONEY_WORDS = ("tiền", "thanh toán", "còn lại", "đã thu")
 
 ts_all = ui.df(TUYEN_SINH)
-nh_all = ui.df(NHAP_HOC)
-nh_year = ui.df(NHAP_HOC, nam_hoc)
+# HS có liên hệ đã rút ở Data tuyển sinh tính là Rút hồ sơ (đếm giống trang Hồ sơ nhập học)
+nh_all = services.danh_dau_rut(ui.df(NHAP_HOC), ts_all)
+nh_year = services.danh_dau_rut(ui.df(NHAP_HOC, nam_hoc), ts_all)
 ts_year = ts_all[ts_all["NamHoc"] == nam_hoc].reset_index(drop=True)
 
 

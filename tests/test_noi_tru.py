@@ -460,3 +460,22 @@ def test_thang_vao_va_tien_do_theo_thang():
     x = pd.DataFrame({"Tháng": ["2026-10"], "HocSinhID": ["1"]})
     td = NT.tien_do_thang(x, thangs, {"2026-10": 1, "2026-11": 2})
     assert td["Số HS"].tolist() == [1, 2] and td["Đã nhận xét"].tolist() == [1, 0]
+
+
+def test_rut_o_data_tuyen_sinh_cap_nhat_ho_so_nhap_hoc(st_):
+    import pandas as pd
+    from tuyensinh import services
+    from tuyensinh.schema import NHAP_HOC, TUYEN_SINH
+    t = st_.create_item(TUYEN_SINH.name, {"HoTenHS": "E", "TrangThai": "Nhập học", "NamHoc": NAM})
+    a = st_.create_item(NHAP_HOC.name, {"HoTen": "E", "NamHoc": NAM, "TinhTrangHS": "Học tiếp",
+                                        "TuyenSinhID": str(t["id"]), "NoiTruBanTru": "Nội trú"})
+    p = NT.luu_phong(st_, [], NAM, "P1", "", GV1, [str(a["id"])])
+    services.set_trang_thai(st_, t["id"], "Rút hồ sơ", "Chuyển trường")
+    assert st_.get_item(NHAP_HOC.name, a["id"])["TinhTrangHS"] == "Rút hồ sơ"
+    assert NT.hs_ids(st_.get_item(NOI_TRU_PHONG.name, p["id"])) == []
+    # dữ liệu cũ lệch (rút ở Data tuyển sinh, hồ sơ còn Học tiếp): đếm chung là Rút hồ sơ
+    nh = pd.DataFrame([{"id": "1", "TuyenSinhID": "9", "TinhTrangHS": "Học tiếp"},
+                       {"id": "2", "TuyenSinhID": "", "TinhTrangHS": "Học tiếp"}])
+    ts = pd.DataFrame([{"id": "9", "TrangThai": "Rút hồ sơ"}])
+    assert services.danh_dau_rut(nh, ts)["TinhTrangHS"].tolist() == ["Rút hồ sơ", "Học tiếp"]
+    assert nh["TinhTrangHS"].tolist() == ["Học tiếp", "Học tiếp"]  # không sửa bảng gốc

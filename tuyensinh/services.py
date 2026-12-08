@@ -194,8 +194,13 @@ def set_trang_thai(storage: Storage, item_id: str, trang_thai: str,
     if trang_thai == "Nhập học":
         sync_nhap_hoc(storage, rec)
     if trang_thai == "Rút hồ sơ" and luu_tru and buoc_cu != "Rút hồ sơ":
+        nh = nhap_hoc_of(storage, item_id)
+        if nh is not None and nh.get("TinhTrangHS") != "Rút hồ sơ":
+            # hồ sơ nhập học đi theo: không còn tính là đang học
+            nh = storage.update_item(NHAP_HOC.name, nh["id"], {"TinhTrangHS": "Rút hồ sơ"})
+            _bo_khoi_phong(storage, nh["id"])
         _luu_tru_an_toan(storage, ts={**rec, "TrangThai": buoc_cu},
-                         nh=nhap_hoc_of(storage, item_id), ly_do=ly_do or "", nguoi=nguoi)
+                         nh=nh, ly_do=ly_do or "", nguoi=nguoi)
     return rec
 
 
@@ -776,6 +781,20 @@ def rut_chua_luu_tru(ts_items: list[dict], nh_items: list[dict],
                     for t in ts_items))):
             them(None, nh)
     return out
+
+
+def danh_dau_rut(nh: pd.DataFrame, ts: pd.DataFrame) -> pd.DataFrame:
+    """Hồ sơ nhập học có liên hệ Data tuyển sinh đã "Rút hồ sơ" -> tình trạng "Rút hồ sơ"
+    (một cách đếm chung cho Hồ sơ nhập học, Tổng quan, Báo cáo, Nội trú)."""
+    if nh.empty or ts.empty or "TuyenSinhID" not in nh:
+        return nh
+    rut = set(ts.loc[ts["TrangThai"] == "Rút hồ sơ", "id"].astype(str))
+    m = nh["TuyenSinhID"].astype(str).isin(rut) & (nh["TinhTrangHS"] != "Rút hồ sơ")
+    if not m.any():
+        return nh
+    nh = nh.copy()
+    nh.loc[m, "TinhTrangHS"] = "Rút hồ sơ"
+    return nh
 
 
 def nhap_hoc_df(storage: Storage, nam_hoc: str) -> pd.DataFrame:

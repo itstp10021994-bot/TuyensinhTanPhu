@@ -42,7 +42,7 @@ def _nh_frame() -> pd.DataFrame:
     df = ui.df(NHAP_HOC, nam_hoc)
     if df.empty:
         return df.assign(HoanThien=[], KhoiPH=[])
-    df.loc[df["TuyenSinhID"].isin(rut), "TinhTrangHS"] = "Rút hồ sơ"
+    df = services.danh_dau_rut(df, ui.df(TUYEN_SINH))
     df["HoanThien"] = (services.completeness(df) * 100).round()
     df["KhoiPH"] = [f"{k}-{p}" if k and p else k or p for k, p in zip(df["Khoi"], df["PhanHe"])]
     return df

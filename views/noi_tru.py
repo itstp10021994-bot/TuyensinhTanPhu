@@ -13,7 +13,7 @@ import pandas as pd
 import streamlit as st
 
 from tuyensinh import bieu_do as BD
-from tuyensinh import importer, ui
+from tuyensinh import importer, services, ui
 from tuyensinh.danh_muc import fold
 from tuyensinh.ui_noi_tru import nhap_phan_phong
 from tuyensinh import noi_tru as NT
@@ -75,7 +75,7 @@ if loi:
 
 phongs = sorted(NT.phong_nam(phongs_all, nam_hoc),
                 key=lambda p: NT._so_tu_nhien(str(p.get("TenPhong") or "")))
-nh = ui.df(NHAP_HOC, nam_hoc)
+nh = services.danh_dau_rut(ui.df(NHAP_HOC, nam_hoc), ui.df(TUYEN_SINH))
 dg = [r for r in dg_all if NT._s(r.get("NamHoc")) == nam_hoc]
 # tên, lớp theo hồ sơ hiện tại; học sinh đã xóa hồ sơ không còn hiện trong đánh giá / báo cáo
 long = NT.theo_ho_so(NT.bang_thang(dg, nam_hoc), ui.records(NHAP_HOC))
