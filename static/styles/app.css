@@ -292,3 +292,18 @@ section[data-testid="stSidebar"] {border-right: 1px solid var(--border);}
   background: var(--surface, transparent); white-space: nowrap;}
 .tp-dang-hoc span {font-size: var(--fs-small); color: var(--text-2);}
 .tp-dang-hoc b {font-size: 1.15rem; font-weight: 700; color: var(--primary);}
+
+/* Thanh bản quyền cố định ở chân trang (phần nội dung, không che thanh bên) */
+.tp-chan {position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; display: flex;
+  flex-wrap: wrap; justify-content: center; align-items: center; gap: .15rem .5rem;
+  padding: .42rem 1rem; font-size: .74rem; line-height: 1.35; color: var(--text-3);
+  background: var(--surface, #fff); border-top: 1px solid var(--border, rgba(128,128,128,.2));
+  box-shadow: 0 -2px 10px rgba(15, 23, 42, .04);}
+.tp-chan i {font-style: normal; opacity: .6;}
+@media (min-width: 768px) {
+  .stApp:has(section[data-testid="stSidebar"][data-collapsed="false"]) .tp-chan {
+    left: 281px;}
+}
+@media (max-width: 640px) {.tp-chan i {display: none;} .tp-chan {flex-direction: column;
+  gap: 0; font-size: .68rem;}}
+.stMainBlockContainer, [data-testid="stMainBlockContainer"] {padding-bottom: 4rem !important;}

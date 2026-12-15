@@ -8,6 +8,10 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.9.1", "15/12/2026", "Thanh bản quyền cố định ở chân trang", [
+        "Dòng bản quyền, người phát triển, phiên bản chuyển từ thanh bên xuống một thanh cố "
+        "định ở chân trang mọi trang (điện thoại tự xuống dòng).",
+    ]),
     ("2.9.0", "15/12/2026", "Trang Sự kiện tuyển sinh riêng, biểu mẫu phụ huynh mới", [
         "Sự kiện tuyển sinh thành mục riêng trên thanh bên (nhóm Tuyển sinh), có phân quyền; bỏ "
         "nút Sự kiện trong Data tuyển sinh.",

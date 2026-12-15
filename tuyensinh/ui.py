@@ -634,16 +634,26 @@ def ban_quyen() -> str:
             f'<p>Phiên bản {escape(__version__)} · Bảo lưu mọi quyền</p></div>')
 
 
+def chan_trang():
+    """Thanh bản quyền cố định ở chân trang (một dòng; điện thoại tự xuống dòng)."""
+    from . import __version__
+
+    st.html('<footer class="tp-chan" role="contentinfo"><span>© 2026 Trường TH, THCS &amp; THPT '
+            'Tân Phú</span><i aria-hidden="true">·</i><span>Thiết kế và phát triển bởi Chuyên '
+            f'viên Quản lý hệ thống</span><i aria-hidden="true">·</i><span>Phiên bản '
+            f'{escape(__version__)} · Bảo lưu mọi quyền</span></footer>')
+
+
 def chan_thanh_ben():
-    """Chân thanh bên: người đang dùng (chữ cái đầu, họ tên, vai trò) + dòng bản quyền."""
+    """Chân thanh bên: người đang dùng (chữ cái đầu, họ tên, vai trò); bản quyền ở chan_trang()."""
     tk = st.session_state.get("tk") or {}
     ten = current_user() or "Chưa đăng nhập"
     vai = tk.get("VaiTro") or ("Microsoft 365" if ten != "Chưa đăng nhập" else "")
     chu = "".join(w[0] for w in ten.split()[-2:]).upper() or "?"
     with st.sidebar:
         st.html(f'<div class="tp-side-user"><span class="av" aria-hidden="true">{escape(chu)}'
-                f'</span><span class="ten"><b>{escape(ten)}</b><em>{escape(vai)}</em></span></div>'
-                + ban_quyen())
+                f'</span><span class="ten"><b>{escape(ten)}</b><em>{escape(vai)}</em></span></div>')
+    chan_trang()
 
 
 def page_header(title: str, subtitle: str | None = None, eyebrow: str | None = None):
