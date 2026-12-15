@@ -159,7 +159,7 @@ def _hero(sk: dict | None):
 
 
 def _chan():
-    st.html('<p class="dk-chan">© 2026 Trường TH, THCS &amp; THPT Tân Phú · Thông tin chỉ dùng '
+    st.html('<p class="dk-chan">© 2025 Trường TH, THCS &amp; THPT Tân Phú · Thông tin chỉ dùng '
             'để nhà trường tư vấn tuyển sinh</p>')
 
 

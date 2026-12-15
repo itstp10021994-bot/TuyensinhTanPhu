@@ -296,10 +296,10 @@ section[data-testid="stSidebar"] {border-right: 1px solid var(--border);}
 /* Thanh bản quyền cố định ở chân trang (phần nội dung, không che thanh bên) */
 .tp-chan {position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; display: flex;
   flex-wrap: wrap; justify-content: center; align-items: center; gap: .15rem .5rem;
-  padding: .42rem 1rem; font-size: .74rem; line-height: 1.35; color: var(--text-3);
-  background: var(--surface, #fff); border-top: 1px solid var(--border, rgba(128,128,128,.2));
-  box-shadow: 0 -2px 10px rgba(15, 23, 42, .04);}
-.tp-chan i {font-style: normal; opacity: .6;}
+  padding: .45rem 1rem; font-size: .74rem; line-height: 1.35; color: rgba(255,255,255,.92);
+  background: linear-gradient(90deg, #0B3B8C 0%, #1256C4 100%);
+  box-shadow: 0 -2px 12px rgba(11, 59, 140, .18);}
+.tp-chan i {font-style: normal; opacity: .55;}
 @media (min-width: 768px) {
   .stApp:has(section[data-testid="stSidebar"][data-collapsed="false"]) .tp-chan {
     left: 281px;}

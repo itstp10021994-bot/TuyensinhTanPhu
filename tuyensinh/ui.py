@@ -629,7 +629,7 @@ def ban_quyen() -> str:
     """Dòng thông tin bản quyền (chân thanh bên và màn hình đăng nhập)."""
     from . import __version__
 
-    return ('<div class="tp-ban-quyen"><p>© 2026 Trường TH, THCS &amp; THPT Tân Phú</p>'
+    return ('<div class="tp-ban-quyen"><p>© 2025 Trường TH, THCS &amp; THPT Tân Phú</p>'
             '<p>Thiết kế và phát triển bởi Chuyên viên Quản lý hệ thống</p>'
             f'<p>Phiên bản {escape(__version__)} · Bảo lưu mọi quyền</p></div>')
 
@@ -638,7 +638,7 @@ def chan_trang():
     """Thanh bản quyền cố định ở chân trang (một dòng; điện thoại tự xuống dòng)."""
     from . import __version__
 
-    st.html('<footer class="tp-chan" role="contentinfo"><span>© 2026 Trường TH, THCS &amp; THPT '
+    st.html('<footer class="tp-chan" role="contentinfo"><span>© 2025 Trường TH, THCS &amp; THPT '
             'Tân Phú</span><i aria-hidden="true">·</i><span>Thiết kế và phát triển bởi Chuyên '
             f'viên Quản lý hệ thống</span><i aria-hidden="true">·</i><span>Phiên bản '
             f'{escape(__version__)} · Bảo lưu mọi quyền</span></footer>')
