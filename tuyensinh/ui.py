@@ -630,7 +630,7 @@ def ban_quyen() -> str:
     from . import __version__
 
     return ('<div class="tp-ban-quyen"><p>© 2025 Trường TH, THCS &amp; THPT Tân Phú</p>'
-            '<p>Thiết kế và phát triển bởi Chuyên viên Quản lý hệ thống</p>'
+            '<p>Thiết kế và phát triển bởi Chuyên viên Quản lý hệ thống LTA</p>'
             f'<p>Phiên bản {escape(__version__)} · Bảo lưu mọi quyền</p></div>')
 
 
@@ -640,7 +640,7 @@ def chan_trang():
 
     st.html('<footer class="tp-chan" role="contentinfo"><span>© 2025 Trường TH, THCS &amp; THPT '
             'Tân Phú</span><i aria-hidden="true">·</i><span>Thiết kế và phát triển bởi Chuyên '
-            f'viên Quản lý hệ thống</span><i aria-hidden="true">·</i><span>Phiên bản '
+            f'viên Quản lý hệ thống <b>LTA</b></span><i aria-hidden="true">·</i><span>Phiên bản '
             f'{escape(__version__)} · Bảo lưu mọi quyền</span></footer>')
 
 

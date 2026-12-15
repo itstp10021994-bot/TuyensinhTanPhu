@@ -8,6 +8,10 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.9.3", "15/12/2026", "Chân trang hết bề ngang, nổi 3D; thêm LTA", [
+        "Thanh chân trang chạy hết bề ngang màn hình (cả dưới thanh bên), hiệu ứng nổi 3D.",
+        "Dòng phát triển ghi Chuyên viên Quản lý hệ thống LTA.",
+    ]),
     ("2.9.2", "15/12/2026", "Thanh chân trang màu xanh đậm, năm phát hành 2025", [
         "Thanh bản quyền ở chân trang nền xanh đậm, chữ trắng (khác màu nền trang).",
         "Năm phát hành ghi © 2025 (chân trang, màn hình đăng nhập, biểu mẫu phụ huynh).",
