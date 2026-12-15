@@ -53,8 +53,12 @@ def test_phan_quyen_va_ghi_nho(tmp_path):
 
 def test_quyen_giay_to_can_thu_cho_tuyen_sinh_mac_dinh_cu():
     cu = {"VaiTro": "Tuyển sinh", "Quyen": "Tổng quan;Data tuyển sinh;Hồ sơ nhập học;Báo cáo"}
-    assert tai_khoan.quyen(cu) == ["Tổng quan", "Data tuyển sinh", "Hồ sơ nhập học",
-                                   "Giấy tờ cần thu", "Báo cáo"]
+    moi = ["Tổng quan", "Data tuyển sinh", "Sự kiện tuyển sinh", "Hồ sơ nhập học",
+           "Giấy tờ cần thu", "Báo cáo"]
+    assert tai_khoan.quyen(cu) == moi
+    cu2 = {"VaiTro": "Tuyển sinh",
+           "Quyen": "Tổng quan;Data tuyển sinh;Hồ sơ nhập học;Giấy tờ cần thu;Báo cáo"}
+    assert tai_khoan.quyen(cu2) == moi
     rieng = {"VaiTro": "Tuyển sinh", "Quyen": "Data tuyển sinh;Báo cáo"}
     assert tai_khoan.quyen(rieng) == ["Data tuyển sinh", "Báo cáo"]
 

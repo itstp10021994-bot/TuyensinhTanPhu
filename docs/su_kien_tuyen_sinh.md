@@ -30,14 +30,16 @@ Không cần Microsoft Forms hay tạo flow riêng: app ghi qua flow `TuyenSinh-
 
 ## Mỗi sự kiện
 
-1. **Data tuyển sinh → nút Sự kiện** → nhập **Tên sự kiện** (vd `Ngày hội tư vấn 14/12/2026`),
+1. Thanh bên **Tuyển sinh → Sự kiện tuyển sinh** → nhập **Tên sự kiện** (vd `Ngày hội tư vấn 14/12/2026`),
    chọn **Năm học tuyển sinh**, **Nhận đăng ký đến hết ngày**.
 2. App hiện mã QR + đường dẫn: **Tải mã QR** để in standee / chiếu màn hình, hoặc gửi đường dẫn
    qua Zalo / Facebook. **Mở thử biểu mẫu** để xem trước.
 3. Cùng tên + năm học + hạn thì đường dẫn luôn giống nhau (không cần lưu). Hết hạn thì biểu mẫu tự
    đóng ("đã hết hạn nhận đăng ký").
-4. Hộp thoại có bảng **Các sự kiện đã có đăng ký**: số đăng ký, số chưa tư vấn, số đã nhập học
-   theo từng sự kiện.
+4. Bảng **Các sự kiện**: số đăng ký, chưa tư vấn, nộp hồ sơ, nhập học theo từng sự kiện; chọn
+   sự kiện → **Mở trong Data tuyển sinh** để xem danh sách phụ huynh.
+5. Tài khoản vai trò Tuyển sinh có sẵn trang này; tài khoản khác: Quản trị thêm quyền
+   *Sự kiện tuyển sinh* ở **Cài đặt → Tài khoản & phân quyền**.
 
 ## Sau sự kiện
 

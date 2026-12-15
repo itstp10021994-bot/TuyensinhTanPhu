@@ -70,17 +70,22 @@ def dang_hoat_dong(items: list[dict]) -> list[dict]:
             str(t.get("HoatDong") or "Có").strip() != "Không"]
 
 
+_MAC_DINH_CU_TS = (["Tổng quan", "Data tuyển sinh", "Hồ sơ nhập học", "Báo cáo"],
+                   ["Tổng quan", "Data tuyển sinh", "Hồ sơ nhập học", "Giấy tờ cần thu",
+                    "Báo cáo"])
+
+
 def quyen(t: dict) -> list[str]:
     """Các trang tài khoản được vào (Quản trị: tất cả)."""
     vai = t.get("VaiTro") or VAI_TRO[1]
     if vai == "Quản trị":
         return list(TRANG)
     ds = [x.strip() for x in str(t.get("Quyen") or "").split(";") if x.strip() in TRANG]
-    # trang "Giấy tờ cần thu" thêm ở bản sau: tài khoản Tuyển sinh đang dùng đúng quyền mặc
-    # định cũ (chưa được chỉnh riêng) tự có trang mới; quyền đã chỉnh riêng giữ nguyên
-    if vai == "Tuyển sinh" and ds == ["Tổng quan", "Data tuyển sinh", "Hồ sơ nhập học",
-                                     "Báo cáo"]:
-        ds.insert(3, "Giấy tờ cần thu")
+    # trang "Giấy tờ cần thu", "Sự kiện tuyển sinh" thêm ở bản sau: tài khoản Tuyển sinh đang
+    # dùng đúng quyền mặc định cũ (chưa được chỉnh riêng) tự có trang mới; quyền chỉnh riêng
+    # giữ nguyên
+    if vai == "Tuyển sinh" and ds in _MAC_DINH_CU_TS:
+        ds = list(QUYEN_MAC_DINH["Tuyển sinh"])
     return ds or list(QUYEN_MAC_DINH.get(vai, ("Tổng quan",)))
 
 

@@ -61,6 +61,8 @@ P = {
                     default=True),
     "ts": st.Page("views/data_tuyen_sinh.py", title="Data tuyển sinh",
                   icon=":material/person_search:", url_path="data-tuyen-sinh"),
+    "sk": st.Page("views/su_kien.py", title="Sự kiện tuyển sinh", icon=":material/qr_code_2:",
+                  url_path="su-kien"),
     "nh": st.Page("views/ho_so_nhap_hoc.py", title="Hồ sơ nhập học",
                   icon=":material/assignment_ind:", url_path="ho-so-nhap-hoc"),
     "gt": st.Page("views/giay_to.py", title="Giấy tờ cần thu", icon=":material/checklist:",
@@ -212,15 +214,16 @@ def _dang_xuat():
 
 # Thanh menu theo bộ phận: Tổng quan · Tuyển sinh ▾ (Data tuyển sinh, Hồ sơ nhập học) ·
 # Nội trú · Báo cáo · Cài đặt & đồng bộ. Phân quyền: chỉ thấy các trang được phép.
-_pages = [P["home"], P["ts"], P["nh"], P["gt"], P["nt"], P["bc"], P["cd"]]
+_pages = [P["home"], P["ts"], P["sk"], P["nh"], P["gt"], P["nt"], P["bc"], P["cd"]]
 if S.get("tk"):
     _pages = [p for p in _pages if p.title in S["tk"]["Quyen"]] or [P["home"]]
-_FILE = {"home": "trang_chu", "ts": "data_tuyen_sinh", "nh": "ho_so_nhap_hoc", "gt": "giay_to",
+_FILE = {"home": "trang_chu", "ts": "data_tuyen_sinh", "sk": "su_kien", "nh": "ho_so_nhap_hoc",
+         "gt": "giay_to",
          "nt": "noi_tru", "bc": "bao_cao", "cd": "cai_dat"}
 # liên kết giữa các trang chỉ hiện khi tài khoản được vào trang đích (ui.page_link)
 S["_trang_duoc_vao"] = {f"views/{_FILE[k]}.py" for k in P if P[k] in _pages}
 # Thanh bên trái, nhóm theo bộ phận (nhóm không có trang được phép thì ẩn)
-_NHOM = [("", ["home"]), ("Tuyển sinh", ["ts", "nh", "gt"]),
+_NHOM = [("", ["home"]), ("Tuyển sinh", ["ts", "sk", "nh", "gt"]),
          ("Nội trú", ["nt"]), ("Báo cáo", ["bc"]), ("Hệ thống", ["cd"])]
 _nav = {}
 for _ten, _ks in _NHOM:
@@ -231,7 +234,7 @@ pg = st.navigation(_nav, position="sidebar", expanded=True)
 # tải trước (nền) dữ liệu của các trang được vào -> chuyển trang không phải chờ SharePoint
 from tuyensinh.schema import (GIAY_TO as _GT, NHAP_HOC as _NH, NOI_TRU_DANH_GIA as _NTD,
                               NOI_TRU_PHONG as _NTP, TUYEN_SINH as _TS)
-_can = {_TS, _NH, _GT} if any(P[k] in _pages for k in ("ts", "nh", "bc", "home", "gt")) \
+_can = {_TS, _NH, _GT} if any(P[k] in _pages for k in ("ts", "sk", "nh", "bc", "home", "gt")) \
     else set()
 if P["nt"] in _pages:
     _can |= {_NH, _NTP, _NTD}

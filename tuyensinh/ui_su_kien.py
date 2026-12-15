@@ -1,18 +1,23 @@
-"""Giao diện Sự kiện tuyển sinh: hộp tạo biểu mẫu (nhân sự tuyển sinh) và trang biểu mẫu cho
+"""Giao diện Sự kiện tuyển sinh: trang tạo biểu mẫu (nhân sự tuyển sinh) và trang biểu mẫu cho
 phụ huynh (mở bằng đường dẫn / mã QR, không cần đăng nhập)."""
 from __future__ import annotations
 
+import base64
 import io
 from datetime import date, timedelta
 from html import escape
+from pathlib import Path
 from urllib.parse import urlencode, urlparse
 
+import pandas as pd
 import streamlit as st
 
 from . import config, su_kien as SK, ui
 from .schema import CHE_DO, GIOI_TINH, KHOI, NGUON_SU_KIEN, TUYEN_SINH
 
 MAX_LUOT_PHIEN = 10  # mỗi trình duyệt gửi tối đa 10 lượt / phiên
+XANH_DAM = "#0B3B8C"  # màu mã QR / biểu mẫu phụ huynh
+LOGO = Path(__file__).resolve().parents[1] / "static" / "logo_truong.png"
 
 
 @st.cache_resource
@@ -30,120 +35,192 @@ def duong_dan(ma: str) -> str:
     return f"{goc}?{urlencode({SK.THAM_SO: ma})}"
 
 
-def qr_png(url: str) -> bytes:
+def qr_png(url: str, scale: int = 12) -> bytes:
+    """Mã QR màu xanh đậm trên nền trắng (đủ viền trắng để máy quét đọc nhanh)."""
     import segno
 
     b = io.BytesIO()
-    segno.make(url, error="m").save(b, kind="png", scale=10, border=3)
+    segno.make(url, error="m").save(b, kind="png", scale=scale, border=4, dark=XANH_DAM,
+                                    light="#FFFFFF")
     return b.getvalue()
 
 
 # ------------------------------------------------------------------ nhân sự tuyển sinh
 def tao_bieu_mau(key: str = "sk"):
-    """Nhập tên sự kiện → đường dẫn + mã QR biểu mẫu cho phụ huynh; thống kê các sự kiện."""
+    """Nhập tên sự kiện → đường dẫn + mã QR biểu mẫu cho phụ huynh."""
     nams = config.school_years()
     nam_ui = ui.nam_hoc()
-    c1, c2 = st.columns([2, 1])
+    c1, c2, c3 = st.columns([2.2, 1, 1], vertical_alignment="bottom")
     ten = c1.text_input("Tên sự kiện", key=f"{key}_ten", max_chars=SK.MAX_TEN,
                         placeholder="Vd Ngày hội tư vấn tuyển sinh 14/12/2026")
     nam = c2.selectbox("Năm học tuyển sinh", nams,
                        index=nams.index(nam_ui) if nam_ui in nams else len(nams) - 1,
                        key=f"{key}_nam", help="Liên hệ phụ huynh đăng ký được ghi vào năm học này")
-    han = st.date_input("Nhận đăng ký đến hết ngày", date.today() + timedelta(days=30),
+    han = c3.date_input("Nhận đăng ký đến hết ngày", date.today() + timedelta(days=30),
                         min_value=date.today(), format="DD/MM/YYYY", key=f"{key}_han")
     if not ten.strip():
         st.caption("Nhập tên sự kiện để tạo biểu mẫu. Phụ huynh đăng ký sẽ vào Data tuyển sinh với "
                    f"Nguồn = **{NGUON_SU_KIEN}**, Chi tiết sự kiện = tên sự kiện.")
-    else:
-        try:
-            ma = SK.tao_ma(ten, nam, han, ui.cookie_secret())
-        except ValueError as e:
-            st.error(str(e))
-            return
-        url = duong_dan(ma)
-        q, thong_tin = st.columns([1, 2], vertical_alignment="center")
-        png = qr_png(url)
-        q.image(png, width=190)
-        with thong_tin:
-            st.markdown(f"**{escape(' '.join(ten.split()))}** · năm học {nam} · nhận đến "
-                        f"{han:%d/%m/%Y}")
-            st.code(url, language=None, wrap_lines=True)
-            b = st.container(horizontal=True, gap="small")
-            b.link_button("Mở thử biểu mẫu", url, icon=":material/open_in_new:")
-            b.download_button("Tải mã QR", png, file_name="QR_DangKy_SuKien.png",
-                              mime="image/png", icon=":material/qr_code_2:", on_click="ignore")
-        st.caption("In mã QR hoặc gửi đường dẫn cho phụ huynh. Cùng tên sự kiện thì đường dẫn "
-                   "luôn giống nhau, không cần lưu lại.")
-    ts = ui.df(TUYEN_SINH)
+        return
+    try:
+        ma = SK.tao_ma(ten, nam, han, ui.cookie_secret())
+    except ValueError as e:
+        st.error(str(e))
+        return
+    url = duong_dan(ma)
+    png = qr_png(url)
+    q, thong_tin = st.columns([1, 2.2], vertical_alignment="center", gap="medium")
+    q.image(png, width=210)
+    with thong_tin:
+        st.markdown(f"**{escape(' '.join(ten.split()))}**  \nNăm học {nam} · nhận đăng ký đến "
+                    f"hết {han:%d/%m/%Y}")
+        st.code(url, language=None, wrap_lines=True)
+        b = st.container(horizontal=True, gap="small")
+        b.download_button("Tải mã QR", qr_png(url, scale=24), file_name="QR_DangKy_SuKien.png",
+                          mime="image/png", icon=":material/qr_code_2:", type="primary",
+                          on_click="ignore")
+        b.link_button("Mở thử biểu mẫu", url, icon=":material/open_in_new:")
+        st.caption("In mã QR lên standee / chiếu màn hình, hoặc gửi đường dẫn qua Zalo, "
+                   "Facebook. Cùng tên sự kiện, năm học, hạn thì đường dẫn luôn giống nhau.")
+
+
+def bang_su_kien(ts: pd.DataFrame) -> pd.DataFrame:
+    """Mỗi sự kiện: số đăng ký, chưa tư vấn, nộp hồ sơ, nhập học."""
     sk = ts[ts["Nguon"] == NGUON_SU_KIEN]
-    if len(sk):
-        st.markdown("**Các sự kiện đã có đăng ký**")
-        tk = (sk.assign(SuKien=sk["SuKien"].replace("", "(không ghi tên)"))
-              .groupby(["SuKien", "NamHoc"], as_index=False)
-              .agg(**{"Số đăng ký": ("id", "count"),
-                      "Chưa tư vấn": ("TinhTrang", lambda s: int((s.str.strip() == "").sum())),
-                      "Nhập học": ("TrangThai", lambda s: int((s == "Nhập học").sum()))})
-              .rename(columns={"SuKien": "Chi tiết sự kiện", "NamHoc": "Năm học"})
-              .sort_values("Số đăng ký", ascending=False))
-        st.dataframe(tk, hide_index=True, width="stretch",
-                     height=min(38 + 35 * len(tk), 300))
+    cols = ["Chi tiết sự kiện", "Năm học", "Số đăng ký", "Chưa tư vấn", "Nộp hồ sơ", "Nhập học"]
+    if sk.empty:
+        return pd.DataFrame(columns=cols)
+    t = (sk.assign(SuKien=sk["SuKien"].replace("", "(không ghi tên)"))
+         .groupby(["SuKien", "NamHoc"], as_index=False)
+         .agg(**{"Số đăng ký": ("id", "count"),
+                 "Chưa tư vấn": ("TinhTrang", lambda s: int((s.str.strip() == "").sum())),
+                 "Nộp hồ sơ": ("TrangThai", lambda s: int((s == "Nộp hồ sơ").sum())),
+                 "Nhập học": ("TrangThai", lambda s: int((s == "Nhập học").sum()))})
+         .rename(columns={"SuKien": "Chi tiết sự kiện", "NamHoc": "Năm học"}))
+    return t.sort_values(["Năm học", "Số đăng ký"], ascending=False)[cols].reset_index(drop=True)
 
 
 # ------------------------------------------------------------------ trang phụ huynh
 _CSS = """<style>
-[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], header {display:none!important}
-.block-container {max-width: 680px !important; padding-top: 1.5rem !important}
-[class*="st-key-dk_hp"] {position:absolute!important; left:-9999px!important; height:1px; overflow:hidden}
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], header,
+[data-testid="stToolbar"] {display:none!important}
+.stApp {background: linear-gradient(180deg, #EAF1FB 0%, #F6F8FC 320px) !important}
+.block-container {max-width: 720px !important; padding: 1.2rem 1rem 2rem !important}
+.dk-hero {border-radius: 20px; padding: 22px 24px 20px; color: #fff;
+  background: linear-gradient(135deg, #0B3B8C 0%, #1256C4 60%, #1E78E0 100%);
+  box-shadow: 0 10px 30px rgba(11,59,140,.25); position: relative; overflow: hidden}
+.dk-hero:after {content:""; position:absolute; right:-60px; top:-60px; width:200px; height:200px;
+  border-radius:50%; background: rgba(255,255,255,.08)}
+.dk-logo {background:#fff; border-radius:12px; padding:6px 10px; display:inline-block}
+.dk-logo img {height:42px; display:block}
+.dk-truong {font-size:.82rem; letter-spacing:.02em; opacity:.9; margin:12px 0 2px}
+.dk-tieu-de {font-size:1.55rem; font-weight:800; line-height:1.25; margin:0}
+.dk-chip {display:inline-flex; gap:6px; align-items:center; margin-top:12px; padding:5px 12px;
+  border-radius:999px; background:rgba(255,255,255,.16); font-size:.86rem; font-weight:600}
+.dk-loi-moi {color:#3B4A63; font-size:.92rem; margin:14px 4px 6px}
+[data-testid="stForm"] {background:#fff; border:1px solid #DCE5F3 !important; border-radius:18px;
+  padding: 18px 18px 8px !important; box-shadow: 0 6px 22px rgba(15,40,90,.07)}
+.dk-muc {display:flex; align-items:center; gap:10px; margin:6px 0 2px; color:#0B3B8C;
+  font-weight:700; font-size:1.02rem}
+.dk-muc b {display:inline-flex; width:26px; height:26px; border-radius:50%; align-items:center;
+  justify-content:center; background:#0B3B8C; color:#fff; font-size:.85rem}
+[data-testid="stForm"] input, [data-testid="stForm"] textarea,
+[data-testid="stForm"] [data-baseweb="select"] > div {border-radius:10px !important;
+  min-height: 44px}
+[data-testid="stForm"] label p {font-weight:600; color:#24324A}
+[data-testid="stFormSubmitButton"] button {min-height:50px; border-radius:12px !important;
+  font-size:1.05rem; font-weight:700; border:0 !important;
+  background: linear-gradient(135deg, #0B3B8C, #1E78E0) !important; color:#fff !important}
+.dk-xong {background:#fff; border-radius:18px; padding:28px 22px; text-align:center;
+  border:1px solid #DCE5F3; box-shadow: 0 6px 22px rgba(15,40,90,.07); margin-top:16px}
+.dk-xong .ico {font-size:46px; line-height:1}
+.dk-xong h3 {color:#0B3B8C; margin:10px 0 6px}
+.dk-xong p {color:#3B4A63; margin:0}
+.dk-chan {text-align:center; color:#7A869A; font-size:.78rem; margin-top:18px}
+[class*="st-key-dk_hp"] {position:absolute!important; left:-9999px!important; height:1px;
+  overflow:hidden}
 </style>"""
+
+
+def _logo_html() -> str:
+    try:
+        b64 = base64.b64encode(LOGO.read_bytes()).decode()
+        return f'<span class="dk-logo"><img src="data:image/png;base64,{b64}" alt="Logo"></span>'
+    except OSError:
+        return ""
+
+
+def _hero(sk: dict | None):
+    chip = (f'<span class="dk-chip">📅 {escape(sk["ten"])} · năm học {escape(sk["nam_hoc"])}'
+            '</span>') if sk else ""
+    st.html(f'<div class="dk-hero">{_logo_html()}<p class="dk-truong">TRƯỜNG TH, THCS &amp; '
+            'THPT TÂN PHÚ</p><p class="dk-tieu-de">Đăng ký tư vấn tuyển sinh</p>'
+            f'{chip}</div>')
+
+
+def _chan():
+    st.html('<p class="dk-chan">© 2026 Trường TH, THCS &amp; THPT Tân Phú · Thông tin chỉ dùng '
+            'để nhà trường tư vấn tuyển sinh</p>')
+
+
+def _muc(so: int, ten: str):
+    st.html(f'<div class="dk-muc"><b>{so}</b>{escape(ten)}</div>')
 
 
 def trang_phhs(ma: str):
     """Biểu mẫu phụ huynh (không đăng nhập). Chỉ ghi thêm liên hệ, không hiện dữ liệu nào."""
     st.html(_CSS)
     S = st.session_state
-    st.markdown("#### Trường TH, THCS & THPT Tân Phú")
     sk, loi = SK.doc_ma(ma, ui.cookie_secret())
+    _hero(sk)
     if not sk:
-        st.error(loi + " Vui lòng liên hệ nhà trường để được hỗ trợ.", icon=":material/block:")
-        st.html(ui.ban_quyen())
+        st.html(f'<div class="dk-xong"><div class="ico">🔒</div><h3>Không mở được biểu mẫu</h3>'
+                f'<p>{escape(loi.replace("**", ""))} Vui lòng liên hệ nhà trường để được hỗ trợ.'
+                '</p></div>')
+        _chan()
         return
-    st.markdown(f"## Đăng ký tư vấn tuyển sinh\n**{escape(sk['ten'])}** · năm học "
-                f"{escape(sk['nam_hoc'])}")
     if S.get("dk_xong"):
-        st.success("Cảm ơn quý phụ huynh! Nhà trường đã nhận thông tin và sẽ liên hệ tư vấn sớm.",
-                   icon=":material/check_circle:")
-        if S.get("dk_luot", 0) < MAX_LUOT_PHIEN and st.button(
-                "Đăng ký thêm cho học sinh khác", icon=":material/person_add:"):
-            S.pop("dk_xong", None)
-            st.rerun()
-        st.html(ui.ban_quyen())
+        st.html('<div class="dk-xong"><div class="ico">🎉</div><h3>Cảm ơn quý phụ huynh!</h3>'
+                '<p>Nhà trường đã nhận thông tin đăng ký và sẽ liên hệ tư vấn trong thời gian '
+                'sớm nhất.</p></div>')
+        if S.get("dk_luot", 0) < MAX_LUOT_PHIEN:
+            _, g, _ = st.columns([1, 2, 1])
+            if g.button("Đăng ký thêm cho học sinh khác", icon=":material/person_add:",
+                        width="stretch"):
+                S.pop("dk_xong", None)
+                st.rerun()
+        _chan()
         return
-    st.caption("Các mục có dấu * là bắt buộc. Thông tin chỉ dùng để nhà trường tư vấn tuyển sinh.")
-    with st.form("dk_form", border=True):
-        st.markdown("**Học sinh**")
-        ho_ten = st.text_input("Họ và tên học sinh *", max_chars=80)
+    st.html('<p class="dk-loi-moi">Kính chào quý phụ huynh! Vui lòng điền vài thông tin bên dưới '
+            '(khoảng 1 phút), nhà trường sẽ liên hệ tư vấn. Mục có dấu <b>*</b> là bắt buộc.</p>')
+    with st.form("dk_form", border=False):
+        _muc(1, "Thông tin học sinh")
+        ho_ten = st.text_input("Họ và tên học sinh *", max_chars=80,
+                               placeholder="Vd Nguyễn Minh An")
         c1, c2 = st.columns(2)
         ngay_sinh = c1.date_input("Ngày sinh", value=None, format="DD/MM/YYYY",
                                   min_value=date(1990, 1, 1), max_value=date.today())
         gioi_tinh = c2.selectbox("Giới tính", GIOI_TINH, index=None, placeholder="Chọn")
         c1, c2 = st.columns(2)
-        khoi = c1.selectbox("Đăng ký vào lớp (khối) *", KHOI, index=None, placeholder="Chọn",
+        khoi = c1.selectbox("Đăng ký vào lớp *", KHOI, index=None, placeholder="Chọn lớp",
                             format_func=lambda k: f"Lớp {k}")
         phan_he = c2.selectbox("Chương trình", ["IEP", "ESL", "Chưa rõ"], index=None,
                                placeholder="Chọn")
         c1, c2 = st.columns(2)
         che_do = c1.selectbox("Chế độ mong muốn", CHE_DO, index=None, placeholder="Chọn")
-        truong = c2.text_input("Trường đang học", max_chars=120)
-        st.markdown("**Phụ huynh**")
+        truong = c2.text_input("Trường đang học", max_chars=120, placeholder="Vd THCS Tân Phú")
+        _muc(2, "Thông tin phụ huynh")
         c1, c2 = st.columns(2)
         ten_ph = c1.text_input("Họ tên phụ huynh *", max_chars=80)
-        sdt = c2.text_input("Số điện thoại *", max_chars=15, placeholder="0901234567")
-        cau_hoi = st.text_area("Quý phụ huynh cần tư vấn thêm điều gì?", max_chars=1000)
+        sdt = c2.text_input("Số điện thoại *", max_chars=15, placeholder="0901 234 567")
+        _muc(3, "Nhu cầu tư vấn")
+        cau_hoi = st.text_area("Quý phụ huynh cần nhà trường tư vấn thêm điều gì?",
+                               max_chars=1000, height=96,
+                               placeholder="Vd học phí, xe đưa đón, chương trình tiếng Anh…")
         with st.container(key="dk_hp"):  # ô bẫy: người thật không thấy, máy gửi tự động điền
             bay = st.text_input("Website", key="dk_web", label_visibility="collapsed")
         dong_y = st.checkbox("Tôi đồng ý để nhà trường liên hệ tư vấn *")
-        gui = st.form_submit_button("Gửi đăng ký", type="primary", icon=":material/send:",
-                                    width="stretch")
+        gui = st.form_submit_button("Gửi đăng ký", icon=":material/send:", width="stretch")
     if gui:
         d = {"HoTenHS": ho_ten, "NgaySinh": ngay_sinh.isoformat() if ngay_sinh else None,
              "GioiTinh": gioi_tinh, "Khoi": khoi, "PhanHe": phan_he, "CheDo": che_do,
@@ -170,5 +247,4 @@ def trang_phhs(ma: str):
                 S["dk_luot"] = S.get("dk_luot", 0) + 1
                 S["dk_xong"] = True
                 st.rerun()
-    st.html(ui.ban_quyen())
-
+    _chan()

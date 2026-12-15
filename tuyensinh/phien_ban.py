@@ -8,6 +8,15 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.9.0", "15/12/2026", "Trang Sự kiện tuyển sinh riêng, biểu mẫu phụ huynh mới", [
+        "Sự kiện tuyển sinh thành mục riêng trên thanh bên (nhóm Tuyển sinh), có phân quyền; bỏ "
+        "nút Sự kiện trong Data tuyển sinh.",
+        "Trang Sự kiện: chỉ số theo năm học, tạo biểu mẫu, bảng các sự kiện, mở danh sách phụ "
+        "huynh của từng sự kiện trong Data tuyển sinh.",
+        "Mã QR màu xanh đậm; tải mã QR độ phân giải cao để in.",
+        "Biểu mẫu phụ huynh thiết kế lại: đầu trang có logo, chia 3 mục, nút gửi lớn, màn hình "
+        "cảm ơn.",
+    ]),
     ("2.8.0", "15/12/2026", "Biểu mẫu đăng ký Sự kiện tuyển sinh ngay trong app", [
         "Data tuyển sinh → nút Sự kiện: nhân sự tuyển sinh nhập tên sự kiện, năm học, hạn nhận "
         "đăng ký → app tạo đường dẫn và mã QR biểu mẫu cho phụ huynh.",
