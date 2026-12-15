@@ -62,7 +62,9 @@ TINH_TRANG_HS = ("Đang nhập hồ sơ", "Đang đóng phí", "Đã đóng phí
                  "Không học tiếp", "Rút hồ sơ")
 NGUON = ("Ban TS đến trường tư vấn", "Bạn bè - Người thân", "Quảng cáo tự động", "Mạng xã hội",
          "Hotline", "Trực tiếp", "Gần nhà", "Tự tìm hiểu", "PHHS trường giới thiệu",
-         "CBNV Trường-IGC", "Giáo viên trường cũ", "Đi trường TS")
+         "CBNV Trường-IGC", "Giáo viên trường cũ", "Đi trường TS", "Sự kiện tuyển sinh")
+# Nguồn của liên hệ do phụ huynh tự điền form đăng ký tại sự kiện (flow tự ghi vào list)
+NGUON_SU_KIEN = "Sự kiện tuyển sinh"
 HANH_KIEM = ("Tốt", "Khá", "Đạt", "Chưa đạt")
 HOC_LUC = ("Xuất sắc", "Giỏi", "Khá", "Đạt", "Chưa đạt", "Hoàn thành xuất sắc", "Hoàn thành tốt",
            "Hoàn thành", "Chưa hoàn thành", "Tốt", "Trung bình")
@@ -100,6 +102,8 @@ TUYEN_SINH = ListDef(
         Field("NgayLienHe", "Ngày liên hệ", DATE, required=True, group=G_LIENHE),
         Field("SDT", "SĐT", required=True, group=G_LIENHE),
         Field("Nguon", "Nguồn", CHOICE, NGUON, group=G_LIENHE),
+        # Nguồn = Sự kiện tuyển sinh: tên sự kiện (vd "Ngày hội tư vấn 14/12/2026")
+        Field("SuKien", "Sự kiện tuyển sinh", group=G_LIENHE),
         Field("TenLienHe", "Tên liên hệ (Tài khoản FB)", sp="Tài khoản FB", group=G_LIENHE),
         Field("NguoiGioiThieu", "Người giới thiệu", group=G_LIENHE),
         Field("TrangThai", "Bước", CHOICE, TRANG_THAI, required=True, group=G_LIENHE),

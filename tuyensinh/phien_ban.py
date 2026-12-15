@@ -8,6 +8,14 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.7.0", "15/12/2026", "Nguồn Sự kiện tuyển sinh (form phụ huynh)", [
+        "Thêm nguồn Sự kiện tuyển sinh và cột Sự kiện tuyển sinh (tên sự kiện) cho Data tuyển "
+        "sinh.",
+        "Phụ huynh điền Microsoft Forms tại sự kiện, flow Power Automate tự tạo liên hệ trong "
+        "Data_TuyenSinh (hướng dẫn: docs/su_kien_tuyen_sinh.md).",
+        "Data tuyển sinh: thông báo liên hệ mới từ form chưa được tư vấn, số em trùng SĐT; bộ "
+        "lọc thêm Nguồn và Sự kiện tuyển sinh.",
+    ]),
     ("2.6.0", "08/12/2026", "Lịch sử phiên bản", [
         "Thêm tab Lịch sử phiên bản trong Cài đặt & đồng bộ để Quản trị theo dõi các lần cập "
         "nhật; số phiên bản tự tăng dần theo mỗi lần cập nhật.",

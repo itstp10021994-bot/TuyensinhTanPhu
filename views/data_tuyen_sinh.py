@@ -9,7 +9,8 @@ import pandas as pd
 import streamlit as st
 
 from tuyensinh import services, ui, ui_rut_ho_so
-from tuyensinh.schema import CHE_DO, KHOI, NHAP_HOC, TRANG_THAI, TUYEN_SINH
+from tuyensinh.schema import (CHE_DO, KHOI, NGUON, NGUON_SU_KIEN, NHAP_HOC, TRANG_THAI,
+                              TUYEN_SINH)
 
 S = st.session_state
 S.setdefault("ts_v", 0)  # tăng để nạp lại form / xóa lựa chọn trong bảng
@@ -158,7 +159,9 @@ def card(r: dict, selected: bool):
         st.html(
             f'<p class="tp-card">Khối <b>{khoi}</b> · {escape(r["CheDo"] or "—")} · '
             f'{escape(r["SDT"] or "—")}<br>{ui.pill(step, color)} &nbsp;'
-            f'<span class="k">Liên hệ {ui.fmt_date(r["NgayLienHe"])}</span></p>')
+            f'<span class="k">Liên hệ {ui.fmt_date(r["NgayLienHe"])}'
+            + (f' · {escape(r.get("SuKien") or "Sự kiện")}' if r["Nguon"] == NGUON_SU_KIEN
+               else "") + '</span></p>')
         with menu:
             nxt = ui.next_step(step)
             if nxt and st.button(f"Chuyển sang {nxt}", key=f"nxt_{rid}", width="stretch",
@@ -328,12 +331,12 @@ def render_right(item_id: str | None):
 
 
 # ================================================================== trang
-FILTER_KEYS = ("ts_q", "ts_khoi", "ts_chedo")
+FILTER_KEYS = ("ts_q", "ts_khoi", "ts_chedo", "ts_nguon", "ts_sukien")
 
 
 def clear_filters():
     S.ts_q = ""
-    S.ts_khoi = S.ts_chedo = "Tất cả"
+    S.ts_khoi = S.ts_chedo = S.ts_nguon = S.ts_sukien = "Tất cả"
 
 
 def filters(step: str):
@@ -349,6 +352,16 @@ def filters(step: str):
                      type="primary" if n_loc else "secondary"):
         khoi = st.selectbox("Khối", ["Tất cả", *KHOI], key="ts_khoi")
         che_do = st.selectbox("Chế độ", ["Tất cả", *CHE_DO], key="ts_chedo")
+        nguons = [n for n in NGUON if n in set(ts["Nguon"])] + sorted(
+            set(ts["Nguon"]) - set(NGUON) - {""})
+        if S["ts_nguon"] not in ("Tất cả", *nguons):
+            nguons.append(S["ts_nguon"])
+        nguon = st.selectbox("Nguồn", ["Tất cả", *nguons], key="ts_nguon")
+        su_kiens = sorted(set(ts["SuKien"]) - {""})
+        if S["ts_sukien"] not in ("Tất cả", *su_kiens):
+            su_kiens.append(S["ts_sukien"])
+        su_kien = st.selectbox("Sự kiện tuyển sinh", ["Tất cả", *su_kiens],
+                               key="ts_sukien") if su_kiens else S["ts_sukien"]
     top.segmented_control("Hiển thị", ["Thẻ", "Bảng"], key="ts_kieu", required=True,
                           default="Thẻ", label_visibility="collapsed",
                           help="Thẻ: xem nhanh từng em · Bảng: sắp xếp theo cột, chọn nhiều dòng")
@@ -359,6 +372,10 @@ def filters(step: str):
         view = view[view["Khoi"] == khoi]
     if che_do != "Tất cả":
         view = view[view["CheDo"] == che_do]
+    if nguon != "Tất cả":
+        view = view[view["Nguon"] == nguon]
+    if su_kien != "Tất cả":
+        view = view[view["SuKien"] == su_kien]
     if q.strip():
         ql = q.strip().lower()
         phone = services.phone_query(q)
@@ -371,7 +388,7 @@ def filters(step: str):
         st.button("Xóa bộ lọc", icon=":material/filter_alt_off:", type="tertiary",
                   on_click=clear_filters)
     return (view.sort_values(["NgayLienHe", "id"], ascending=False).reset_index(drop=True),
-            (step, q, khoi, che_do))
+            (step, q, khoi, che_do, nguon, su_kien))
 
 
 def _chuyen_nhieu(ids: list, buoc: str) -> int:
@@ -386,7 +403,7 @@ def bang(view: pd.DataFrame):
         "id": view["id"], "Học sinh": view["HoTenHS"], "Khối": view["Khoi"],
         "Bước": ui.tag_col(view["TrangThai"].replace("", "Tư vấn")), "Chế độ": view["CheDo"],
         "SĐT": view["SDT"], "Ngày liên hệ": pd.to_datetime(view["NgayLienHe"], errors="coerce"),
-        "Nguồn": view["Nguon"]})
+        "Nguồn": view["Nguon"], "Sự kiện": view["SuKien"]})
     chon = ui.bang_chon(hien, "ts_bang", {
         "Học sinh": st.column_config.TextColumn(width="medium", pinned=True),
         "Khối": st.column_config.TextColumn(width="small"), "Bước": ui.status_column(),
@@ -418,6 +435,12 @@ def luu_tru_rut_dialog():
     ui_rut_ho_so.render(storage, key="ts_rut")
 
 
+def _loc_su_kien():
+    clear_filters()
+    S.ts_nguon = NGUON_SU_KIEN
+    S.ts_step = "Tất cả"
+
+
 def render_page():
     actions = ui.page_header("Data tuyển sinh", f"Liên hệ, tư vấn và hồ sơ tuyển sinh · năm học {nam_hoc}",
                              eyebrow="Tuyển sinh")
@@ -428,6 +451,16 @@ def render_page():
     add = actions.button("Thêm liên hệ", icon=":material/person_add:", type="primary")
     if add:
         new_contact_dialog()
+
+    moi_sk, trung_sk = services.lien_he_su_kien(ui.records(TUYEN_SINH), nam_hoc)
+    if moi_sk:
+        c1, c2 = st.columns([4, 1], vertical_alignment="center")
+        c1.info(f"**{len(moi_sk)} liên hệ mới** phụ huynh đăng ký qua form **Sự kiện tuyển sinh** "
+                "chưa được tư vấn" + (f" · {len(trung_sk)} em trùng SĐT với liên hệ đã có "
+                                      "(kiểm tra, xóa bớt bản trùng)" if trung_sk else "") + ".",
+                icon=":material/event:")
+        c2.button("Xem danh sách", icon=":material/filter_alt:", width="stretch",
+                  on_click=_loc_su_kien, key="sk_xem")
 
     counts = ts["TrangThai"].value_counts()
     step = st.segmented_control(

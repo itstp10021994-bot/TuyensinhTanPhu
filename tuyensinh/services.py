@@ -133,6 +133,24 @@ def _clean(ld: ListDef, data: dict) -> dict:
 
 
 # ------------------------------------------------------------------ Tuyển sinh
+def lien_he_su_kien(items: list[dict], nam_hoc: str) -> tuple[list[dict], list[dict]]:
+    """Liên hệ do phụ huynh điền form Sự kiện tuyển sinh (năm học `nam_hoc`):
+    (chưa tư vấn — còn bước Tư vấn và chưa ghi Tình trạng tư vấn,
+     trùng SĐT với một liên hệ khác cùng năm học)."""
+    from .schema import NGUON_SU_KIEN
+    nam = [r for r in items if str(r.get("NamHoc") or "") == nam_hoc]
+    sk = [r for r in nam if r.get("Nguon") == NGUON_SU_KIEN]
+    moi = [r for r in sk if not str(r.get("TinhTrang") or "").strip()
+           and (r.get("TrangThai") or "Tư vấn") == "Tư vấn"]
+    dem: dict[str, int] = {}
+    for r in nam:
+        p = normalize_phone(r.get("SDT"))
+        if p:
+            dem[p] = dem.get(p, 0) + 1
+    trung = [r for r in sk if dem.get(normalize_phone(r.get("SDT")), 0) > 1]
+    return moi, trung
+
+
 def find_duplicates(source, data: dict, exclude_id: str | None = None) -> list[dict]:
     """HS trùng SĐT + họ tên trong cùng năm học.
 

@@ -17,7 +17,7 @@ Thiết kế giao diện: [docs/ux_redesign.md](docs/ux_redesign.md).
 | Mục | Nội dung |
 |---|---|
 | **Tổng quan** | Chỉ số chính, phễu tuyển sinh, danh sách *Cần xử lý* (hồ sơ thiếu, tư vấn tồn đọng), liên hệ gần đây |
-| **Data tuyển sinh** | Form nhập đúng các cột của list *Data tuyển sinh* hiện có (Nam hoc, Ngày liên hệ, SĐT, Nguồn, Tài khoản FB, Người giới thiệu, Họ tên HS, Khối, Giới tính, Chế độ, Trường cũ, điểm Toán/Văn/Anh/TV 1–2, Hạnh kiểm 1–2, …). Danh sách lọc Lớp / Chế độ / Bước, tìm theo tên, SĐT, người đăng ký. Nút **Bước**: Tư vấn → Nộp hồ sơ → Nhập học / Rút hồ sơ (lý do rút ghi vào "Nội dung đã trao đổi"). Cảnh báo trùng tên + SĐT |
+| **Data tuyển sinh** | Form nhập đúng các cột của list *Data tuyển sinh* hiện có (Nam hoc, Ngày liên hệ, SĐT, Nguồn, Tài khoản FB, Người giới thiệu, Họ tên HS, Khối, Giới tính, Chế độ, Trường cũ, điểm Toán/Văn/Anh/TV 1–2, Hạnh kiểm 1–2, …). Danh sách lọc Lớp / Chế độ / Bước, tìm theo tên, SĐT, người đăng ký. Nút **Bước**: Tư vấn → Nộp hồ sơ → Nhập học / Rút hồ sơ (lý do rút ghi vào "Nội dung đã trao đổi"). Cảnh báo trùng tên + SĐT. Nguồn **Sự kiện tuyển sinh**: phụ huynh điền Microsoft Forms, flow tự ghi vào list (xem `docs/su_kien_tuyen_sinh.md`) |
 | **Hồ sơ nhập học** | Khi bấm **Nhập học**, hồ sơ được tạo tự động từ Data tuyển sinh (năm học, họ tên, ngày sinh, giới tính, lớp, chế độ, SĐT). Bổ sung đủ 54 cột theo biểu mẫu **Danh sách học sinh (VEMIS)**, chọn Tỉnh → Xã/Phường theo danh mục mới (34 tỉnh, 3.321 xã). Cột "Thiếu" cho biết HS còn thiếu thông tin quan trọng. **Xuất Excel đúng biểu mẫu VEMIS** theo lớp |
 | **Báo cáo** | Thống kê khối × trạng thái, tỷ lệ nhập học, nguồn tuyển sinh, liên hệ theo tuần, chế độ nội trú/bán trú; tải báo cáo Excel |
 

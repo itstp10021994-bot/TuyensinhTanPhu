@@ -122,7 +122,7 @@ SP_COLUMNS = [{"name": "Title", "title": "Title", "type": "Text"}] + [
 
 def test_column_map_matches_existing_list_by_display_name():
     cm = ColumnMap(TUYEN_SINH.name, SP_COLUMNS)
-    assert cm.missing == ["TruongCu_DiaChiCu", "NguoiCapNhat"]  # cột chỉ có ở list mới
+    assert cm.missing == ["SuKien", "TruongCu_DiaChiCu", "NguoiCapNhat"]  # cột chỉ có ở list mới
     by_title = {c["title"]: c["name"] for c in SP_COLUMNS}
     assert cm.internal["NamHoc"] == by_title["Nam hoc"]
     assert cm.internal["TrangThai"] == by_title["Bước"]
@@ -342,3 +342,23 @@ def test_tim_ho_so_chinh_xac():
     assert ra("0901 234") == (["Lê Thiên An"], True)
     # không có tên đúng: hiện gần giống, báo cờ False
     assert ra("thiên a") == (["Lê Thiên An", "Lê Thiên Anh", "Trần  Lê Thiên An"], False)
+
+
+def test_lien_he_su_kien_chua_tu_van_va_trung_sdt():
+    from tuyensinh.schema import NGUON, NGUON_SU_KIEN
+    from tuyensinh.services import lien_he_su_kien
+    assert NGUON_SU_KIEN in NGUON
+    nam = "2027-2028"
+    items = [
+        {"id": "1", "NamHoc": nam, "Nguon": NGUON_SU_KIEN, "SDT": "090 123 4567",
+         "TrangThai": "Tư vấn", "GhiChu": "Phụ huynh hỏi (form sự kiện): học phí"},
+        {"id": "2", "NamHoc": nam, "Nguon": NGUON_SU_KIEN, "SDT": "0909999999",
+         "TrangThai": "Tư vấn", "TinhTrang": "Đang cân nhắc"},          # đã tư vấn
+        {"id": "3", "NamHoc": nam, "Nguon": "Hotline", "SDT": "+84901234567"},  # liên hệ cũ
+        {"id": "4", "NamHoc": "2026-2027", "Nguon": NGUON_SU_KIEN, "SDT": "0911111111"},
+        {"id": "5", "NamHoc": nam, "Nguon": NGUON_SU_KIEN, "SDT": "0922222222",
+         "TrangThai": "Nộp hồ sơ"},
+    ]
+    moi, trung = lien_he_su_kien(items, nam)
+    assert [r["id"] for r in moi] == ["1"]
+    assert [r["id"] for r in trung] == ["1"]  # trùng SĐT với liên hệ Hotline
