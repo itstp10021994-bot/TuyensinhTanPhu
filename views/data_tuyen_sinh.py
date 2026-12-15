@@ -8,7 +8,7 @@ from html import escape
 import pandas as pd
 import streamlit as st
 
-from tuyensinh import services, ui, ui_rut_ho_so
+from tuyensinh import services, ui, ui_rut_ho_so, ui_su_kien
 from tuyensinh.schema import (CHE_DO, KHOI, NGUON, NGUON_SU_KIEN, NHAP_HOC, TRANG_THAI,
                               TUYEN_SINH)
 
@@ -360,7 +360,7 @@ def filters(step: str):
         su_kiens = sorted(set(ts["SuKien"]) - {""})
         if S["ts_sukien"] not in ("Tất cả", *su_kiens):
             su_kiens.append(S["ts_sukien"])
-        su_kien = st.selectbox("Sự kiện tuyển sinh", ["Tất cả", *su_kiens],
+        su_kien = st.selectbox("Chi tiết sự kiện", ["Tất cả", *su_kiens],
                                key="ts_sukien") if su_kiens else S["ts_sukien"]
     top.segmented_control("Hiển thị", ["Thẻ", "Bảng"], key="ts_kieu", required=True,
                           default="Thẻ", label_visibility="collapsed",
@@ -430,6 +430,11 @@ def bang(view: pd.DataFrame):
                 st.rerun()
 
 
+@ui.dialog("Biểu mẫu Sự kiện tuyển sinh", width="large")
+def su_kien_dialog():
+    ui_su_kien.tao_bieu_mau()
+
+
 @ui.dialog("Lưu trữ rút hồ sơ", width="large")
 def luu_tru_rut_dialog():
     ui_rut_ho_so.render(storage, key="ts_rut")
@@ -445,6 +450,10 @@ def render_page():
     actions = ui.page_header("Data tuyển sinh", f"Liên hệ, tư vấn và hồ sơ tuyển sinh · năm học {nam_hoc}",
                              eyebrow="Tuyển sinh")
     export_slot = actions.container(width="content")
+    if actions.button("Sự kiện", icon=":material/qr_code_2:",
+                      help="Tạo biểu mẫu đăng ký (đường dẫn + mã QR) cho phụ huynh tại sự kiện "
+                           "tuyển sinh"):
+        su_kien_dialog()
     if actions.button("Đã rút", icon=":material/inventory_2:",
                       help="Lưu trữ danh sách rút hồ sơ và lý do"):
         luu_tru_rut_dialog()
@@ -455,7 +464,7 @@ def render_page():
     moi_sk, trung_sk = services.lien_he_su_kien(ui.records(TUYEN_SINH), nam_hoc)
     if moi_sk:
         c1, c2 = st.columns([4, 1], vertical_alignment="center")
-        c1.info(f"**{len(moi_sk)} liên hệ mới** phụ huynh đăng ký qua form **Sự kiện tuyển sinh** "
+        c1.info(f"**{len(moi_sk)} liên hệ mới** phụ huynh đăng ký qua biểu mẫu **Sự kiện tuyển sinh** "
                 "chưa được tư vấn" + (f" · {len(trung_sk)} em trùng SĐT với liên hệ đã có "
                                       "(kiểm tra, xóa bớt bản trùng)" if trung_sk else "") + ".",
                 icon=":material/event:")

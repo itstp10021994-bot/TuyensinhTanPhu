@@ -103,7 +103,7 @@ TUYEN_SINH = ListDef(
         Field("SDT", "SĐT", required=True, group=G_LIENHE),
         Field("Nguon", "Nguồn", CHOICE, NGUON, group=G_LIENHE),
         # Nguồn = Sự kiện tuyển sinh: tên sự kiện (vd "Ngày hội tư vấn 14/12/2026")
-        Field("SuKien", "Sự kiện tuyển sinh", group=G_LIENHE),
+        Field("SuKien", "Chi tiết sự kiện", group=G_LIENHE),
         Field("TenLienHe", "Tên liên hệ (Tài khoản FB)", sp="Tài khoản FB", group=G_LIENHE),
         Field("NguoiGioiThieu", "Người giới thiệu", group=G_LIENHE),
         Field("TrangThai", "Bước", CHOICE, TRANG_THAI, required=True, group=G_LIENHE),

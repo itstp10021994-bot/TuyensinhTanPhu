@@ -7,3 +7,4 @@ requests>=2.31
 xlrd>=2.0
 python-calamine>=0.2
 Authlib>=1.3.2
+segno>=1.6  # mã QR biểu mẫu sự kiện tuyển sinh (thuần Python, không phụ thuộc thêm)

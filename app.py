@@ -13,6 +13,13 @@ ROOT = Path(__file__).parent
 st.set_page_config(page_title="Tuyển sinh · Tân Phú", page_icon=str(ROOT / "static/icon.svg"),
                    layout="wide", initial_sidebar_state="auto")  # máy tính: mở; điện thoại: thu gọn
 ui.inject_css()
+# Biểu mẫu đăng ký Sự kiện tuyển sinh cho phụ huynh (?dk=<mã>): không cần đăng nhập, chỉ ghi
+# thêm liên hệ vào Data_TuyenSinh — dừng trước mọi màn hình đăng nhập / trang nội bộ
+if "dk" in st.query_params:
+    from tuyensinh import ui_su_kien
+
+    ui_su_kien.trang_phhs(st.query_params["dk"])
+    st.stop()
 ui.lam_nong()  # dựng sẵn danh mục ở nền (lần mở hồ sơ đầu không phải chờ)
 _logo = ROOT / "static/logo_truong.png"
 _logo = str(_logo if _logo.exists() else ROOT / "static/logo.svg")

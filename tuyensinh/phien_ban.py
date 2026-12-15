@@ -8,12 +8,21 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.8.0", "15/12/2026", "Biểu mẫu đăng ký Sự kiện tuyển sinh ngay trong app", [
+        "Data tuyển sinh → nút Sự kiện: nhân sự tuyển sinh nhập tên sự kiện, năm học, hạn nhận "
+        "đăng ký → app tạo đường dẫn và mã QR biểu mẫu cho phụ huynh.",
+        "Phụ huynh điền biểu mẫu (không cần đăng nhập, dùng được trên điện thoại) → liên hệ ghi "
+        "thẳng vào Data_TuyenSinh: Nguồn = Sự kiện tuyển sinh, Chi tiết sự kiện = tên sự kiện.",
+        "Đã có liên hệ trùng họ tên + SĐT thì không tạo bản trùng, ghi thêm vào nội dung trao "
+        "đổi; chống gửi dồn / máy gửi tự động; đường dẫn hết hạn theo ngày đã đặt.",
+        "Cột tên sự kiện đổi tên thành Chi tiết sự kiện; không cần Microsoft Forms / flow riêng.",
+    ]),
     ("2.7.0", "15/12/2026", "Nguồn Sự kiện tuyển sinh (form phụ huynh)", [
         "Thêm nguồn Sự kiện tuyển sinh và cột Sự kiện tuyển sinh (tên sự kiện) cho Data tuyển "
         "sinh.",
         "Phụ huynh điền Microsoft Forms tại sự kiện, flow Power Automate tự tạo liên hệ trong "
         "Data_TuyenSinh (hướng dẫn: docs/su_kien_tuyen_sinh.md).",
-        "Data tuyển sinh: thông báo liên hệ mới từ form chưa được tư vấn, số em trùng SĐT; bộ "
+        "Data tuyển sinh: thông báo liên hệ mới từ biểu mẫu chưa được tư vấn, số em trùng SĐT; bộ "
         "lọc thêm Nguồn và Sự kiện tuyển sinh.",
     ]),
     ("2.6.0", "08/12/2026", "Lịch sử phiên bản", [
