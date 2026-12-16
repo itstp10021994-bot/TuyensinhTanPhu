@@ -42,12 +42,14 @@ def _d(**k):
 
 def test_kiem_tra_va_ban_ghi():
     assert SK.kiem_tra(_d()) == []
-    # biểu mẫu online: chỉ phụ huynh, khối 6–12, SĐT (không hỏi tên học sinh)
-    ph = {"TenLienHe": "Phạm Văn A", "Khoi": "6", "SDT": "0901234567", "DongY": True}
+    # biểu mẫu online: họ tên HS, họ tên PH, SĐT, khối 6–12
+    ph = {"HoTenHS": "Phạm Gia Bảo", "TenLienHe": "Phạm Văn A", "Khoi": "6",
+          "SDT": "0901234567", "DongY": True}
     assert SK.kiem_tra(ph) == []
-    assert len(SK.kiem_tra({**ph, "TenLienHe": "", "Khoi": "5", "SDT": "123",
-                            "DongY": False})) == 4
-    assert SK.ban_ghi(ph, {"ten": "X", "nam_hoc": NAM})["HoTenHS"] == "Con của PH Phạm Văn A"
+    assert len(SK.kiem_tra({**ph, "HoTenHS": "", "TenLienHe": "", "Khoi": "5", "SDT": "123",
+                            "DongY": False})) == 5
+    r = SK.ban_ghi(ph, {"ten": "X", "nam_hoc": NAM})
+    assert (r["HoTenHS"], r["TenLienHe"], r["Khoi"]) == ("Phạm Gia Bảo", "Phạm Văn A", "6")
     sk = {"ten": "Ngày hội 14/12", "nam_hoc": NAM, "han": date(2026, 12, 31)}
     r = SK.ban_ghi(_d(), sk, date(2026, 12, 14))
     assert r["Nguon"] == "Sự kiện tuyển sinh" and r["SuKien"] == "Ngày hội 14/12"

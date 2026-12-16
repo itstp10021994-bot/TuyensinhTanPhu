@@ -71,17 +71,17 @@ def doc_ma(ma: str, bi_mat: str, hom_nay: date | None = None) -> tuple[dict | No
     return sk, ""
 
 
-# Biểu mẫu online chỉ hỏi phụ huynh: họ tên, khối cần tư vấn (6–12), SĐT
+# Biểu mẫu online: họ tên HS, họ tên phụ huynh, SĐT, khối cần tư vấn (6–12)
 KHOI_TU_VAN = tuple(str(k) for k in range(6, 13))
 
 
-def kiem_tra(d: dict, can_ten_hs: bool = False, khois: tuple = KHOI_TU_VAN) -> list[str]:
-    """Lỗi nhập (rỗng = hợp lệ). Biểu mẫu online không hỏi tên học sinh; phiếu giấy có hỏi."""
+def kiem_tra(d: dict, can_ten_ph: bool = True, khois: tuple = KHOI_TU_VAN) -> list[str]:
+    """Lỗi nhập (rỗng = hợp lệ). Biểu mẫu online hỏi cả họ tên phụ huynh; phiếu giấy thì không."""
     loi = []
-    if can_ten_hs and not str(d.get("HoTenHS") or "").strip():
+    if not str(d.get("HoTenHS") or "").strip():
         loi.append("Nhập **họ và tên học sinh**.")
-    if not can_ten_hs and not str(d.get("TenLienHe") or "").strip():
-        loi.append("Nhập **họ tên phụ huynh**.")
+    if can_ten_ph and not str(d.get("TenLienHe") or "").strip():
+        loi.append("Nhập **họ và tên phụ huynh**.")
     if str(d.get("Khoi") or "") not in khois:
         loi.append(f"Chọn **khối cần tư vấn** (khối {khois[0]}–{khois[-1]}).")
     sdt = services.normalize_phone(d.get("SDT"))

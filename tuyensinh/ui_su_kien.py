@@ -111,7 +111,7 @@ def kiem_phieu_giay(sua: pd.DataFrame) -> tuple[list[dict], list[str]]:
         if not any(d.values()):
             continue
         d["Khoi"] = d.get("Khoi", "").removeprefix("Lớp ").strip()
-        sai = [x.replace("**", "") for x in SK.kiem_tra({**d, "DongY": True}, can_ten_hs=True,
+        sai = [x.replace("**", "") for x in SK.kiem_tra({**d, "DongY": True}, can_ten_ph=False,
                                                          khois=KHOI)]
         if sai:
             loi.append(f"Dòng {i}: " + " ".join(sai))
@@ -263,19 +263,22 @@ def trang_phhs(ma: str):
                 st.rerun()
         _chan()
         return
-    st.html('<p class="dk-loi-moi">Kính chào quý phụ huynh! Vui lòng để lại <b>họ tên, khối lớp '
-            'cần tư vấn và số điện thoại</b> — nhà trường sẽ liên hệ tư vấn sớm nhất.</p>')
+    st.html('<p class="dk-loi-moi">Kính chào quý phụ huynh! Vui lòng điền <b>4 thông tin</b> bên '
+            'dưới — nhà trường sẽ liên hệ tư vấn sớm nhất.</p>')
     with st.form("dk_form", border=False):
-        ten_ph = st.text_input("Họ tên phụ huynh *", max_chars=80, placeholder="Vd Nguyễn Văn An")
-        khoi = st.selectbox("Khối lớp cần tư vấn *", SK.KHOI_TU_VAN, index=None,
-                            placeholder="Chọn khối", format_func=lambda k: f"Khối {k}")
+        ho_ten = st.text_input("Họ và tên học sinh *", max_chars=80,
+                               placeholder="Vd Nguyễn Minh An")
+        ten_ph = st.text_input("Họ và tên phụ huynh *", max_chars=80,
+                               placeholder="Vd Nguyễn Văn Bình")
         sdt = st.text_input("Số điện thoại *", max_chars=15, placeholder="0901 234 567")
+        khoi = st.selectbox("Khối *", SK.KHOI_TU_VAN, index=None, placeholder="Chọn khối",
+                            format_func=lambda k: f"Khối {k}")
         with st.container(key="dk_hp"):  # ô bẫy: người thật không thấy, máy gửi tự động điền
             bay = st.text_input("Website", key="dk_web", label_visibility="collapsed")
         dong_y = st.checkbox("Tôi đồng ý để nhà trường liên hệ tư vấn *")
         gui = st.form_submit_button("Gửi đăng ký", icon=":material/send:", width="stretch")
     if gui:
-        d = {"Khoi": khoi, "TenLienHe": ten_ph, "SDT": sdt, "DongY": dong_y}
+        d = {"HoTenHS": ho_ten, "Khoi": khoi, "TenLienHe": ten_ph, "SDT": sdt, "DongY": dong_y}
         loi = SK.kiem_tra(d)
         if loi:
             st.error("\n".join(f"- {x}" for x in loi), icon=":material/error:")

@@ -13,7 +13,7 @@ phụ huynh quét QR, điền trên điện thoại → app ghi **thẳng** mộ
 | Ngày liên hệ | ngày phụ huynh gửi |
 | Tài khoản FB (tên liên hệ), SĐT | họ tên, số điện thoại phụ huynh điền |
 | Khối | khối lớp cần tư vấn phụ huynh chọn (khối 6–12) |
-| Họ tên HS | ghi tạm `Con của PH <họ tên phụ huynh>` — sửa khi gọi tư vấn |
+| Họ tên HS | họ và tên học sinh phụ huynh điền |
 | Người cập nhật | `PHHS (biểu mẫu sự kiện)` |
 
 Không cần Microsoft Forms hay tạo flow riêng: app ghi qua flow `TuyenSinh-API` đang dùng.

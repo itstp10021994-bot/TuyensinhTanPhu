@@ -8,6 +8,10 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.11.1", "16/12/2026", "Biểu mẫu sự kiện: 4 thông tin", [
+        "Biểu mẫu online gồm họ và tên học sinh, họ và tên phụ huynh, số điện thoại, khối "
+        "(6–12) — đều bắt buộc.",
+    ]),
     ("2.11.0", "16/12/2026", "Biểu mẫu sự kiện chỉ hỏi phụ huynh", [
         "Biểu mẫu online chỉ còn: họ tên phụ huynh, khối lớp cần tư vấn (khối 6–12), số điện "
         "thoại (và ô đồng ý liên hệ).",
