@@ -41,6 +41,27 @@ Không cần Microsoft Forms hay tạo flow riêng: app ghi qua flow `TuyenSinh-
 5. Tài khoản vai trò Tuyển sinh có sẵn trang này; tài khoản khác: Quản trị thêm quyền
    *Sự kiện tuyển sinh* ở **Cài đặt → Tài khoản & phân quyền**.
 
+## Bản in (PDF)
+
+Ở trang Sự kiện tuyển sinh, sau khi nhập tên sự kiện:
+
+- **Phiếu thông tin (4 phiếu / A4)** — A4 ngang, cắt làm 4 theo đường chấm. Đầu phiếu là **QR
+  biểu mẫu của sự kiện** (phụ huynh quét để tự điền online), dưới tiêu đề là tên sự kiện; phụ
+  huynh không quét thì viết tay họ tên HS, SĐT, lớp đăng ký.
+- **Poster để bàn A4** — A4 dọc cho kệ mica để bàn: "Đăng ký tư vấn tại đây", tên sự kiện, QR
+  lớn, 3 bước, hotline (`TRUONG_DIEN_THOAI` trong Secrets, mặc định 0911 97 71 71).
+- In màu, chọn **Thực tế / 100%** (không "Vừa trang") để QR đúng kích thước.
+
+## Phiếu viết tay
+
+Mở **Nhập phiếu giấy (phụ huynh viết tay)** ngay dưới nút bản in → gõ mỗi phiếu một dòng (họ tên
+HS, SĐT, lớp) hoặc dán nhiều dòng từ Excel → **Lưu vào Data tuyển sinh**. App kiểm tra hết các
+dòng trước (SĐT 10 số, có lớp) rồi mới lưu; trùng họ tên + SĐT thì ghi thêm vào liên hệ cũ.
+
+> Đọc chữ viết tay bằng camera điện thoại (không gõ) cần dịch vụ AI nhận dạng ảnh (có phí theo
+> lượt, dữ liệu phụ huynh gửi ra ngoài) — chưa bật. Cách không tốn gì: mời phụ huynh quét QR
+> trên phiếu để tự điền.
+
 ## Sau sự kiện
 
 - **Data tuyển sinh** hiện thông báo *"N liên hệ mới phụ huynh đăng ký qua biểu mẫu Sự kiện tuyển

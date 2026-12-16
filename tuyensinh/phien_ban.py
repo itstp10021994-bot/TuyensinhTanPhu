@@ -8,6 +8,14 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.10.0", "16/12/2026", "Bản in sự kiện: phiếu thông tin, poster để bàn A4; nhập phiếu giấy", [
+        "Trang Sự kiện tuyển sinh tạo PDF Phiếu thông tin (4 phiếu / A4 ngang, QR biểu mẫu của "
+        "sự kiện ở đầu phiếu, tên sự kiện dưới tiêu đề, ô viết tay họ tên HS, SĐT, lớp).",
+        "Poster để bàn A4 dọc: Đăng ký tư vấn tại đây, tên sự kiện, QR lớn, 3 bước, hotline.",
+        "Nhập phiếu giấy: gõ / dán nhanh họ tên HS, SĐT, lớp → Data tuyển sinh của sự kiện "
+        "(kiểm tra hết rồi mới lưu, không tạo bản trùng).",
+        "Đường dẫn biểu mẫu ngắn hơn để QR thưa, dễ quét (đường dẫn cũ vẫn dùng được).",
+    ]),
     ("2.9.3", "15/12/2026", "Chân trang hết bề ngang, nổi 3D; thêm LTA", [
         "Thanh chân trang chạy hết bề ngang màn hình (cả dưới thanh bên), hiệu ứng nổi 3D.",
         "Dòng phát triển ghi Chuyên viên Quản lý hệ thống LTA.",

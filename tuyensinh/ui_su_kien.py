@@ -12,7 +12,7 @@ from urllib.parse import urlencode, urlparse
 import pandas as pd
 import streamlit as st
 
-from . import config, su_kien as SK, ui
+from . import ban_in, config, su_kien as SK, ui
 from .schema import CHE_DO, GIOI_TINH, KHOI, NGUON_SU_KIEN, TUYEN_SINH
 
 MAX_LUOT_PHIEN = 10  # mỗi trình duyệt gửi tối đa 10 lượt / phiên
@@ -82,6 +82,81 @@ def tao_bieu_mau(key: str = "sk"):
         b.link_button("Mở thử biểu mẫu", url, icon=":material/open_in_new:")
         st.caption("In mã QR lên standee / chiếu màn hình, hoặc gửi đường dẫn qua Zalo, "
                    "Facebook. Cùng tên sự kiện, năm học, hạn thì đường dẫn luôn giống nhau.")
+    ten_gon = " ".join(ten.split())
+    st.markdown("**Bản in cho sự kiện** (PDF, in màu khổ A4)")
+    b = st.container(horizontal=True, gap="small")
+    b.download_button("Phiếu thông tin (4 phiếu / A4)",
+                      lambda: ban_in.phieu_thong_tin_pdf(ten_gon, nam, url),
+                      file_name="PhieuThongTin_SuKien.pdf", mime="application/pdf",
+                      icon=":material/receipt_long:", on_click="ignore",
+                      help="A4 ngang, cắt làm 4: QR biểu mẫu của sự kiện ở đầu phiếu, tên sự kiện "
+                           "dưới tiêu đề; phụ huynh viết họ tên HS, SĐT, lớp đăng ký")
+    b.download_button("Poster để bàn A4", lambda: ban_in.poster_pdf(ten_gon, nam, url),
+                      file_name="Poster_DangKyTuVan_SuKien.pdf", mime="application/pdf",
+                      icon=":material/table_restaurant:", on_click="ignore",
+                      help="A4 dọc cho kệ mica để bàn: Đăng ký tư vấn tại đây + QR lớn")
+    nhap_phieu_giay(key, {"ten": ten_gon, "nam_hoc": nam, "han": han})
+
+
+_COT_GIAY = {"Họ và tên học sinh": "HoTenHS", "Số điện thoại PHHS": "SDT",
+             "Đăng ký vào lớp": "Khoi"}
+
+
+def kiem_phieu_giay(sua: pd.DataFrame) -> tuple[list[dict], list[str]]:
+    """Các dòng phiếu giấy đã chuẩn hóa + lỗi từng dòng (dòng trống bỏ qua)."""
+    ok, loi = [], []
+    for i, r in enumerate(sua.to_dict("records"), 1):
+        d = {_COT_GIAY[k]: str(v or "").strip() for k, v in r.items()
+             if k in _COT_GIAY and not pd.isna(v)}
+        if not any(d.values()):
+            continue
+        d["Khoi"] = d.get("Khoi", "").removeprefix("Lớp ").strip()
+        sai = [x.replace("**", "") for x in SK.kiem_tra({**d, "TenLienHe": "-", "DongY": True})]
+        if sai:
+            loi.append(f"Dòng {i}: " + " ".join(sai))
+        else:
+            ok.append(d)
+    return ok, loi
+
+
+def _luu_giay(dong: list[dict], sk: dict) -> tuple[int, int]:
+    """Ghi các phiếu giấy (đã kiểm tra); trả về (mới, trùng ghi thêm vào liên hệ cũ)."""
+    kho = ui.storage()
+    moi = trung = 0
+    for d in dong:
+        if SK.ghi_dang_ky(kho, ui.records(TUYEN_SINH), SK.ban_ghi(d, sk)) == "moi":
+            moi += 1
+        else:
+            trung += 1
+    return moi, trung
+
+
+def nhap_phieu_giay(key: str, sk: dict):
+    """Nhập nhanh phiếu viết tay: mỗi dòng họ tên HS, SĐT, lớp → Data tuyển sinh của sự kiện."""
+    with st.expander("Nhập phiếu giấy (phụ huynh viết tay)", icon=":material/edit_note:"):
+        st.caption("Gõ nhanh từng phiếu, mỗi phiếu một dòng (có thể dán nhiều dòng từ Excel). "
+                   "Lưu vào Data tuyển sinh với Nguồn = Sự kiện tuyển sinh, Chi tiết sự kiện = "
+                   f"**{escape(sk['ten'])}**. Trùng họ tên + SĐT thì không tạo bản trùng.")
+        n = st.session_state.setdefault(f"{key}_giay_v", 0)
+        sua = st.data_editor(
+            pd.DataFrame({c: pd.Series(dtype=str) for c in _COT_GIAY}), num_rows="dynamic",
+            hide_index=True, width="stretch", key=f"{key}_giay_{n}",
+            column_config={"Đăng ký vào lớp": st.column_config.SelectboxColumn(
+                options=[f"Lớp {k}" for k in KHOI], width="small")})
+        if st.button("Lưu vào Data tuyển sinh", type="primary", icon=":material/save:",
+                     key=f"{key}_giay_luu", disabled=sua.dropna(how="all").empty):
+            dong, loi = kiem_phieu_giay(sua)
+            if loi:  # sửa hết rồi mới lưu: không lưu dở dang
+                st.error("Chưa lưu — sửa các dòng sau:\n" + "\n".join(f"- {x}" for x in loi),
+                         icon=":material/error:")
+            elif dong:
+                kq = ui.mutate(_luu_giay, dong, sk)
+                if kq is not None:
+                    st.session_state[f"{key}_giay_v"] = n + 1
+                    st.toast(f"Đã lưu {kq[0]} phiếu mới" + (
+                        f", {kq[1]} phiếu trùng ghi thêm vào liên hệ cũ" if kq[1] else ""),
+                        icon=":material/check_circle:")
+                    st.rerun()
 
 
 def bang_su_kien(ts: pd.DataFrame) -> pd.DataFrame:

@@ -31,9 +31,12 @@ def _unb64(s: str) -> bytes:
     return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
 
 
-def _ky(phan: str, bi_mat: str) -> str:
+def _ky(phan: str, bi_mat: str, n: int = 12) -> str:
     return _b64(hmac.new(f"su-kien:{bi_mat}".encode(), phan.encode(), hashlib.sha256)
-                .digest()[:12])
+                .digest()[:n])
+
+
+_TACH = "\x1f"  # mã gọn (bản 2): "tên␟2027-2028␟270115" — đường dẫn ngắn, QR thưa dễ quét
 
 
 def tao_ma(ten: str, nam_hoc: str, han: date, bi_mat: str) -> str:
@@ -43,20 +46,24 @@ def tao_ma(ten: str, nam_hoc: str, han: date, bi_mat: str) -> str:
         raise ValueError("Chưa nhập tên sự kiện.")
     if len(ten) > MAX_TEN:
         raise ValueError(f"Tên sự kiện tối đa {MAX_TEN} ký tự.")
-    phan = _b64(json.dumps({"t": ten, "n": nam_hoc, "h": han.isoformat()},
-                           ensure_ascii=False, separators=(",", ":")).encode())
-    return f"{phan}.{_ky(phan, bi_mat)}"
+    phan = _b64(_TACH.join((ten, nam_hoc, f"{han:%y%m%d}")).encode())
+    return f"{phan}.{_ky(phan, bi_mat, 9)}"
 
 
 def doc_ma(ma: str, bi_mat: str, hom_nay: date | None = None) -> tuple[dict | None, str]:
     """(sự kiện {ten, nam_hoc, han}, "") hoặc (None, lý do không mở được)."""
     try:
         phan, ky = str(ma or "").strip().split(".", 1)
-        if not hmac.compare_digest(ky, _ky(phan, bi_mat)):
+        if not hmac.compare_digest(ky, _ky(phan, bi_mat, 12 if len(ky) == 16 else 9)):
             return None, "Đường dẫn đăng ký không hợp lệ."
-        d = json.loads(_unb64(phan))
-        sk = {"ten": str(d["t"])[:MAX_TEN], "nam_hoc": str(d["n"]),
-              "han": date.fromisoformat(d["h"])}
+        raw = _unb64(phan).decode()
+        if raw.startswith("{"):  # mã bản 1 (JSON) đã phát trước đây
+            d = json.loads(raw)
+            ten, nam, han = d["t"], d["n"], date.fromisoformat(d["h"])
+        else:
+            ten, nam, h = raw.split(_TACH)
+            han = date(2000 + int(h[:2]), int(h[2:4]), int(h[4:6]))
+        sk = {"ten": str(ten)[:MAX_TEN], "nam_hoc": str(nam), "han": han}
     except Exception:  # noqa: BLE001 — mã hỏng / bị sửa
         return None, "Đường dẫn đăng ký không hợp lệ."
     if (hom_nay or date.today()) > sk["han"]:

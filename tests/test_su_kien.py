@@ -23,6 +23,14 @@ def test_ma_ky_dung_sai_va_het_han():
     assert SK.doc_ma(f"{sua}.{ky}", BM, date(2026, 12, 15))[0] is None     # sửa nội dung
     assert "hết hạn" in SK.doc_ma(ma, BM, date(2027, 1, 1))[1]
     assert SK.doc_ma("rac", BM)[0] is None
+    assert len(ma) < 80  # đường dẫn ngắn -> QR thưa, dễ quét
+
+
+def test_ma_ban_1_van_doc_duoc():
+    import json
+    phan = SK._b64(json.dumps({"t": "Open day", "n": NAM, "h": "2026-12-31"}).encode())
+    sk, _ = SK.doc_ma(f"{phan}.{SK._ky(phan, BM)}", BM, date(2026, 12, 1))
+    assert sk["ten"] == "Open day" and sk["han"] == date(2026, 12, 31)
 
 
 def _d(**k):
@@ -58,3 +66,19 @@ def test_gioi_han_goi_don():
     g = SK.GioiHan(n=2, giay=60)
     assert g.cho_phep("a", 0) and g.cho_phep("a", 1) and not g.cho_phep("a", 2)
     assert g.cho_phep("b", 2) and g.cho_phep("a", 61)
+
+
+def test_kiem_phieu_giay_va_ban_in():
+    import pandas as pd
+    from tuyensinh import ban_in
+    from tuyensinh.ui_su_kien import kiem_phieu_giay
+    sua = pd.DataFrame({"Họ và tên học sinh": ["Lê An", None, "Võ Bình"],
+                        "Số điện thoại PHHS": ["0901 234 567", None, "12345"],
+                        "Đăng ký vào lớp": ["Lớp 10", None, "Lớp 6"]})
+    ok, loi = kiem_phieu_giay(sua)
+    assert ok == [{"HoTenHS": "Lê An", "SDT": "0901 234 567", "Khoi": "10"}]
+    assert len(loi) == 1 and loi[0].startswith("Dòng 3")
+    url = "https://x.streamlit.app/?dk=" + SK.tao_ma("Ngày hội 14/12", NAM, date(2027, 1, 1), BM)
+    for pdf in (ban_in.phieu_thong_tin_pdf("Ngày hội 14/12", NAM, url),
+                ban_in.poster_pdf("Ngày hội 14/12", NAM, url)):
+        assert pdf.startswith(b"%PDF") and len(pdf) > 50_000
