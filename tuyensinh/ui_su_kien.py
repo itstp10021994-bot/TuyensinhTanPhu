@@ -13,7 +13,7 @@ import pandas as pd
 import streamlit as st
 
 from . import ban_in, config, su_kien as SK, ui
-from .schema import CHE_DO, GIOI_TINH, KHOI, NGUON_SU_KIEN, TUYEN_SINH
+from .schema import KHOI, NGUON_SU_KIEN, TUYEN_SINH
 
 MAX_LUOT_PHIEN = 10  # mỗi trình duyệt gửi tối đa 10 lượt / phiên
 XANH_DAM = "#0B3B8C"  # màu mã QR / biểu mẫu phụ huynh
@@ -111,7 +111,8 @@ def kiem_phieu_giay(sua: pd.DataFrame) -> tuple[list[dict], list[str]]:
         if not any(d.values()):
             continue
         d["Khoi"] = d.get("Khoi", "").removeprefix("Lớp ").strip()
-        sai = [x.replace("**", "") for x in SK.kiem_tra({**d, "TenLienHe": "-", "DongY": True})]
+        sai = [x.replace("**", "") for x in SK.kiem_tra({**d, "DongY": True}, can_ten_hs=True,
+                                                         khois=KHOI)]
         if sai:
             loi.append(f"Dòng {i}: " + " ".join(sai))
         else:
@@ -238,10 +239,6 @@ def _chan():
             'để nhà trường tư vấn tuyển sinh</p>')
 
 
-def _muc(so: int, ten: str):
-    st.html(f'<div class="dk-muc"><b>{so}</b>{escape(ten)}</div>')
-
-
 def trang_phhs(ma: str):
     """Biểu mẫu phụ huynh (không đăng nhập). Chỉ ghi thêm liên hệ, không hiện dữ liệu nào."""
     st.html(_CSS)
@@ -266,41 +263,19 @@ def trang_phhs(ma: str):
                 st.rerun()
         _chan()
         return
-    st.html('<p class="dk-loi-moi">Kính chào quý phụ huynh! Vui lòng điền vài thông tin bên dưới '
-            '(khoảng 1 phút), nhà trường sẽ liên hệ tư vấn. Mục có dấu <b>*</b> là bắt buộc.</p>')
+    st.html('<p class="dk-loi-moi">Kính chào quý phụ huynh! Vui lòng để lại <b>họ tên, khối lớp '
+            'cần tư vấn và số điện thoại</b> — nhà trường sẽ liên hệ tư vấn sớm nhất.</p>')
     with st.form("dk_form", border=False):
-        _muc(1, "Thông tin học sinh")
-        ho_ten = st.text_input("Họ và tên học sinh *", max_chars=80,
-                               placeholder="Vd Nguyễn Minh An")
-        c1, c2 = st.columns(2)
-        ngay_sinh = c1.date_input("Ngày sinh", value=None, format="DD/MM/YYYY",
-                                  min_value=date(1990, 1, 1), max_value=date.today())
-        gioi_tinh = c2.selectbox("Giới tính", GIOI_TINH, index=None, placeholder="Chọn")
-        c1, c2 = st.columns(2)
-        khoi = c1.selectbox("Đăng ký vào lớp *", KHOI, index=None, placeholder="Chọn lớp",
-                            format_func=lambda k: f"Lớp {k}")
-        phan_he = c2.selectbox("Chương trình", ["IEP", "ESL", "Chưa rõ"], index=None,
-                               placeholder="Chọn")
-        c1, c2 = st.columns(2)
-        che_do = c1.selectbox("Chế độ mong muốn", CHE_DO, index=None, placeholder="Chọn")
-        truong = c2.text_input("Trường đang học", max_chars=120, placeholder="Vd THCS Tân Phú")
-        _muc(2, "Thông tin phụ huynh")
-        c1, c2 = st.columns(2)
-        ten_ph = c1.text_input("Họ tên phụ huynh *", max_chars=80)
-        sdt = c2.text_input("Số điện thoại *", max_chars=15, placeholder="0901 234 567")
-        _muc(3, "Nhu cầu tư vấn")
-        cau_hoi = st.text_area("Quý phụ huynh cần nhà trường tư vấn thêm điều gì?",
-                               max_chars=1000, height=96,
-                               placeholder="Vd học phí, xe đưa đón, chương trình tiếng Anh…")
+        ten_ph = st.text_input("Họ tên phụ huynh *", max_chars=80, placeholder="Vd Nguyễn Văn An")
+        khoi = st.selectbox("Khối lớp cần tư vấn *", SK.KHOI_TU_VAN, index=None,
+                            placeholder="Chọn khối", format_func=lambda k: f"Khối {k}")
+        sdt = st.text_input("Số điện thoại *", max_chars=15, placeholder="0901 234 567")
         with st.container(key="dk_hp"):  # ô bẫy: người thật không thấy, máy gửi tự động điền
             bay = st.text_input("Website", key="dk_web", label_visibility="collapsed")
         dong_y = st.checkbox("Tôi đồng ý để nhà trường liên hệ tư vấn *")
         gui = st.form_submit_button("Gửi đăng ký", icon=":material/send:", width="stretch")
     if gui:
-        d = {"HoTenHS": ho_ten, "NgaySinh": ngay_sinh.isoformat() if ngay_sinh else None,
-             "GioiTinh": gioi_tinh, "Khoi": khoi, "PhanHe": phan_he, "CheDo": che_do,
-             "TruongCu": truong, "TenLienHe": ten_ph, "SDT": sdt, "CauHoi": cau_hoi,
-             "DongY": dong_y}
+        d = {"Khoi": khoi, "TenLienHe": ten_ph, "SDT": sdt, "DongY": dong_y}
         loi = SK.kiem_tra(d)
         if loi:
             st.error("\n".join(f"- {x}" for x in loi), icon=":material/error:")

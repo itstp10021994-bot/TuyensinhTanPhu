@@ -8,6 +8,11 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.11.0", "16/12/2026", "Biểu mẫu sự kiện chỉ hỏi phụ huynh", [
+        "Biểu mẫu online chỉ còn: họ tên phụ huynh, khối lớp cần tư vấn (khối 6–12), số điện "
+        "thoại (và ô đồng ý liên hệ).",
+        "Họ tên HS ghi tạm \"Con của PH …\" để Tuyển sinh sửa khi gọi tư vấn.",
+    ]),
     ("2.10.1", "16/12/2026", "Phiếu thông tin: mã QR nhỏ gọn hơn", [
         "QR trên phiếu thông tin thu từ 27 mm xuống 19 mm (gọn bằng khối hotline), ô mã đều "
         "nhau để vẫn quét tốt.",

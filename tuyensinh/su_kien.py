@@ -16,7 +16,7 @@ import time
 from datetime import date
 
 from . import services
-from .schema import KHOI, NGUON_SU_KIEN, TUYEN_SINH
+from .schema import NGUON_SU_KIEN, TUYEN_SINH
 
 THAM_SO = "dk"  # ?dk=<mã> trên đường dẫn
 MAX_TEN = 120
@@ -71,15 +71,19 @@ def doc_ma(ma: str, bi_mat: str, hom_nay: date | None = None) -> tuple[dict | No
     return sk, ""
 
 
-def kiem_tra(d: dict) -> list[str]:
-    """Lỗi nhập của phụ huynh (rỗng = hợp lệ)."""
+# Biểu mẫu online chỉ hỏi phụ huynh: họ tên, khối cần tư vấn (6–12), SĐT
+KHOI_TU_VAN = tuple(str(k) for k in range(6, 13))
+
+
+def kiem_tra(d: dict, can_ten_hs: bool = False, khois: tuple = KHOI_TU_VAN) -> list[str]:
+    """Lỗi nhập (rỗng = hợp lệ). Biểu mẫu online không hỏi tên học sinh; phiếu giấy có hỏi."""
     loi = []
-    if not str(d.get("HoTenHS") or "").strip():
+    if can_ten_hs and not str(d.get("HoTenHS") or "").strip():
         loi.append("Nhập **họ và tên học sinh**.")
-    if str(d.get("Khoi") or "") not in KHOI:
-        loi.append("Chọn **khối (lớp)** đăng ký.")
-    if not str(d.get("TenLienHe") or "").strip():
+    if not can_ten_hs and not str(d.get("TenLienHe") or "").strip():
         loi.append("Nhập **họ tên phụ huynh**.")
+    if str(d.get("Khoi") or "") not in khois:
+        loi.append(f"Chọn **khối cần tư vấn** (khối {khois[0]}–{khois[-1]}).")
     sdt = services.normalize_phone(d.get("SDT"))
     if not re.fullmatch(r"0\d{9}", sdt or ""):
         loi.append("**Số điện thoại** chưa đúng (10 số, vd 0901234567).")
@@ -98,7 +102,9 @@ def ban_ghi(d: dict, sk: dict, hom_nay: date | None = None) -> dict:
         "NamHoc": sk["nam_hoc"], "NgayLienHe": (hom_nay or date.today()).isoformat(),
         "SDT": services.normalize_phone(d.get("SDT")), "Nguon": NGUON_SU_KIEN,
         "SuKien": sk["ten"], "TenLienHe": s["TenLienHe"], "TrangThai": "Tư vấn",
-        "HoTenHS": s["HoTenHS"], "Khoi": str(d.get("Khoi") or ""),
+        # chưa có tên học sinh (biểu mẫu chỉ hỏi phụ huynh): ghi tạm, Tuyển sinh sửa khi gọi tư vấn
+        "HoTenHS": s["HoTenHS"] or f"Con của PH {s['TenLienHe'] or '(chưa rõ)'}",
+        "Khoi": str(d.get("Khoi") or ""),
         "PhanHe": d.get("PhanHe") if d.get("PhanHe") in ("IEP", "ESL") else "",
         "GioiTinh": d.get("GioiTinh") if d.get("GioiTinh") in ("Nam", "Nữ") else "",
         "CheDo": d.get("CheDo") if d.get("CheDo") in ("Nội trú", "Bán trú", "Ngoại trú") else "",
