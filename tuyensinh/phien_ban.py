@@ -8,6 +8,10 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.10.1", "16/12/2026", "Phiếu thông tin: mã QR nhỏ gọn hơn", [
+        "QR trên phiếu thông tin thu từ 27 mm xuống 19 mm (gọn bằng khối hotline), ô mã đều "
+        "nhau để vẫn quét tốt.",
+    ]),
     ("2.10.0", "16/12/2026", "Bản in sự kiện: phiếu thông tin, poster để bàn A4; nhập phiếu giấy", [
         "Trang Sự kiện tuyển sinh tạo PDF Phiếu thông tin (4 phiếu / A4 ngang, QR biểu mẫu của "
         "sự kiện ở đầu phiếu, tên sự kiện dưới tiêu đề, ô viết tay họ tên HS, SĐT, lớp).",

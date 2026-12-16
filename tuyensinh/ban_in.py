@@ -50,9 +50,14 @@ def _theo_cao(im: Image.Image, cao: int) -> Image.Image:
 def _qr(url: str, canh: int, error: str = "m") -> Image.Image:
     import segno
 
-    b = io.BytesIO()
-    segno.make(url, error=error).save(b, kind="png", scale=10, border=0, dark="#0B3B8C")
-    return Image.open(b).convert("RGB").resize((canh, canh), Image.NEAREST)
+    qr = segno.make(url, error=error)
+    n = qr.symbol_size(border=0)[0]
+    b = io.BytesIO()  # mỗi ô đúng số nguyên điểm ảnh (ô đều nhau, máy quét đọc chuẩn)
+    qr.save(b, kind="png", scale=max(1, canh // n), border=0, dark="#0B3B8C")
+    ma = Image.open(b).convert("RGB")
+    nen = Image.new("RGB", (canh, canh), "white")
+    nen.paste(ma, ((canh - ma.width) // 2, (canh - ma.height) // 2))
+    return nen
 
 
 def _vua(d: ImageDraw.ImageDraw, text: str, kieu: str, pt: float, rong: int,
@@ -99,10 +104,10 @@ def _phieu(ten: str, nam_hoc: str, url: str, qr: Image.Image) -> Image.Image:
     # đầu phiếu: logo · hotline · QR
     logo = _theo_cao(_anh("logo_truong.png"), mm(11))
     im.alpha_composite(logo, (mm(8), mm(7)))
-    q = mm(27)
-    qx, qy = W - mm(7) - q, mm(4)
-    im.paste(qr.resize((q, q), Image.NEAREST), (qx, qy))
-    _giua(d, qx + q // 2, qy + q + mm(0.8), "Quét để đăng ký", _font("SemiBold", 6.5), XANH)
+    q = qr.width  # 19 mm: gọn bằng khối hotline
+    qx, qy = W - mm(8) - q, mm(5)
+    im.paste(qr, (qx, qy))
+    _giua(d, qx + q // 2, qy + q + mm(0.7), "Quét để đăng ký", _font("SemiBold", 6), XANH)
     hx = qx - mm(3)
     d.text((hx, mm(7.5)), "Hotline tư vấn", font=_font("Bold", 8), fill=XANH, anchor="ra")
     f = _font("Bold", 9.5)
@@ -130,7 +135,7 @@ def phieu_thong_tin_pdf(ten: str, nam_hoc: str, url: str) -> bytes:
     """A4 ngang, 4 phiếu giống nhau, đường cắt chấm ở giữa."""
     W, H = mm(297), mm(210)
     trang = Image.new("RGBA", (W, H), "white")
-    p = _phieu(ten, nam_hoc, url, _qr(url, mm(27), error="l"))  # mã thưa: QR nhỏ vẫn dễ quét
+    p = _phieu(ten, nam_hoc, url, _qr(url, mm(19), error="l"))  # mã thưa: QR nhỏ vẫn dễ quét
     for x in (0, W - p.width):
         for y in (0, H - p.height):
             trang.alpha_composite(p, (x, y))
