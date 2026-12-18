@@ -99,3 +99,37 @@ def test_power_automate_lan_doi_cuoi(monkeypatch):
          "LastItemDeletedDate": "2026-10-31T04:00:00Z"}]})
     moc = pa.lan_doi_cuoi(["Data_NhapHoc", "Khac"])
     assert moc == {"Data_NhapHoc": convert.utc("2026-10-31T04:00:00Z")}
+
+
+def test_loi_ket_noi_khong_giu_10_phut(monkeypatch):
+    """List tùy chọn đọc lỗi tạm thời: thử lại 1 lần; vẫn lỗi thì chỉ giữ lỗi ~20 giây."""
+    monkeypatch.setattr(ui.time, "sleep", lambda s: None)
+
+    class Loi:
+        def __init__(self, ds):
+            self.ds, self.goi = list(ds), 0
+
+        def list_items(self, name):
+            self.goi += 1
+            x = self.ds.pop(0)
+            if isinstance(x, Exception):
+                raise x
+            return x
+
+    ui._data_store()["lists"].pop("DanhMuc_TaiKhoan", None)
+    k = Loi([RuntimeError("Power Automate GET -> 502"), [{"id": "1"}]])
+    e = ui._fetch(k, "DanhMuc_TaiKhoan", 0, optional=True)
+    assert k.goi == 2 and e["error"] == "" and e["items"] == [{"id": "1"}]
+    assert ui._fresh(e)
+
+    ui._data_store()["lists"].pop("DanhMuc_TaiKhoan", None)
+    k = Loi([RuntimeError("timeout"), RuntimeError("timeout")])
+    e = ui._fetch(k, "DanhMuc_TaiKhoan", 0, optional=True)
+    assert e["error"] and e["items"] == []
+    assert ui.TTL - (ui.time.monotonic() - e["at"]) <= ui.LOI_THU_LAI + 1  # đọc lại sớm
+
+    ui._data_store()["lists"].pop("DanhMuc_TaiKhoan", None)
+    k = Loi([RuntimeError("List 'DanhMuc_TaiKhoan' does not exist")])
+    e = ui._fetch(k, "DanhMuc_TaiKhoan", 0, optional=True)
+    assert k.goi == 1 and ui._fresh(e)  # chưa tạo list: không thử lại, giữ như cũ
+    ui._data_store()["lists"].pop("DanhMuc_TaiKhoan", None)

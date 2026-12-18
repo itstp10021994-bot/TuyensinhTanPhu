@@ -8,6 +8,12 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.11.3", "18/12/2026", "Tự đọc lại list khi lỗi kết nối tạm thời", [
+        "List đọc lỗi kết nối (Power Automate chậm / giới hạn lượt) tự thử lại ngay 1 lần, "
+        "vẫn lỗi thì tự đọc lại sau 20 giây thay vì giữ lỗi 10 phút (trước đây làm màn hình "
+        "đăng nhập không thấy tài khoản).",
+        "Cài đặt → Tài khoản: nút Thử lại và chi tiết lỗi cho Quản trị.",
+    ]),
     ("2.11.2", "16/12/2026", "Trang Sự kiện: 3 ô bản in nổi bật", [
         "Phiếu thông tin, Poster để bàn, Nhập phiếu giấy thành 3 ô bằng nhau (biểu tượng, mô "
         "tả, nút bấm cùng cỡ); Nhập phiếu giấy mở trong hộp thoại riêng.",

@@ -54,9 +54,15 @@ def render_tai_khoan():
     items = ui.records(TAI_KHOAN, optional=True)
     err = ui.list_error(TAI_KHOAN)
     ten_list = config.list_name(TAI_KHOAN.name)
-    if err and "does not exist" not in err and "404" not in err:
-        st.error(f"Không đọc được list **{ten_list}** (lỗi kết nối). Bấm ⟳ để thử lại.",
+    if err and not ui.la_chua_co_list(err):
+        c1, c2 = st.columns([4, 1], vertical_alignment="center")
+        c1.error(f"Không đọc được list **{ten_list}** (lỗi kết nối tới SharePoint / Power "
+                 "Automate). App tự đọc lại sau ít giây; hoặc bấm **Thử lại**.",
                  icon=":material/cloud_off:")
+        c2.button("Thử lại", icon=":material/refresh:", width="stretch", on_click=ui.refresh,
+                  key="tk_thu_lai")
+        with st.expander("Chi tiết lỗi (gửi cho người phụ trách kỹ thuật)"):
+            st.code(ui.an_bi_mat(err[:1500]), language=None, wrap_lines=True)
         return
     if err:
         c1, c2 = st.columns([3, 1.2], vertical_alignment="center")

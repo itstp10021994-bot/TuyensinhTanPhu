@@ -136,6 +136,7 @@ def storage() -> Storage:
 
 
 TTL = 600  # giây: dữ liệu sửa thẳng trên SharePoint hiện lên app sau tối đa 10 phút
+LOI_THU_LAI = 20  # giây: list đọc lỗi kết nối (flow chậm / giới hạn lượt) tự đọc lại sau ngần này
 KIEM_TRA = 30  # giây: hỏi SharePoint list nào vừa đổi / xóa dòng để tải lại ngay
 
 
@@ -238,15 +239,29 @@ def _fetch(st_obj: Storage, name: str, version: int, optional: bool = False) -> 
         if not _fresh(e, version):
             err = ""
             luc = datetime.now(timezone.utc)
-            try:
-                items = st_obj.list_items(name)
-            except Exception as ex:  # list tùy chọn (vd danh mục) chưa có: không chặn app
-                if not optional:
-                    raise
-                items, err = [], str(ex)
-            e.update(version=version, at=time.monotonic(), items=items, frames={}, memo={},
+            items = None
+            for lan in range(2):  # lỗi kết nối tạm thời: thử lại 1 lần
+                try:
+                    items, err = st_obj.list_items(name), ""
+                    break
+                except Exception as ex:  # list tùy chọn (vd danh mục) chưa có: không chặn app
+                    if not optional:
+                        raise
+                    err = str(ex)
+                    if la_chua_co_list(err) or lan:
+                        break
+                    time.sleep(2)
+            at = time.monotonic()
+            if err and not la_chua_co_list(err):
+                at -= TTL - LOI_THU_LAI  # không giữ lỗi kết nối 10 phút: đọc lại sau 20 giây
+            e.update(version=version, at=at, items=items or [], frames={}, memo={},
                      error=err, luc=luc, cu=False, ghi_moc=None)
     return e
+
+
+def la_chua_co_list(err: str) -> bool:
+    """Lỗi do list chưa được tạo trên SharePoint (khác lỗi kết nối)."""
+    return "does not exist" in str(err) or "404" in str(err)
 
 
 def preload(*lds: ListDef, optional: tuple = ()):
