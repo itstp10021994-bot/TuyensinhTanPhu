@@ -88,3 +88,31 @@ def test_trang_thai_ghep_khoi_phuc_va_bao_cao(tmp_path):
     CE.khoi_phuc(st, ghi_an, "Cô Q")
     assert st.get_item(NHAP_HOC.name, a["id"])["EmailSLL"] == "cu@gmail.com"
     assert st.get_item(CAP_NHAT_EMAIL.name, ghi_an["id"])["KetQua"].startswith(CE.DA_KHOI_PHUC)
+
+
+def test_gvcn_ma_lop_va_luu_bang(tmp_path):
+    st, a = _kho(tmp_path)
+    ma = CE.ma_lop(NAM, "6A1", "k")
+    assert len(ma) == 6 and ma.isdigit() and ma != CE.ma_lop(NAM, "7A2", "k")
+    assert CE.dung_ma_lop(NAM, "6A1", f" {ma[:3]} {ma[3:]} ", "k")
+    assert not CE.dung_ma_lop(NAM, "7A2", ma, "k")
+    nh = st.list_items(NHAP_HOC.name)
+    hs = CE.hs_lop(nh, NAM, "6A1")
+    assert [r["HoTen"] for r in hs] == ["Lê Thiên An", "Lê Thiên Anh"]
+    anh = hs[1]
+    # email sai định dạng: không ghi gì
+    n, sai = CE.luu_lop(st, hs, {str(anh["id"]): "abc"}, NAM, "6A1", "Cô Hoa", [])
+    assert n == 0 and sai and st.list_items(CAP_NHAT_EMAIL.name) == []
+    # lần đầu: em đã có email (giữ nguyên) vẫn được xác nhận; em mới điền được ghi
+    em = {str(a["id"]): "cu@gmail.com", str(anh["id"]): " Anh.PH@Gmail.com "}
+    n, sai = CE.luu_lop(st, hs, em, NAM, "6A1", "Cô Hoa", [])
+    assert (n, sai) == (2, [])
+    assert st.get_item(NHAP_HOC.name, anh["id"])["EmailSLL"] == "anh.ph@gmail.com"
+    log = st.list_items(CAP_NHAT_EMAIL.name)
+    assert all(CE.la_da_cap_nhat(r["KetQua"]) and "Cô Hoa" in r["KetQua"] for r in log)
+    tt = CE.trang_thai(st.list_items(NHAP_HOC.name), log, NAM)
+    assert set(tt.loc[tt["Lớp"] == "6A1", "Trạng thái"]) == {CE.TT_DA}
+    # lưu lại không đổi gì: không ghi thêm
+    hs = CE.hs_lop(st.list_items(NHAP_HOC.name), NAM, "6A1")
+    assert CE.luu_lop(st, hs, {str(r["id"]): r["EmailSLL"] for r in hs}, NAM, "6A1", "Cô Hoa",
+                      log) == (0, [])

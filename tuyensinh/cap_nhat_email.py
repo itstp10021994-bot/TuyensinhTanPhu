@@ -190,3 +190,68 @@ def khoi_phuc(storage, dong: dict, nguoi: str = "") -> None:
     storage.update_item(NHAP_HOC.name, dong["NhapHocID"], {"EmailSLL": dong.get("EmailCu") or ""})
     storage.update_item(CAP_NHAT_EMAIL.name, dong["id"], {
         "KetQua": DA_KHOI_PHUC + (f" — {nguoi}" if nguoi else "")})
+
+
+# ------------------------------------------------------------------ giáo viên chủ nhiệm nhập
+DA_GVCN = "Đã cập nhật (GVCN"  # + " <tên>)" — bắt đầu bằng DA_CAP_NHAT nên tính là đã cập nhật
+
+
+def ma_lop(nam_hoc: str, lop: str, bi_mat: str) -> str:
+    """Mã xác nhận 6 số của một lớp (nhân viên gửi riêng cho GVCN lớp đó)."""
+    h = hmac.new(f"gvcn:{bi_mat}".encode(), f"{nam_hoc}|{lop}".encode(), hashlib.sha256)
+    return f"{int.from_bytes(h.digest()[:4], 'big') % 1_000_000:06d}"
+
+
+def dung_ma_lop(nam_hoc: str, lop: str, ma: str, bi_mat: str) -> bool:
+    return hmac.compare_digest(re.sub(r"\D", "", str(ma or "")), ma_lop(nam_hoc, lop, bi_mat))
+
+
+def hs_lop(nh_items: list[dict], nam_hoc: str, lop: str) -> list[dict]:
+    """Học sinh đang học của lớp, xếp theo tên (họ tên cuối) như sổ điểm."""
+    ds = [r for r in dang_hoc(nh_items, nam_hoc) if str(r.get("LopHoc") or "").strip() == lop]
+    return sorted(ds, key=lambda r: (_chuan_ten(r.get("HoTen")).split() or [""])[::-1])
+
+
+def kiem_email(email: str) -> bool:
+    return bool(_EMAIL.fullmatch(str(email or "").strip()))
+
+
+def luu_lop(storage, hs: list[dict], emails: dict, nam_hoc: str, lop: str, gvcn: str,
+            log: list[dict], progress=None) -> tuple[int, list[str]]:
+    """GVCN lưu bảng email của lớp: ghi Email SLL dòng đổi; ghi nhật ký dòng đổi hoặc chưa xác
+    nhận năm nay (để tính "đã cập nhật"). Email sai định dạng: không ghi gì, trả về lỗi."""
+    sai = [f"{r.get('HoTen')}: “{emails.get(str(r['id']), '')}”" for r in hs
+           if str(emails.get(str(r["id"])) or "").strip()
+           and not kiem_email(emails.get(str(r["id"])))]
+    if sai:
+        return 0, sai
+    da_xn = {str(r.get("NhapHocID")) for r in log
+             if la_da_cap_nhat(r.get("KetQua")) and str(r.get("NamHoc") or "") == nam_hoc}
+    viec = []
+    for r in hs:
+        moi = str(emails.get(str(r["id"])) or "").strip().lower()
+        cu = str(r.get("EmailSLL") or "").strip()
+        if moi and (moi != cu.lower() or str(r["id"]) not in da_xn):
+            viec.append((r, moi, cu))
+    if not viec:
+        return 0, []
+    _dam_bao_list(storage)
+    kq = f"{DA_GVCN}{(': ' + gvcn) if gvcn else ''})"
+    luc = f"{datetime.now():%Y-%m-%d %H:%M:%S}"
+    from concurrent.futures import ThreadPoolExecutor
+
+    def mot(v):
+        r, moi, cu = v
+        if moi != cu.lower():
+            storage.update_item(NHAP_HOC.name, r["id"], {"EmailSLL": moi})
+        storage.create_item(CAP_NHAT_EMAIL.name, {
+            "ThoiGian": luc, "NamHoc": nam_hoc, "HoTen": r.get("HoTen") or "", "LopHoc": lop,
+            "Email": moi, "EmailCu": cu, "KetQua": kq, "NhapHocID": str(r["id"])})
+
+    xong = 0
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for _ in pool.map(mot, viec):
+            xong += 1
+            if progress:
+                progress(xong, len(viec))
+    return xong, []

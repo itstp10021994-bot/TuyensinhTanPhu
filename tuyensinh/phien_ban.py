@@ -8,6 +8,12 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.18.0", "23/12/2026", "Email phụ huynh: giáo viên chủ nhiệm nhập theo lớp", [
+        "Biểu mẫu dành cho GVCN: chọn GVCN lớp, ghi họ tên, nhập mã lớp 6 số → bảng học sinh "
+        "(STT, họ tên, ngày sinh, email phụ huynh) để điền / sửa / dán cả cột → Lưu email.",
+        "Trang Email phụ huynh: bảng mã lớp gửi GVCN (tải Excel kèm đường dẫn); thống kê, 4 tab, "
+        "báo cáo giữ nguyên. Sai mã 8 lần / 10 phút thì lớp tạm khóa.",
+    ]),
     ("2.17.0", "23/12/2026", "Trang Email phụ huynh riêng, phân quyền", [
         "Cập nhật email phụ huynh thành trang riêng trên thanh bên (nhóm Tuyển sinh) với quyền "
         "\"Email phụ huynh\": vai trò Tuyển sinh và Giáo vụ có sẵn, tài khoản khác Quản trị bật "

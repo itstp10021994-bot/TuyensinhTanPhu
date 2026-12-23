@@ -27,91 +27,145 @@ def duong_dan(ma: str) -> str:
     return f"{goc}?{urlencode({CE.THAM_SO: ma})}"
 
 
-# ------------------------------------------------------------------ phụ huynh
+# ------------------------------------------------------------------ giáo viên chủ nhiệm
+_CSS_GVCN = """<style>
+.block-container {max-width: 860px !important}
+[class*="st-key-em_bang"] {background:#fff; border:1px solid #DCE5F3; border-radius:18px;
+  padding: 16px 16px 10px; box-shadow: 0 6px 22px rgba(15,40,90,.07)}
+.em-lop {display:flex; flex-wrap:wrap; gap:.4rem .9rem; align-items:center; color:#3B4A63;
+  margin: 2px 2px 8px}
+.em-lop b {color:#0B3B8C; font-size:1.15rem}
+.em-lop span {background:#E8F0FC; color:#0B3B8C; border-radius:999px; padding:2px 10px;
+  font-size:.82rem; font-weight:600}
+</style>"""
+
+
+@st.cache_resource
+def _sai_ma():
+    from .su_kien import GioiHan
+    return GioiHan(n=8, giay=600)  # tối đa 8 lần nhập sai mã / 10 phút mỗi lớp
+
+
+def _bi_khoa(khoa: str) -> bool:
+    import time
+    g = _sai_ma()
+    return len([t for t in g.luot.get(khoa, []) if time.time() - t < g.giay]) >= g.n
+
+
+def _ngay(v) -> str:
+    d = pd.to_datetime(v, errors="coerce")
+    return "" if pd.isna(d) else f"{d:%d/%m/%Y}"
+
+
 def trang_phhs(ma: str):
-    st.html(USK._CSS)
+    """Biểu mẫu cho GVCN (?em=<mã>): chọn lớp + mã lớp → bảng học sinh điền email."""
+    st.html(USK._CSS + _CSS_GVCN)
     S = st.session_state
-    dot, loi = CE.doc_ma(ma, ui.cookie_secret())
+    bm = ui.cookie_secret()
+    dot, loi = CE.doc_ma(ma, bm)
     USK._hero(None, "Cập nhật email phụ huynh",
-              f"📧 Năm học {dot['nam_hoc']}" if dot else None)
+              f"👩‍🏫 Dành cho GVCN · năm học {dot['nam_hoc']}" if dot else None)
     muc_dich = "nhà trường gửi thông tin học tập, thông báo cho phụ huynh"
     if not dot:
         st.html(f'<div class="dk-xong"><div class="ico">🔒</div><h3>Không mở được biểu mẫu</h3>'
-                f'<p>{escape(loi)} Vui lòng liên hệ giáo viên chủ nhiệm để được hỗ trợ.</p></div>')
+                f'<p>{escape(loi)} Vui lòng liên hệ bộ phận Tuyển sinh.</p></div>')
         USK._chan(muc_dich)
         return
-    if S.get("em_xong"):
-        da = S.get("em_da") or {}
-        st.html('<div class="dk-xong"><div class="ico">✅</div><h3>Cảm ơn quý phụ huynh!</h3>'
-                '<p>Nhà trường đã nhận email'
-                + (f' <b>{escape(da.get("email", ""))}</b> của học sinh '
-                   f'<b>{escape(da.get("ten", ""))}</b> (lớp {escape(da.get("lop", ""))})'
-                   if da else "") + '.</p></div>')
-        if S.get("em_luot", 0) < MAX_LUOT_PHIEN:
-            g1, g2 = st.columns(2)
-            if da and g1.button("Nhập sai? Sửa lại", icon=":material/edit:", width="stretch"):
-                S.pop("em_xong", None)  # mở lại biểu mẫu với thông tin vừa nhập để sửa
-                S["em_ten"], S["em_lop"], S["em_mail"] = da["ten"], da["lop"], da["email"]
-                st.rerun()
-            if g2.button("Cập nhật cho học sinh khác", icon=":material/person_add:",
-                         width="stretch"):
-                for k in ("em_xong", "em_da", "em_ten", "em_lop", "em_mail"):
-                    S.pop(k, None)
-                st.rerun()
-        USK._chan(muc_dich)
-        return
+    nam = dot["nam_hoc"]
     nh = ui.records(NHAP_HOC)
-    lops = CE.ds_lop(nh, dot["nam_hoc"])
-    st.html('<p class="dk-loi-moi">Kính chào quý phụ huynh! Vui lòng nhập <b>họ tên học sinh, '
-            'lớp và email</b> để nhà trường gửi thông báo, kết quả học tập.</p>')
-    with st.form("em_form", border=False):
-        ho_ten = st.text_input("Họ và tên học sinh *", max_chars=80, key="em_ten",
-                               placeholder="Ghi đầy đủ, có dấu — vd Nguyễn Minh An")
-        if S.get("em_lop") not in lops:
-            S.pop("em_lop", None)
-        lop = st.selectbox("Lớp *", lops, index=None, placeholder="Chọn lớp", key="em_lop")
-        email = st.text_input("Email phụ huynh *", max_chars=120, key="em_mail",
-                              placeholder="vd tenphuhuynh@gmail.com")
-        with st.container(key="dk_hp"):  # ô bẫy chống máy gửi tự động
-            bay = st.text_input("Website", key="em_web", label_visibility="collapsed")
-        gui = st.form_submit_button("Gửi cập nhật", icon=":material/send:", width="stretch")
-    van_gui = False
-    if S.get("em_hoi"):  # lần trước không tìm thấy học sinh: phụ huynh xác nhận vẫn gửi
-        st.warning(f"Nhà trường **chưa tìm thấy** học sinh **{escape(S['em_hoi'][0])}** lớp "
-                   f"**{escape(S['em_hoi'][1])}**. Quý phụ huynh kiểm tra lại họ tên (đầy đủ, có "
-                   "dấu) và lớp rồi bấm Gửi lại; nếu chắc chắn đúng, bấm **Vẫn gửi** để nhà "
-                   "trường kiểm tra.", icon=":material/search_off:")
-        van_gui = st.button("Vẫn gửi", icon=":material/send:", key="em_van_gui")
-    if gui or van_gui:
-        if gui:
-            S.pop("em_hoi", None)
-        loi = CE.kiem_tra(ho_ten, lop, email, lops)
-        if loi:
-            st.error("\n".join(f"- {x}" for x in loi), icon=":material/error:")
-        elif gui and not CE.tim_hs(nh, dot["nam_hoc"], ho_ten, lop):
-            S["em_hoi"] = (" ".join(ho_ten.split()), lop)  # cho phụ huynh sửa trước khi ghi
-            st.rerun()
-        elif bay or S.get("em_luot", 0) >= MAX_LUOT_PHIEN:
-            S["em_xong"] = True
-            st.rerun()
-        elif not _gioi_han().cho_phep(dot["nam_hoc"]):
-            st.warning("Hệ thống đang nhận nhiều lượt, quý phụ huynh vui lòng gửi lại sau ít phút.",
+    lops = CE.ds_lop(nh, nam)
+    lop = S.get("em_lop_ok")
+    if lop not in lops:  # bước 1: chọn lớp + mã lớp
+        S.pop("em_lop_ok", None)
+        st.html('<p class="dk-loi-moi">Kính chào thầy cô! Chọn <b>lớp chủ nhiệm</b> và nhập '
+                '<b>mã lớp</b> (bộ phận Tuyển sinh gửi) để mở danh sách học sinh, sau đó điền '
+                'email phụ huynh vào bảng.</p>')
+        with st.form("em_vao", border=False):
+            lop_chon = st.selectbox("GVCN lớp *", lops, index=None, placeholder="Chọn lớp")
+            gv = st.text_input("Họ tên giáo viên chủ nhiệm *", max_chars=80,
+                               placeholder="Vd Nguyễn Thị Hoa")
+            ma_lop = st.text_input("Mã lớp *", max_chars=8, type="password",
+                                   placeholder="6 số do bộ phận Tuyển sinh gửi")
+            vao = st.form_submit_button("Mở danh sách lớp", icon=":material/login:",
+                                        width="stretch")
+        if vao:
+            if not lop_chon or not gv.strip() or not ma_lop.strip():
+                st.error("Chọn lớp, nhập họ tên và mã lớp.", icon=":material/error:")
+            elif _bi_khoa(f"{nam}|{lop_chon}"):
+                st.error("Nhập sai mã quá nhiều lần — vui lòng thử lại sau 10 phút.",
+                         icon=":material/lock_clock:")
+            elif not CE.dung_ma_lop(nam, lop_chon, ma_lop, bm):
+                _sai_ma().cho_phep(f"{nam}|{lop_chon}")  # đếm lần sai
+                st.error("Mã lớp chưa đúng. Kiểm tra lại mã bộ phận Tuyển sinh đã gửi.",
+                         icon=":material/error:")
+            else:
+                S["em_lop_ok"], S["em_gv"] = lop_chon, " ".join(gv.split())
+                st.rerun()
+        USK._chan(muc_dich)
+        return
+
+    # bước 2: bảng học sinh của lớp
+    hs = CE.hs_lop(nh, nam, lop)
+    co = sum(1 for r in hs if str(r.get("EmailSLL") or "").strip())
+    st.html(f'<div class="em-lop">Lớp <b>{escape(lop)}</b><span>{len(hs)} học sinh</span>'
+            f'<span>{co} đã có email</span><span>GVCN: {escape(S.get("em_gv", ""))}</span>'
+            '</div>')
+    if "em_luu" in S:  # giữ thông báo đến lần lưu / đổi lớp sau
+        n = S["em_luu"]
+        st.success(f"Đã lưu email của **{n}** học sinh lớp {lop}. Cảm ơn thầy cô!" if n else
+                   "Không có thay đổi nào cần lưu.", icon=":material/check_circle:")
+    bang = pd.DataFrame([{"id": str(r["id"]), "STT": i, "Họ và tên học sinh": r.get("HoTen") or "",
+                          "Ngày sinh": _ngay(r.get("NgaySinh")),
+                          "Email phụ huynh": str(r.get("EmailSLL") or "")}
+                         for i, r in enumerate(hs, 1)])
+    st.caption("Điền / sửa cột **Email phụ huynh** (bấm vào ô để gõ, có thể dán cả cột từ Excel). "
+               "Ô để trống: chưa có email. Xong bấm **Lưu email**.")
+    with st.container(key="em_bang"):
+        sua = st.data_editor(
+            bang, hide_index=True, width="stretch", num_rows="fixed",
+            height=min(40 + 35 * len(bang), 720), disabled=["STT", "Họ và tên học sinh",
+                                                            "Ngày sinh"],
+            column_order=["STT", "Họ và tên học sinh", "Ngày sinh", "Email phụ huynh"],
+            column_config={
+                "STT": st.column_config.NumberColumn(width=50),
+                "Họ và tên học sinh": st.column_config.TextColumn(width="medium"),
+                "Ngày sinh": st.column_config.TextColumn(width=100),
+                "Email phụ huynh": st.column_config.TextColumn(
+                    width="large", validate=r"^$|^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$",
+                    help="Vd tenphuhuynh@gmail.com")},
+            key=f"em_ed_{lop}_{ui.data_version()}")
+        luu = st.button("Lưu email", type="primary", icon=":material/save:", width="stretch",
+                        key="em_luu_nut")
+    c1, _ = st.columns([1, 2])
+    if c1.button("Đổi lớp", icon=":material/swap_horiz:", key="em_doi"):
+        S.pop("em_lop_ok", None)
+        S.pop("em_luu", None)
+        st.rerun()
+    if luu:
+        if not _gioi_han().cho_phep(f"luu|{nam}|{lop}"):
+            st.warning("Đang có nhiều lượt lưu, thầy cô vui lòng bấm lại sau ít phút.",
                        icon=":material/hourglass_top:")
         else:
+            emails = dict(zip(sua["id"], sua["Email phụ huynh"].fillna("").astype(str)))
+            bar = st.progress(0.0, text="Đang lưu…")
             try:
-                with st.spinner("Đang gửi…"):
-                    kho = ui._UserStorage(ui._base_storage(), NGUOI_GHI)
-                    CE.ghi(kho, nh, dot["nam_hoc"], ho_ten, lop, email)
-            except Exception:  # noqa: BLE001 — không hiện chi tiết lỗi cho phụ huynh
-                st.error("Chưa gửi được, quý phụ huynh vui lòng thử lại sau ít phút.",
+                kho = ui._UserStorage(ui._base_storage(), f"GVCN {S.get('em_gv', '')}".strip())
+                n, sai = CE.luu_lop(kho, hs, emails, nam, lop, S.get("em_gv", ""),
+                                    ui.records(CAP_NHAT_EMAIL, optional=True),
+                                    progress=lambda d, t: bar.progress(d / t,
+                                                                       text=f"Đã lưu {d}/{t}"))
+            except Exception:  # noqa: BLE001 — không hiện chi tiết lỗi
+                bar.empty()
+                st.error("Chưa lưu được, thầy cô vui lòng thử lại sau ít phút.",
                          icon=":material/cloud_off:")
             else:
-                S.pop("em_hoi", None)
-                S["em_luot"] = S.get("em_luot", 0) + 1
-                S["em_da"] = {"ten": " ".join(ho_ten.split()), "lop": lop,
-                              "email": email.strip().lower()}
-                S["em_xong"] = True
-                st.rerun()
+                bar.empty()
+                if sai:
+                    st.error("Chưa lưu — email chưa đúng định dạng:\n" +
+                             "\n".join(f"- {x}" for x in sai), icon=":material/error:")
+                else:
+                    S["em_luu"] = n
+                    st.rerun()
     USK._chan(muc_dich)
 
 
@@ -137,9 +191,9 @@ def quan_ly(key: str = "em"):
     q, tt = st.columns([1, 2.4], vertical_alignment="center", gap="medium")
     q.image(USK.qr_png(url), width=170)
     with tt:
-        st.caption(f"Năm học **{nam_hoc}** · gửi đường dẫn qua Zalo nhóm lớp hoặc in mã QR. Phụ "
-                   "huynh nhập họ tên HS, chọn lớp, nhập email → ghi vào cột Email SLL của hồ "
-                   "sơ.")
+        st.caption(f"Năm học **{nam_hoc}** · gửi đường dẫn **kèm mã lớp** (bảng bên dưới) cho "
+                   "từng giáo viên chủ nhiệm. GVCN chọn lớp, nhập mã → điền email phụ huynh "
+                   "vào bảng học sinh → ghi vào cột Email SLL của hồ sơ.")
         st.code(url, language=None, wrap_lines=True)
         b = st.container(horizontal=True, gap="small")
         b.download_button("Tải mã QR", USK.qr_png(url, scale=24), "QR_CapNhatEmail.png",
@@ -147,8 +201,19 @@ def quan_ly(key: str = "em"):
                           key=f"{key}_qr")
         b.link_button("Mở thử biểu mẫu", url, icon=":material/open_in_new:")
 
-    st.markdown("##### Danh sách phụ huynh")
     tt = CE.trang_thai(nh, log, nam_hoc)
+    with st.expander("Mã lớp gửi giáo viên chủ nhiệm", icon=":material/key:"):
+        bm = ui.cookie_secret()
+        ml = CE.theo_lop(tt)[["Lớp", "Sĩ số", "Đã cập nhật"]]
+        ml = ml[ml["Lớp"] != "Chưa xếp lớp"]
+        ml.insert(1, "Mã lớp", [CE.ma_lop(nam_hoc, x, bm) for x in ml["Lớp"]])
+        st.caption("Mỗi lớp một mã 6 số (cố định theo năm học) — chỉ gửi riêng cho GVCN lớp đó. "
+                   "Sai mã 8 lần trong 10 phút thì lớp tạm khóa.")
+        st.dataframe(ml, hide_index=True, width="stretch", height=min(38 + 35 * len(ml), 360))
+        ui.download_excel("Tải bảng mã lớp (Excel)", ml.assign(**{"Đường dẫn": url}),
+                          f"MaLop_GVCN_Email_{nam_hoc}.xlsx", key=f"{key}_ma_xls")
+
+    st.markdown("##### Danh sách phụ huynh")
     loc = {"Chưa cập nhật": tt["Trạng thái"] != CE.TT_DA,
            "Chưa có email": tt["Trạng thái"] == CE.TT_CHUA,
            "Đã cập nhật": tt["Trạng thái"] == CE.TT_DA,
