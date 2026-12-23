@@ -147,6 +147,17 @@ def bang_goi_y(data: dict, chu_de: str) -> pd.DataFrame:
 def bang_thinh_hanh(data: dict) -> pd.DataFrame:
     """Google Trends: từ khóa giáo dục từng lọt top trong 30 ngày."""
     dong = [{"Từ khóa": t["term"], "Lượt tìm (ước tính)": t["traffic"],
+             "Nơi": ", ".join(t.get("places") or ["Cả nước"]),
              "Lần cuối thấy": datetime.fromisoformat(t["last_seen"]).replace(tzinfo=None)}
             for t in data["trends"]["education"]]
-    return pd.DataFrame(dong, columns=["Từ khóa", "Lượt tìm (ước tính)", "Lần cuối thấy"])
+    return pd.DataFrame(dong, columns=["Từ khóa", "Lượt tìm (ước tính)", "Nơi", "Lần cuối thấy"])
+
+
+def bang_luot_tim(data: dict) -> pd.DataFrame:
+    """Google Trends hiện tại, mọi lĩnh vực: lượt tìm ở TP.HCM và cả nước (trống = không lọt top)."""
+    dong: dict[str, dict] = {}
+    for cot, khoa in (("TP.HCM", "hcm"), ("Cả nước", "current")):
+        for t in data["trends"].get(khoa) or []:
+            dong.setdefault(t["term"], {"Từ khóa": t["term"]})[cot] = t["traffic"]
+    df = pd.DataFrame(dong.values(), columns=["Từ khóa", "TP.HCM", "Cả nước"])
+    return df.sort_values(["TP.HCM", "Cả nước"], ascending=False, ignore_index=True)

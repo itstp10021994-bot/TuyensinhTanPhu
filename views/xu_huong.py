@@ -91,7 +91,7 @@ with c1, ui.section("Từ khóa trên báo chí", "Số bài có từ khóa tron
         ui.empty_state("search_off", "Chưa có từ khóa nào", "Chọn khoảng thời gian dài hơn.")
     else:
         bang(tu_khoa, {"Diễn biến": st.column_config.LineChartColumn(width="small", y_min=0),
-                       "Thay đổi": PCT})
+                       "Thay đổi": PCT}, 829)
 with c2:
     with ui.section("Mọi người thường tìm gì", "Gợi ý tìm kiếm của Google tại Việt Nam — tham khảo "
                     "khi viết bài truyền thông"):
@@ -101,13 +101,22 @@ with c2:
         else:
             bang(goi_y, {"Từ gốc": st.column_config.TextColumn(width=150),
                          "Mọi người thường tìm": st.column_config.ListColumn(width="large")}, 250)
-    with ui.section("Giáo dục trên Google Trends", "Từ khóa từng lọt top tìm kiếm Việt Nam, 30 ngày"):
+    with ui.section("Giáo dục trên Google Trends", "Từ khóa từng lọt top tìm kiếm ở cả nước hoặc 15 tỉnh, "
+                    "thành, 30 ngày"):
         th = XH.bang_thinh_hanh(data)
         if th.empty:
             st.caption("Chưa có từ khóa giáo dục nào lọt top kể từ khi bắt đầu theo dõi.")
         else:
             bang(th, {"Lượt tìm (ước tính)": st.column_config.NumberColumn(format="localized"),
                       "Lần cuối thấy": st.column_config.DatetimeColumn(format="DD/MM HH:mm")}, 200)
+    with ui.section("Đang được tìm nhiều trên Google", "Lượt tìm ước tính tối thiểu, mọi lĩnh vực, "
+                    "hiện tại · dấu — là không lọt top · không theo bộ lọc"):
+        lt = XH.bang_luot_tim(data)
+        if lt.empty:
+            ui.empty_state("search_off", "Chưa có số liệu Google Trends", "")
+        else:
+            bang(lt, {c: st.column_config.NumberColumn(format="localized", width="small")
+                      for c in ("TP.HCM", "Cả nước")}, 250)
 
 c1, c2 = st.columns([1.2, 1], gap="medium")
 with c1, ui.section("Ứng dụng học tập được tải nhiều", "App Store Việt Nam, mục Giáo dục, ứng dụng "
