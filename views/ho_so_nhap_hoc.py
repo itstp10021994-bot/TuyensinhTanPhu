@@ -14,7 +14,8 @@ from html import escape
 import pandas as pd
 import streamlit as st
 
-from tuyensinh import bien_nhan, config, export_vemis, importer, services, ui, ui_rut_ho_so
+from tuyensinh import (bien_nhan, config, export_vemis, importer, services, ui, ui_cap_nhat_email,
+                       ui_rut_ho_so)
 from tuyensinh.schema import (G_CHUNG, G_DIACHI, G_GIADINH, G_GIAYTO, G_HOCPHI, G_HOCTAP,
                               G_KHANCAP, G_LIENLAC, G_MON, G_NGANHANG, GIAY_TO_NHAP_HOC, MON_HOC,
                               NHAP_HOC, NOI_TRU_PHONG, TINH_TRANG_HS, TUYEN_SINH)
@@ -923,6 +924,11 @@ def doi_chieu_dialog():
             st.rerun()
 
 
+@ui.dialog("Phụ huynh cập nhật email", width="large")
+def email_dialog():
+    ui_cap_nhat_email.quan_ly()
+
+
 @ui.dialog("Đối chiếu với Data tuyển sinh", width="large")
 def lech_dialog():
     lech = services.lech_tinh_trang(ui.records(NHAP_HOC), ui.records(TUYEN_SINH), nam_hoc)
@@ -982,6 +988,9 @@ def render_page():
         if cong_cu.button("Đối chiếu danh sách hiện hữu", icon=":material/rule:", width="stretch",
                           help="So với file VEMIS học sinh đang học, xóa hồ sơ không còn học"):
             doi_chieu_dialog()
+    if cong_cu.button("Phụ huynh cập nhật email", icon=":material/mail:", width="stretch",
+                      help="Biểu mẫu để phụ huynh tự nhập email; xuất danh sách chưa cập nhật"):
+        email_dialog()
     if cong_cu.button("Đối chiếu Data tuyển sinh", icon=":material/rule:", width="stretch",
                       help="Tìm hồ sơ lệch tình trạng giữa Hồ sơ nhập học và Data tuyển sinh"):
         lech_dialog()

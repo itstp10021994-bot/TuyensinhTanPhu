@@ -20,6 +20,11 @@ if "dk" in st.query_params:
 
     ui_su_kien.trang_phhs(st.query_params["dk"])
     st.stop()
+if "em" in st.query_params:  # phụ huynh cập nhật email (không cần đăng nhập)
+    from tuyensinh import ui_cap_nhat_email
+
+    ui_cap_nhat_email.trang_phhs(st.query_params["em"])
+    st.stop()
 ui.lam_nong()  # dựng sẵn danh mục ở nền (lần mở hồ sơ đầu không phải chờ)
 _logo = ROOT / "static/logo_truong.png"
 _logo = str(_logo if _logo.exists() else ROOT / "static/logo.svg")

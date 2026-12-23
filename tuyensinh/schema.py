@@ -400,9 +400,26 @@ RUT_HO_SO = ListDef(
     ),
 )
 
+# Phụ huynh tự cập nhật email (biểu mẫu không đăng nhập): mỗi lượt gửi một dòng — để kiểm tra,
+# khôi phục email cũ, và xử lý lượt không khớp học sinh
+CAP_NHAT_EMAIL = ListDef(
+    name="CapNhat_EmailPHHS",
+    title="Phụ huynh cập nhật email (nhật ký biểu mẫu)",
+    fields=(
+        Field("ThoiGian", "Thời gian"),
+        Field("NamHoc", "Năm học"),
+        Field("HoTen", "Họ tên HS (phụ huynh nhập)", required=True),
+        Field("LopHoc", "Lớp"),
+        Field("Email", "Email mới"),
+        Field("EmailCu", "Email cũ"),
+        Field("KetQua", "Kết quả"),
+        Field("NhapHocID", "Mã hồ sơ nhập học"),
+    ),
+)
+
 # list có file mẫu nhập Excel (nhật ký do app tự ghi, không nhập tay)
 NHAP_DUOC = (TUYEN_SINH, NHAP_HOC, GIAY_TO, TAI_KHOAN, NOI_TRU_PHONG, NOI_TRU_DANH_GIA)
-ALL_LISTS = NHAP_DUOC + (NHAT_KY, RUT_HO_SO)
+ALL_LISTS = NHAP_DUOC + (NHAT_KY, RUT_HO_SO, CAP_NHAT_EMAIL)
 
 
 # Cột của Data_NhapHoc không có trong biểu mẫu VEMIS (chỉ dùng trong app / SharePoint)

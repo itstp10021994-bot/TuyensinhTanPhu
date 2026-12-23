@@ -27,7 +27,8 @@ class FakeFlow:
                       "lists/GetByTitle('NoiTru_Phong')": {"cols": [], "items": {}},
                       "lists/GetByTitle('NoiTru_DanhGiaThang')": {"cols": [], "items": {}},
                       "lists/GetByTitle('NhatKy_HoatDong')": {"cols": [], "items": {}},
-                      "lists/GetByTitle('LuuTru_RutHoSo')": {"cols": [], "items": {}}}
+                      "lists/GetByTitle('LuuTru_RutHoSo')": {"cols": [], "items": {}},
+                      "lists/GetByTitle('CapNhat_EmailPHHS')": {"cols": [], "items": {}}}
         self.next_id = 1
         self.calls = []
 

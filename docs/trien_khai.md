@@ -86,6 +86,6 @@ nên có thể quay lại từng phần:
       (dashboard + Trình chiếu), Cài đặt mở bình thường.
 - [ ] Lưu thử một hồ sơ → Cài đặt → Nhật ký hoạt động có dòng mới.
 - [ ] Tài khoản không phải Quản trị không thấy nút **Xóa liên hệ**.
-- [ ] `pytest` chạy đủ (120 bài) trước khi đẩy mã mới.
+- [ ] `pytest` chạy đủ (129 bài) trước khi đẩy mã mới.
 - [ ] Thêm một mục mới lên đầu `tuyensinh/phien_ban.py` (số phiên bản lớn hơn bản trước); phiên bản
   ở chân trang và tab Cài đặt → Lịch sử phiên bản tự lấy theo mục này.

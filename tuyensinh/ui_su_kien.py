@@ -243,17 +243,18 @@ def _logo_html() -> str:
         return ""
 
 
-def _hero(sk: dict | None):
-    chip = (f'<span class="dk-chip">📅 {escape(sk["ten"])} · năm học {escape(sk["nam_hoc"])}'
-            '</span>') if sk else ""
+def _hero(sk: dict | None, tieu_de: str = "Đăng ký tư vấn tuyển sinh",
+          chip: str | None = None):
+    if chip is None and sk:
+        chip = f'📅 {sk["ten"]} · năm học {sk["nam_hoc"]}'
+    chip = f'<span class="dk-chip">{escape(chip)}</span>' if chip else ""
     st.html(f'<div class="dk-hero">{_logo_html()}<p class="dk-truong">TRƯỜNG TH, THCS &amp; '
-            'THPT TÂN PHÚ</p><p class="dk-tieu-de">Đăng ký tư vấn tuyển sinh</p>'
-            f'{chip}</div>')
+            f'THPT TÂN PHÚ</p><p class="dk-tieu-de">{escape(tieu_de)}</p>{chip}</div>')
 
 
-def _chan():
+def _chan(muc_dich: str = "nhà trường tư vấn tuyển sinh"):
     st.html('<p class="dk-chan">© 2025 Trường TH, THCS &amp; THPT Tân Phú · Thông tin chỉ dùng '
-            'để nhà trường tư vấn tuyển sinh</p>')
+            f'để {escape(muc_dich)}</p>')
 
 
 def trang_phhs(ma: str):

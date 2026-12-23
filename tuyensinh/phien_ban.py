@@ -8,6 +8,14 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.15.0", "23/12/2026", "Phụ huynh tự cập nhật email", [
+        "Biểu mẫu không cần đăng nhập (đường dẫn / QR): họ tên học sinh, lớp (chọn trong danh "
+        "sách lớp đang học), email → ghi thẳng vào cột Email SLL của hồ sơ nhập học.",
+        "Mỗi lượt gửi ghi nhật ký (list CapNhat_EmailPHHS, giữ email cũ); sai tên / trùng tên "
+        "thì không ghi đè, hiện ở danh sách chưa khớp để nhân viên xử lý.",
+        "Hồ sơ nhập học → Công cụ → Phụ huynh cập nhật email: số liệu, QR, xuất Excel phụ "
+        "huynh chưa cập nhật (chưa có email / chưa gửi biểu mẫu), theo lớp.",
+    ]),
     ("2.14.0", "23/12/2026", "Xu hướng: lượt tìm Google tại TP.HCM", [
         "Bảng từ khóa đang được tìm nhiều trên Google tại TP.HCM và cả nước, kèm lượt tìm ước tính "
         "(mọi lĩnh vực).",
