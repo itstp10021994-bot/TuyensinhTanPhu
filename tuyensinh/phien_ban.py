@@ -8,6 +8,11 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.14.0", "23/12/2026", "Xu hướng: lượt tìm Google tại TP.HCM", [
+        "Bảng từ khóa đang được tìm nhiều trên Google tại TP.HCM và cả nước, kèm lượt tìm ước tính "
+        "(mọi lĩnh vực).",
+        "Từ khóa giáo dục được dò ở cả nước và 15 tỉnh, thành, có cột cho biết nơi được tìm nhiều.",
+    ]),
     ("2.13.0", "23/12/2026", "Xu hướng: thêm YouTube và App Store", [
         "Video YouTube về giáo dục được xem nhiều (22 kênh báo chí, giáo dục) và bảng ứng dụng học "
         "tập được tải nhiều trên App Store Việt Nam.",

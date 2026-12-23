@@ -73,3 +73,14 @@ def test_tai_loi_dung_ban_cu(monkeypatch):
     XH._DEM["at"] -= XH.TTL + 1
     monkeypatch.setattr(XH.requests, "get", loi)
     assert XH.tai() == (DATA, "ConnectionError")
+
+
+def test_luot_tim_gop_tphcm_va_ca_nuoc():
+    t = {"current": [{"term": "a", "traffic": 500}, {"term": "b", "traffic": 200}],
+         "hcm": [{"term": "a", "traffic": 100}, {"term": "c", "traffic": 300}],
+         "education": [{"term": "học phí", "traffic": 200, "last_seen": "2026-12-23T10:00+07:00"}]}
+    df = XH.bang_luot_tim({"trends": t})
+    assert df["Từ khóa"].tolist() == ["c", "a", "b"]
+    assert df["Cả nước"].isna().tolist() == [True, False, False]
+    assert XH.bang_luot_tim({"trends": {"current": []}}).empty  # số liệu bản cũ chưa có TP.HCM
+    assert XH.bang_thinh_hanh({"trends": t})["Nơi"].tolist() == ["Cả nước"]
