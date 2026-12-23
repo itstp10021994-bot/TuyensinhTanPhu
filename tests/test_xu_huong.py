@@ -43,6 +43,15 @@ def test_bang_va_link_khong_an_toan():
     assert XH.bang_bai_viet(DATA, XH.TAT_CA)["Mở"].tolist() == [None]
 
 
+def test_video_theo_ky_khong_trung():
+    v = {"title": "V", "channel": "C", "url": "https://y/1", "at": "2026-12-06T08:00+07:00", "views": 5}
+    cu = {**v, "url": "https://y/2", "at": "2026-12-01T08:00+07:00", "views": 9}
+    ds = [{"videos": [v, cu]}, {"videos": [v]}]
+    assert XH.video(DATA, ds, 3) == [v]
+    assert XH.video(DATA, ds, 6) == [cu, v]
+    assert XH.bang_video(DATA, "A", 3).empty and XH.bang_ung_dung(DATA).empty  # số liệu bản cũ
+
+
 def test_tai_loi_dung_ban_cu(monkeypatch):
     class R:
         def raise_for_status(self): ...

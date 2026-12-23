@@ -1,5 +1,5 @@
 """Xu hướng giáo dục: đọc số liệu công khai do repo `trend` thu thập mỗi 3 giờ (Google News,
-Google Trends, Wikipedia…). Chỉ tải về — không gửi dữ liệu nào của app ra ngoài.
+YouTube, App Store, Google Trends, Wikipedia…). Chỉ tải về — không gửi dữ liệu nào của app ra ngoài.
 
 Nguồn: XU_HUONG_URL trong Secrets, mặc định file dashboard.json của repo trend trên GitHub.
 """
@@ -82,13 +82,34 @@ def chuoi_bao(data: dict, chu_de: str) -> list[int]:
     return data["news_total"] if chu_de == TAT_CA else chon(data, chu_de)[0]["news"]
 
 
+def video(data: dict, topics: list[dict], n: int) -> list[dict]:
+    """Video đăng trong n ngày gần nhất (tính cả hôm nay), nhiều lượt xem trước; mỗi video một lần."""
+    dau = data["days"][-n]
+    ds = {v["url"]: v for t in topics for v in t.get("videos", []) if v["at"][:10] >= dau}
+    return sorted(ds.values(), key=lambda v: -v["views"])
+
+
+def bang_video(data: dict, chu_de: str, n: int) -> pd.DataFrame:
+    dong = [{"Video": v["title"], "Lượt xem": v["views"], "Kênh": v["channel"],
+             "Đăng lúc": datetime.fromisoformat(v["at"]).replace(tzinfo=None),
+             "Mở": _link(v["url"])} for v in video(data, chon(data, chu_de), n)]
+    return pd.DataFrame(dong, columns=["Video", "Lượt xem", "Kênh", "Đăng lúc", "Mở"])
+
+
+def bang_ung_dung(data: dict) -> pd.DataFrame:
+    """App Store Việt Nam, mục Giáo dục. Thay đổi: số bậc tăng (+) / giảm (−) so với 7 ngày trước."""
+    dong = [{"Hạng": a["rank"], "Ứng dụng": a["name"], "Nhà phát triển": a["developer"],
+             "Thay đổi": a["rank_7d"] - a["rank"] if a.get("rank_7d") else None,
+             "Mở": _link(a["url"])} for a in data.get("apps", [])]
+    return pd.DataFrame(dong, columns=["Hạng", "Ứng dụng", "Nhà phát triển", "Thay đổi", "Mở"])
+
+
 def bang_chu_de(data: dict, n: int) -> pd.DataFrame:
     dong = []
     for t in data["topics"]:
-        b, w = ky(data, t["news"], n, data["news_from"]), ky(data, wiki([t]), n)
+        b = ky(data, t["news"], n, data["news_from"])
         dong.append({"Chủ đề": t["name"], "Số bài": b["so"], "Thay đổi": b["doi"],
-                     "Lượt xem Wikipedia": w["so"] if t["wiki"] else None,
-                     "Thay đổi (Wikipedia)": w["doi"]})
+                     "Lượt xem YouTube": sum(v["views"] for v in video(data, [t], n))})
     return pd.DataFrame(dong).sort_values("Số bài", ascending=False, ignore_index=True)
 
 
