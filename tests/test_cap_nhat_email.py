@@ -58,3 +58,33 @@ def test_danh_sach_chua_cap_nhat(tmp_path):
     con = CE.chua_cap_nhat(st.list_items(NHAP_HOC.name), st.list_items(CAP_NHAT_EMAIL.name),
                            NAM, "chua_gui")
     assert "Lê Thiên An" not in set(con["Họ tên học sinh"]) and len(con) == 3
+
+
+def test_trang_thai_ghep_khoi_phuc_va_bao_cao(tmp_path):
+    import pandas as pd
+    from tuyensinh import reports
+    st, a = _kho(tmp_path)
+    nh = st.list_items(NHAP_HOC.name)
+    CE.ghi(st, nh, NAM, "Lê Thiên An", "6A1", "moi@gmail.com")      # khớp
+    CE.ghi(st, nh, NAM, "Le Thien Anh", "6A1", "anh@gmail.com")     # sai dấu: chưa khớp
+    log = st.list_items(CAP_NHAT_EMAIL.name)
+    sai = next(r for r in log if r["KetQua"] == CE.KHONG_THAY)
+    anh = next(r for r in nh if r["HoTen"] == "Lê Thiên Anh")
+    CE.ghep(st, sai, anh, "Cô Q")                                    # nhân viên ghép tay
+    assert st.get_item(NHAP_HOC.name, anh["id"])["EmailSLL"] == "anh@gmail.com"
+    nh, log = st.list_items(NHAP_HOC.name), st.list_items(CAP_NHAT_EMAIL.name)
+    tt = CE.trang_thai(nh, log, NAM)
+    assert dict(zip(tt["Họ tên học sinh"], tt["Trạng thái"])) == {
+        "Lê Thiên An": CE.TT_DA, "Lê Thiên Anh": CE.TT_DA, "Trần Bình": CE.TT_CHUA}
+    lop = CE.theo_lop(tt)
+    assert lop.set_index("Lớp").loc["6A1", "Hoàn thành (%)"] == 100.0
+    # báo cáo "Cập nhật email phụ huynh"
+    c = reports.Ctx(pd.DataFrame(), pd.DataFrame(nh), pd.DataFrame(), NAM, email_log=log)
+    r = reports.nh_email(c)
+    assert sorted(r.table["Họ tên học sinh"]) == ["Trần Bình", "Trần Bình"]
+    assert set(r.sheets) == {"Chua_cap_nhat", "Theo_lop", "Tat_ca"}
+    # khôi phục email cũ của lượt ghi nhầm
+    ghi_an = next(r for r in log if r["NhapHocID"] == str(a["id"]))
+    CE.khoi_phuc(st, ghi_an, "Cô Q")
+    assert st.get_item(NHAP_HOC.name, a["id"])["EmailSLL"] == "cu@gmail.com"
+    assert st.get_item(CAP_NHAT_EMAIL.name, ghi_an["id"])["KetQua"].startswith(CE.DA_KHOI_PHUC)

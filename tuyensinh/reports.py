@@ -29,6 +29,7 @@ class Ctx:
     nam_hoc: str
     params: dict = field(default_factory=dict)
     nh_all: pd.DataFrame | None = None  # Hồ sơ nhập học mọi năm (xu hướng nhập học)
+    email_log: list | None = None  # nhật ký phụ huynh cập nhật email (CapNhat_EmailPHHS)
 
 
 @dataclass
@@ -554,6 +555,26 @@ def nh_danhsach(c: Ctx) -> Result:
     return Result(t, [("Số lớp", len(sheets)), ("Học sinh", len(df))],
                   note="Xuất Excel: mỗi lớp một sheet, có STT — dùng in danh sách lớp.",
                   sheets=sheets)
+
+
+def nh_email(c: Ctx) -> Result:
+    from . import cap_nhat_email as CE
+    tt = CE.trang_thai(c.nh.to_dict("records"), c.email_log or [], c.nam_hoc)
+    lop = CE.theo_lop(tt)
+    chua = tt[tt["Trạng thái"] != CE.TT_DA]
+    n = len(tt)
+    da = int((tt["Trạng thái"] == CE.TT_DA).sum())
+    ve = (tt.groupby(["Lớp", "Trạng thái"], sort=False).size().rename("Số HS").reset_index()
+          if n else pd.DataFrame(columns=["Lớp", "Trạng thái", "Số HS"]))
+    return Result(
+        chua.reset_index(drop=True),
+        [("Học sinh đang học", n), ("Đã cập nhật", f"{da} ({_pct(da, n)}%)"),
+         ("Chưa cập nhật", n - da),
+         ("Trong đó chưa có email", int((tt["Trạng thái"] == CE.TT_CHUA).sum()))],
+        {"kind": "stack", "data": ve, "x": "Lớp", "y": "Số HS", "color": "Trạng thái"},
+        note="Bảng: phụ huynh CHƯA cập nhật email qua biểu mẫu năm học này (kể cả đã có email "
+             "cũ). Xuất Excel có thêm sheet theo lớp và toàn bộ danh sách.",
+        sheets={"Chua_cap_nhat": chua, "Theo_lop": lop, "Tat_ca": tt})
 
 
 # ------------------------------------------------------------------ xu hướng các năm
@@ -1102,6 +1123,9 @@ REPORTS = [
            "khối.", nh_diaban, ("cap", "tinh")),
     Report("nh_hocluc", G_NH, "Kết quả học tập đầu vào",
            "Học lực kết quả 1 theo khối và điểm trung bình Toán / Văn / Anh.", nh_hocluc),
+    Report("nh_email", G_NH, "Cập nhật email phụ huynh",
+           "Phụ huynh nào chưa cập nhật email qua biểu mẫu (chưa có email / có email cũ), tổng "
+           "hợp theo lớp.", nh_email),
     Report("nh_danhsach", G_NH, "Danh sách học sinh theo lớp",
            "Danh sách từng lớp (STT, họ tên, ngày sinh, chế độ, liên lạc) để in.", nh_danhsach),
 ]

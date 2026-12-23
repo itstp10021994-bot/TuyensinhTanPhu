@@ -10,7 +10,7 @@ import streamlit as st
 
 from tuyensinh import bieu_do as BD
 from tuyensinh import dia_ban, reports, ui
-from tuyensinh.schema import KHOI, NHAP_HOC, TUYEN_SINH
+from tuyensinh.schema import CAP_NHAT_EMAIL, KHOI, NHAP_HOC, TUYEN_SINH
 
 S = st.session_state
 nam_hoc = ui.nam_hoc()
@@ -195,7 +195,8 @@ def dashboard(ds: list, ctx, sel_khoi, lon: bool = False):
             pp = dict(p)
             if rid_ == "xh_cungky" and len(pp.get("nam") or []) > 2:
                 pp["nam"] = pp["nam"][-2:]
-            c = reports.Ctx(ctx.ts, ctx.nh, ctx.ts_all, ctx.nam_hoc, pp, nh_all=ctx.nh_all)
+            c = reports.Ctx(ctx.ts, ctx.nh, ctx.ts_all, ctx.nam_hoc, pp, nh_all=ctx.nh_all,
+                            email_log=ctx.email_log)
             try:
                 kq[rid_] = reports.BY_ID[rid_].fn(c)
             except Exception as e:  # một ô lỗi không làm hỏng cả dashboard
@@ -331,7 +332,7 @@ with loc:
         ts, nh = ts[ts["Khoi"].isin(sel_khoi)], nh[nh["Khoi"].isin(sel_khoi)]
     params["khoi"] = sel_khoi
     ctx = reports.Ctx(ts.reset_index(drop=True), nh.reset_index(drop=True), ts_all, nam_hoc,
-                      params, nh_all=nh_all)
+                      params, nh_all=nh_all, email_log=ui.records(CAP_NHAT_EMAIL, optional=True))
 
     with noi:
         if rid == DASH:

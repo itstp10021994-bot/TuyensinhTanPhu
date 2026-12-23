@@ -8,6 +8,14 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.16.0", "23/12/2026", "Email phụ huynh: xử lý nhập sai, báo cáo chưa cập nhật", [
+        "Biểu mẫu: không tìm thấy học sinh thì báo phụ huynh kiểm tra lại họ tên / lớp (vẫn gửi "
+        "được để nhà trường kiểm tra); màn hình cảm ơn hiện email vừa lưu, có nút Sửa lại.",
+        "Nhân viên: ghép tay lượt gửi chưa khớp vào đúng học sinh; khôi phục email cũ khi nhập "
+        "nhầm. Danh sách mặc định là Chưa cập nhật (chưa gửi biểu mẫu), không chỉ chưa có email.",
+        "Báo cáo → Nhập học → Cập nhật email phụ huynh: trạng thái từng em, tổng hợp theo lớp, "
+        "biểu đồ, xuất Excel (chưa cập nhật, theo lớp, tất cả).",
+    ]),
     ("2.15.0", "23/12/2026", "Phụ huynh tự cập nhật email", [
         "Biểu mẫu không cần đăng nhập (đường dẫn / QR): họ tên học sinh, lớp (chọn trong danh "
         "sách lớp đang học), email → ghi thẳng vào cột Email SLL của hồ sơ nhập học.",
