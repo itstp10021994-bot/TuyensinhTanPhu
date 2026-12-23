@@ -70,9 +70,15 @@ def dang_hoat_dong(items: list[dict]) -> list[dict]:
             str(t.get("HoatDong") or "Có").strip() != "Không"]
 
 
-_MAC_DINH_CU_TS = (["Tổng quan", "Data tuyển sinh", "Hồ sơ nhập học", "Báo cáo"],
+# Quyền mặc định của các bản trước: tài khoản còn đúng bộ cũ (chưa chỉnh riêng) tự có trang mới
+_MAC_DINH_CU = {
+    "Tuyển sinh": (["Tổng quan", "Data tuyển sinh", "Hồ sơ nhập học", "Báo cáo"],
                    ["Tổng quan", "Data tuyển sinh", "Hồ sơ nhập học", "Giấy tờ cần thu",
-                    "Báo cáo"])
+                    "Báo cáo"],
+                   ["Tổng quan", "Data tuyển sinh", "Sự kiện tuyển sinh", "Hồ sơ nhập học",
+                    "Giấy tờ cần thu", "Báo cáo"]),
+    "Giáo vụ": (["Tổng quan", "Hồ sơ nhập học", "Báo cáo"],),
+}
 
 
 def quyen(t: dict) -> list[str]:
@@ -84,8 +90,8 @@ def quyen(t: dict) -> list[str]:
     # trang "Giấy tờ cần thu", "Sự kiện tuyển sinh" thêm ở bản sau: tài khoản Tuyển sinh đang
     # dùng đúng quyền mặc định cũ (chưa được chỉnh riêng) tự có trang mới; quyền chỉnh riêng
     # giữ nguyên
-    if vai == "Tuyển sinh" and ds in _MAC_DINH_CU_TS:
-        ds = list(QUYEN_MAC_DINH["Tuyển sinh"])
+    if ds in _MAC_DINH_CU.get(vai, ()):
+        ds = list(QUYEN_MAC_DINH[vai])
     return ds or list(QUYEN_MAC_DINH.get(vai, ("Tổng quan",)))
 
 

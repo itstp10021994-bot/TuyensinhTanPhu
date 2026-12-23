@@ -68,6 +68,8 @@ P = {
                   icon=":material/person_search:", url_path="data-tuyen-sinh"),
     "sk": st.Page("views/su_kien.py", title="Sự kiện tuyển sinh", icon=":material/qr_code_2:",
                   url_path="su-kien"),
+    "em": st.Page("views/email_phhs.py", title="Email phụ huynh", icon=":material/mail:",
+                  url_path="email-phu-huynh"),
     "nh": st.Page("views/ho_so_nhap_hoc.py", title="Hồ sơ nhập học",
                   icon=":material/assignment_ind:", url_path="ho-so-nhap-hoc"),
     "gt": st.Page("views/giay_to.py", title="Giấy tờ cần thu", icon=":material/checklist:",
@@ -221,16 +223,18 @@ def _dang_xuat():
 
 # Thanh menu theo bộ phận: Tổng quan · Tuyển sinh ▾ (Data tuyển sinh, Hồ sơ nhập học) ·
 # Nội trú · Báo cáo · Cài đặt & đồng bộ. Phân quyền: chỉ thấy các trang được phép.
-_pages = [P["home"], P["ts"], P["sk"], P["nh"], P["gt"], P["xh"], P["nt"], P["bc"], P["cd"]]
+_pages = [P["home"], P["ts"], P["sk"], P["nh"], P["em"], P["gt"], P["xh"], P["nt"], P["bc"],
+          P["cd"]]
 if S.get("tk"):
     _pages = [p for p in _pages if p.title in S["tk"]["Quyen"]] or [P["home"]]
 _FILE = {"home": "trang_chu", "ts": "data_tuyen_sinh", "sk": "su_kien", "nh": "ho_so_nhap_hoc",
+         "em": "email_phhs",
          "gt": "giay_to", "xh": "xu_huong",
          "nt": "noi_tru", "bc": "bao_cao", "cd": "cai_dat"}
 # liên kết giữa các trang chỉ hiện khi tài khoản được vào trang đích (ui.page_link)
 S["_trang_duoc_vao"] = {f"views/{_FILE[k]}.py" for k in P if P[k] in _pages}
 # Thanh bên trái, nhóm theo bộ phận (nhóm không có trang được phép thì ẩn)
-_NHOM = [("", ["home"]), ("Tuyển sinh", ["ts", "sk", "nh", "gt", "xh"]),
+_NHOM = [("", ["home"]), ("Tuyển sinh", ["ts", "sk", "nh", "em", "gt", "xh"]),
          ("Nội trú", ["nt"]), ("Báo cáo", ["bc"]), ("Hệ thống", ["cd"])]
 _nav = {}
 for _ten, _ks in _NHOM:

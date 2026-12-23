@@ -340,13 +340,14 @@ VAI_TRO = ("Quản trị", "Tuyển sinh", "Kế toán", "Giáo vụ", "Chỉ xe
            "GV quản nhiệm", "Tổ trưởng quản nhiệm")
 # Các trang có thể phân quyền (tên trùng tiêu đề trang trên thanh menu)
 TRANG = ("Tổng quan", "Data tuyển sinh", "Sự kiện tuyển sinh", "Hồ sơ nhập học",
-         "Giấy tờ cần thu", "Xu hướng", "Nội trú", "Báo cáo", "Cài đặt & đồng bộ")
+         "Email phụ huynh", "Giấy tờ cần thu", "Xu hướng", "Nội trú", "Báo cáo",
+         "Cài đặt & đồng bộ")
 QUYEN_MAC_DINH = {
     "Quản trị": TRANG,
     "Tuyển sinh": ("Tổng quan", "Data tuyển sinh", "Sự kiện tuyển sinh", "Hồ sơ nhập học",
-                   "Giấy tờ cần thu", "Báo cáo"),
+                   "Email phụ huynh", "Giấy tờ cần thu", "Báo cáo"),
     "Kế toán": ("Tổng quan", "Hồ sơ nhập học", "Báo cáo"),
-    "Giáo vụ": ("Tổng quan", "Hồ sơ nhập học", "Báo cáo"),
+    "Giáo vụ": ("Tổng quan", "Hồ sơ nhập học", "Email phụ huynh", "Báo cáo"),
     "Chỉ xem báo cáo": ("Tổng quan", "Báo cáo"),
     "GV quản nhiệm": ("Nội trú",),
     "Tổ trưởng quản nhiệm": ("Nội trú",),

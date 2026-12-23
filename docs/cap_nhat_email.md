@@ -1,6 +1,8 @@
 # Phụ huynh tự cập nhật email
 
-**Hồ sơ nhập học → Công cụ → Phụ huynh cập nhật email**
+Thanh bên **Tuyển sinh → Email phụ huynh** (trang riêng, phân quyền "Email phụ huynh": vai trò
+Tuyển sinh và Giáo vụ có sẵn; tài khoản khác Quản trị bật ở **Cài đặt → Tài khoản & phân
+quyền**).
 
 1. Chọn hạn nhận cập nhật → app tạo **đường dẫn + mã QR** cho năm học đang chọn. Gửi đường dẫn vào
    Zalo / nhóm lớp hoặc in QR.

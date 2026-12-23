@@ -54,7 +54,7 @@ def test_phan_quyen_va_ghi_nho(tmp_path):
 def test_quyen_giay_to_can_thu_cho_tuyen_sinh_mac_dinh_cu():
     cu = {"VaiTro": "Tuyển sinh", "Quyen": "Tổng quan;Data tuyển sinh;Hồ sơ nhập học;Báo cáo"}
     moi = ["Tổng quan", "Data tuyển sinh", "Sự kiện tuyển sinh", "Hồ sơ nhập học",
-           "Giấy tờ cần thu", "Báo cáo"]
+           "Email phụ huynh", "Giấy tờ cần thu", "Báo cáo"]
     assert tai_khoan.quyen(cu) == moi
     cu2 = {"VaiTro": "Tuyển sinh",
            "Quyen": "Tổng quan;Data tuyển sinh;Hồ sơ nhập học;Giấy tờ cần thu;Báo cáo"}
@@ -78,3 +78,13 @@ def test_kiem_lai_phien_khi_tai_khoan_doi(tmp_path):
     # phiên quản trị tạm (ADMIN_PASSWORD) giữ nguyên
     qt = tai_khoan.phien_quan_tri()
     assert tai_khoan.kiem_lai_phien([], qt) is qt
+
+
+def test_quyen_email_phu_huynh_cho_tuyen_sinh_va_giao_vu():
+    cu6 = {"VaiTro": "Tuyển sinh", "Quyen": "Tổng quan;Data tuyển sinh;Sự kiện tuyển sinh;"
+           "Hồ sơ nhập học;Giấy tờ cần thu;Báo cáo"}
+    assert "Email phụ huynh" in tai_khoan.quyen(cu6)
+    gv = {"VaiTro": "Giáo vụ", "Quyen": "Tổng quan;Hồ sơ nhập học;Báo cáo"}
+    assert tai_khoan.quyen(gv) == ["Tổng quan", "Hồ sơ nhập học", "Email phụ huynh", "Báo cáo"]
+    rieng = {"VaiTro": "Kế toán", "Quyen": "Tổng quan;Hồ sơ nhập học;Báo cáo"}
+    assert "Email phụ huynh" not in tai_khoan.quyen(rieng)  # vai trò khác: Quản trị bật tay

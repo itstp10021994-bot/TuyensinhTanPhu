@@ -8,6 +8,12 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.17.0", "23/12/2026", "Trang Email phụ huynh riêng, phân quyền", [
+        "Cập nhật email phụ huynh thành trang riêng trên thanh bên (nhóm Tuyển sinh) với quyền "
+        "\"Email phụ huynh\": vai trò Tuyển sinh và Giáo vụ có sẵn, tài khoản khác Quản trị bật "
+        "trong phân quyền.",
+        "Bỏ mục trong Hồ sơ nhập học → Công cụ (đã chuyển sang trang mới).",
+    ]),
     ("2.16.1", "23/12/2026", "Email phụ huynh: 4 tab danh sách", [
         "Hộp Phụ huynh cập nhật email có 4 tab kèm số lượng: Chưa cập nhật, Chưa có email, Đã "
         "cập nhật, Tất cả; bảng có cột Trạng thái và Cập nhật lúc; Excel theo tab đang xem.",
