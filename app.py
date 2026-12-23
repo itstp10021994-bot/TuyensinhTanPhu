@@ -67,6 +67,8 @@ P = {
                   icon=":material/assignment_ind:", url_path="ho-so-nhap-hoc"),
     "gt": st.Page("views/giay_to.py", title="Giấy tờ cần thu", icon=":material/checklist:",
                   url_path="giay-to"),
+    "xh": st.Page("views/xu_huong.py", title="Xu hướng", icon=":material/trending_up:",
+                  url_path="xu-huong"),
     "nt": st.Page("views/noi_tru.py", title="Nội trú", icon=":material/bed:",
                   url_path="noi-tru"),
     "bc": st.Page("views/bao_cao.py", title="Báo cáo", icon=":material/monitoring:",
@@ -214,16 +216,16 @@ def _dang_xuat():
 
 # Thanh menu theo bộ phận: Tổng quan · Tuyển sinh ▾ (Data tuyển sinh, Hồ sơ nhập học) ·
 # Nội trú · Báo cáo · Cài đặt & đồng bộ. Phân quyền: chỉ thấy các trang được phép.
-_pages = [P["home"], P["ts"], P["sk"], P["nh"], P["gt"], P["nt"], P["bc"], P["cd"]]
+_pages = [P["home"], P["ts"], P["sk"], P["nh"], P["gt"], P["xh"], P["nt"], P["bc"], P["cd"]]
 if S.get("tk"):
     _pages = [p for p in _pages if p.title in S["tk"]["Quyen"]] or [P["home"]]
 _FILE = {"home": "trang_chu", "ts": "data_tuyen_sinh", "sk": "su_kien", "nh": "ho_so_nhap_hoc",
-         "gt": "giay_to",
+         "gt": "giay_to", "xh": "xu_huong",
          "nt": "noi_tru", "bc": "bao_cao", "cd": "cai_dat"}
 # liên kết giữa các trang chỉ hiện khi tài khoản được vào trang đích (ui.page_link)
 S["_trang_duoc_vao"] = {f"views/{_FILE[k]}.py" for k in P if P[k] in _pages}
 # Thanh bên trái, nhóm theo bộ phận (nhóm không có trang được phép thì ẩn)
-_NHOM = [("", ["home"]), ("Tuyển sinh", ["ts", "sk", "nh", "gt"]),
+_NHOM = [("", ["home"]), ("Tuyển sinh", ["ts", "sk", "nh", "gt", "xh"]),
          ("Nội trú", ["nt"]), ("Báo cáo", ["bc"]), ("Hệ thống", ["cd"])]
 _nav = {}
 for _ten, _ks in _NHOM:
@@ -304,7 +306,8 @@ with st.container(horizontal=True, horizontal_alignment="right", vertical_alignm
               help="Tải lại dữ liệu mới nhất từ SharePoint", type="tertiary")
 
 try:
-    if pg.url_path != "cai-dat":  # tải song song 2 list cho mọi trang (trang Cài đặt tự tải)
+    if pg.url_path not in ("cai-dat", "xu-huong"):  # tải song song 2 list (Cài đặt tự tải; Xu
+        # hướng không dùng SharePoint)
         from tuyensinh.schema import GIAY_TO, NHAP_HOC, TUYEN_SINH
 
         ui.preload(TUYEN_SINH, NHAP_HOC, GIAY_TO, optional=(GIAY_TO,))
