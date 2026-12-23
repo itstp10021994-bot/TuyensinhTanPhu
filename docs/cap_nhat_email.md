@@ -8,16 +8,24 @@ có sẵn; tài khoản khác Quản trị bật ở **Cài đặt → Tài kho�
 Chọn hạn nhận cập nhật → app tạo **đường dẫn + mã QR** (năm học đang chọn) → gửi cho các GVCN
 (Zalo nhóm giáo viên, email…).
 
-## Giáo viên chủ nhiệm nhập
+## Giáo viên chủ nhiệm nhập (nhập mới 100%)
 
 1. Mở đường dẫn (không cần đăng nhập) → chọn **GVCN lớp** → bảng học sinh của lớp hiện ngay.
-2. Bảng: **Họ và tên học sinh · Ngày sinh · Email phụ huynh**. Email đã có hiện sẵn để kiểm tra;
-   gõ / sửa / dán cả cột từ Excel. Chọn lớp khác ở ô GVCN lớp nếu chủ nhiệm nhiều lớp.
-3. **Lưu email** → ghi vào cột **Email SLL** của Data_NhapHoc (email sai định dạng thì báo, chưa
-   lưu gì). Mỗi em được lưu ghi một dòng nhật ký `CapNhat_EmailPHHS` (email mới, email cũ, kết
-   quả "Đã cập nhật (GVCN lớp …)"). Em đã có email mà GVCN lưu lại giữ nguyên cũng được tính là
-   **đã cập nhật** (đã xác nhận năm nay).
-4. Biểu mẫu luôn nền sáng, kể cả khi điện thoại / máy tính bật chế độ tối.
+2. Bảng: **Họ và tên học sinh · Ngày sinh · Email phụ huynh · Trạng thái**. Cột email **để trống**
+   (không hiện email cũ trong hồ sơ) để GVCN nhập mới hoàn toàn; gõ hoặc dán cả cột từ Excel.
+3. **Lưu email** → app kiểm tra từng email, kể cả **tên miền gõ nhầm** (gmial.com, gmail.con,
+   yahoo.co, hotmial.com…) kèm gợi ý “có phải …@gmail.com?”. Còn email sai thì chưa lưu gì.
+4. Lưu xong: email GVCN nhập **thay vào** cột Email SLL của hồ sơ; nhật ký `CapNhat_EmailPHHS` giữ
+   email cũ. Mở lại lớp sẽ thấy đúng email mình đã nhập (trạng thái "✓ Đã nhập") để **sửa** hoặc
+   **nhập bổ sung** em còn thiếu; chỉ dòng thay đổi được ghi. Ô để trống không xóa email đã lưu.
+
+## So sánh email cũ – nhập mới
+
+Trang Email phụ huynh → **So sánh email cũ – nhập mới** (theo lớp đang lọc):
+**Khác email cũ** · **Trùng khớp** · **Mới (trước chưa có)** · **Chưa nhập**. Email cũ là email
+trong hồ sơ **trước đợt** (lần nhập đầu tiên), không phải lần sửa trước đó. Xuất Excel có sheet
+toàn bộ và sheet "Khác email cũ" để kiểm tra lại; Báo cáo → Cập nhật email phụ huynh có thêm sheet
+"So_sanh_cu_moi".
 
 ## Thống kê, danh sách, báo cáo (giữ nguyên)
 

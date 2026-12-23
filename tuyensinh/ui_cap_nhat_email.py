@@ -77,30 +77,36 @@ def trang_phhs(ma: str):
 
     # bước 2: bảng học sinh của lớp
     hs = CE.hs_lop(nh, nam, lop)
-    co = sum(1 for r in hs if str(r.get("EmailSLL") or "").strip())
+    # nhập mới 100%: chỉ hiện email đã nhập trong đợt này (không hiện email cũ trong hồ sơ)
+    da_nhap = CE.nhap_moi(ui.records(CAP_NHAT_EMAIL, optional=True), nam)
+    co = sum(1 for r in hs if str(r["id"]) in da_nhap)
     st.html(f'<div class="em-lop">Lớp <b>{escape(lop)}</b><span>{len(hs)} học sinh</span>'
-            f'<span>{co} đã có email</span></div>')
+            f'<span>{co}/{len(hs)} đã nhập</span></div>')
     if "em_luu" in S:  # giữ thông báo đến lần lưu / đổi lớp sau
         n = S["em_luu"]
         st.success(f"Đã lưu email của **{n}** học sinh lớp {lop}. Cảm ơn thầy cô!" if n else
                    "Không có thay đổi nào cần lưu.", icon=":material/check_circle:")
-    bang = pd.DataFrame([{"id": str(r["id"]), "STT": i, "Họ và tên học sinh": r.get("HoTen") or "",
+    bang = pd.DataFrame([{"id": str(r["id"]), "Họ và tên học sinh": r.get("HoTen") or "",
                           "Ngày sinh": _ngay(r.get("NgaySinh")),
-                          "Email phụ huynh": str(r.get("EmailSLL") or "")}
-                         for i, r in enumerate(hs, 1)])
-    st.caption("Điền / sửa cột **Email phụ huynh** (bấm vào ô để gõ, có thể dán cả cột từ Excel). "
-               "Ô để trống: chưa có email. Xong bấm **Lưu email**.")
+                          "Email phụ huynh": da_nhap.get(str(r["id"]), {}).get("moi", ""),
+                          "Trạng thái": "✓ Đã nhập" if str(r["id"]) in da_nhap else "Chưa nhập"}
+                         for r in hs])
+    st.caption("**Nhập mới** email phụ huynh cho từng em (bấm vào ô để gõ, có thể dán cả cột từ "
+               "Excel) rồi bấm **Lưu email**. Đã lưu vẫn sửa được hoặc nhập bổ sung các em còn "
+               "thiếu. App kiểm tra tên miền (vd gmail.com) trước khi lưu.")
     with st.container(key="em_bang"):
         sua = st.data_editor(
             bang, hide_index=True, width="stretch", num_rows="fixed",
-            height=min(40 + 35 * len(bang), 720), disabled=["Họ và tên học sinh", "Ngày sinh"],
-            column_order=["Họ và tên học sinh", "Ngày sinh", "Email phụ huynh"],
+            height=min(40 + 35 * len(bang), 720),
+            disabled=["Họ và tên học sinh", "Ngày sinh", "Trạng thái"],
+            column_order=["Họ và tên học sinh", "Ngày sinh", "Email phụ huynh", "Trạng thái"],
             column_config={
                 "Họ và tên học sinh": st.column_config.TextColumn(width=150, pinned=True),
                 "Ngày sinh": st.column_config.TextColumn(width=92),
                 "Email phụ huynh": st.column_config.TextColumn(
                     width=230, validate=r"^$|^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$",
-                    help="Vd tenphuhuynh@gmail.com")},
+                    help="Vd tenphuhuynh@gmail.com"),
+                "Trạng thái": st.column_config.TextColumn(width=95)},
             key=f"em_ed_{lop}_{ui.data_version()}")
         luu = st.button("Lưu email", type="primary", icon=":material/save:", width="stretch",
                         key="em_luu_nut")
@@ -124,7 +130,7 @@ def trang_phhs(ma: str):
             else:
                 bar.empty()
                 if sai:
-                    st.error("Chưa lưu — email chưa đúng định dạng:\n" +
+                    st.error("Chưa lưu — thầy cô kiểm tra lại các email sau:\n" +
                              "\n".join(f"- {x}" for x in sai), icon=":material/error:")
                 else:
                     S["em_luu"] = n
@@ -190,6 +196,25 @@ def quan_ly(key: str = "em"):
     ui.download_excel(f"Xuất Excel — {kieu.lower()} ({len(df)})",
                       {kieu[:31]: df, "Theo_lop": lop_tt, "Tat_ca": tt},
                       f"PHHS_Email_{kieu.replace(' ', '')}_{nam_hoc}.xlsx", key=f"{key}_xls")
+
+    st.markdown("##### So sánh email cũ – nhập mới")
+    ss = CE.so_sanh(nh, log, nam_hoc)
+    if lop != "Tất cả lớp":
+        ss = ss[ss["Lớp"] == lop]
+    loai = [CE.SS_KHAC, CE.SS_KHOP, CE.SS_MOI, CE.SS_CHUA]
+    k2 = ui.kpi_row(4, key=f"{key}_ss_kpis")
+    for o, ten in zip(k2, loai):
+        ui.kpi(o, ten, int((ss["So sánh"] == ten).sum()))
+    xem = st.segmented_control("Xem", ["Khác email cũ", "Tất cả đã nhập", "Tất cả"],
+                               default="Khác email cũ", required=True, key=f"{key}_ss_xem")
+    v = (ss[ss["So sánh"] == CE.SS_KHAC] if xem == "Khác email cũ" else
+         ss[ss["So sánh"] != CE.SS_CHUA] if xem == "Tất cả đã nhập" else ss)
+    if v.empty:
+        st.caption("Không có học sinh nào trong mục này.")
+    else:
+        st.dataframe(v, hide_index=True, width="stretch", height=min(38 + 35 * len(v), 360))
+    ui.download_excel(f"Xuất so sánh (Excel, {len(ss)})", {"So_sanh": ss, "Khac_email_cu": ss[
+        ss["So sánh"] == CE.SS_KHAC]}, f"SoSanh_EmailPHHS_{nam_hoc}.xlsx", key=f"{key}_ss_xls")
 
     if loi_khop:
         with st.expander(f"{len(loi_khop)} lượt gửi chưa khớp học sinh (sai tên / trùng tên)",

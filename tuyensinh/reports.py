@@ -574,7 +574,9 @@ def nh_email(c: Ctx) -> Result:
         {"kind": "stack", "data": ve, "x": "Lớp", "y": "Số HS", "color": "Trạng thái"},
         note="Bảng: phụ huynh CHƯA cập nhật email qua biểu mẫu năm học này (kể cả đã có email "
              "cũ). Xuất Excel có thêm sheet theo lớp và toàn bộ danh sách.",
-        sheets={"Chua_cap_nhat": chua, "Theo_lop": lop, "Tat_ca": tt})
+        sheets={"Chua_cap_nhat": chua, "Theo_lop": lop, "Tat_ca": tt,
+                "So_sanh_cu_moi": CE.so_sanh(c.nh.to_dict("records"), c.email_log or [],
+                                             c.nam_hoc)})
 
 
 # ------------------------------------------------------------------ xu hướng các năm

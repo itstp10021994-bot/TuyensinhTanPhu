@@ -82,7 +82,7 @@ def test_trang_thai_ghep_khoi_phuc_va_bao_cao(tmp_path):
     c = reports.Ctx(pd.DataFrame(), pd.DataFrame(nh), pd.DataFrame(), NAM, email_log=log)
     r = reports.nh_email(c)
     assert sorted(r.table["Họ tên học sinh"]) == ["Trần Bình", "Trần Bình"]
-    assert set(r.sheets) == {"Chua_cap_nhat", "Theo_lop", "Tat_ca"}
+    assert set(r.sheets) == {"Chua_cap_nhat", "Theo_lop", "Tat_ca", "So_sanh_cu_moi"}
     # khôi phục email cũ của lượt ghi nhầm
     ghi_an = next(r for r in log if r["NhapHocID"] == str(a["id"]))
     CE.khoi_phuc(st, ghi_an, "Cô Q")
@@ -112,3 +112,41 @@ def test_gvcn_luu_bang_lop(tmp_path):
     hs = CE.hs_lop(st.list_items(NHAP_HOC.name), NAM, "6A1")
     assert CE.luu_lop(st, hs, {str(r["id"]): r["EmailSLL"] for r in hs}, NAM, "6A1", "lớp 6A1",
                       log) == (0, [])
+
+
+def test_ten_mien_va_nhap_moi_so_sanh(tmp_path):
+    assert CE.loi_email("ph@gmail.com") == "" and CE.loi_email("ph@ymail.com") == ""
+    assert CE.loi_email("ph@hcmulaw.edu.vn") == ""
+    assert "ph@gmail.com" in CE.loi_email("ph@gmial.com")
+    assert "ph@gmail.com" in CE.loi_email("ph@gmail.con")
+    assert "ph@yahoo.com" in CE.loi_email("ph@yahoo.co")
+    assert CE.loi_email("ph@gmail") and CE.loi_email("p h@gmail.com")
+    st, a = _kho(tmp_path)
+    nh = st.list_items(NHAP_HOC.name)
+    hs = CE.hs_lop(nh, NAM, "6A1")
+    anh = next(r for r in hs if r["HoTen"] == "Lê Thiên Anh")
+    # tên miền gõ nhầm: chặn, không ghi
+    n, sai = CE.luu_lop(st, hs, {str(a["id"]): "moi@gmial.com"}, NAM, "6A1", "lớp 6A1", [])
+    assert n == 0 and "gmail.com" in sai[0]
+    # nhập mới: An khác email cũ, Anh trước chưa có; ô trống bỏ qua
+    n, _ = CE.luu_lop(st, hs, {str(a["id"]): "moi@gmail.com", str(anh["id"]): ""}, NAM, "6A1",
+                      "lớp 6A1", [])
+    assert n == 1 and st.get_item(NHAP_HOC.name, a["id"])["EmailSLL"] == "moi@gmail.com"
+    log = st.list_items(CAP_NHAT_EMAIL.name)
+    # bổ sung em còn thiếu + sửa lại em đã nhập: chỉ ghi dòng thay đổi so với lần nhập trước
+    hs = CE.hs_lop(st.list_items(NHAP_HOC.name), NAM, "6A1")
+    n, _ = CE.luu_lop(st, hs, {str(a["id"]): "moi@gmail.com", str(anh["id"]): "anh@yahoo.com"},
+                      NAM, "6A1", "lớp 6A1", log)
+    assert n == 1
+    log = st.list_items(CAP_NHAT_EMAIL.name)
+    hs = CE.hs_lop(st.list_items(NHAP_HOC.name), NAM, "6A1")
+    n, _ = CE.luu_lop(st, hs, {str(a["id"]): "sua@gmail.com"}, NAM, "6A1", "lớp 6A1", log)
+    assert n == 1
+    log = st.list_items(CAP_NHAT_EMAIL.name)
+    moi = CE.nhap_moi(log, NAM)
+    assert moi[str(a["id"])]["moi"] == "sua@gmail.com"
+    assert moi[str(a["id"])]["cu"] == "cu@gmail.com"  # email trước đợt, không phải lần nhập trước
+    ss = CE.so_sanh(st.list_items(NHAP_HOC.name), log, NAM).set_index("Họ tên học sinh")
+    assert ss.loc["Lê Thiên An", "So sánh"] == CE.SS_KHAC
+    assert ss.loc["Lê Thiên Anh", "So sánh"] == CE.SS_MOI
+    assert set(ss.loc["Trần Bình", "So sánh"]) == {CE.SS_CHUA}

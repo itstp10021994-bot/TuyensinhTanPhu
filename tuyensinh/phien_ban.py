@@ -8,6 +8,14 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.19.0", "23/12/2026", "Email phụ huynh: GVCN nhập mới 100%, so sánh cũ – mới", [
+        "Bảng GVCN để trống cột email (không hiện email cũ) để nhập mới hoàn toàn; email GVCN "
+        "nhập thay vào hồ sơ, nhật ký giữ email cũ.",
+        "Kiểm tra tên miền email: chặn gõ nhầm (gmial.com, gmail.con, yahoo.co…) kèm gợi ý sửa.",
+        "GVCN mở lại lớp thấy email mình đã nhập (cột Trạng thái) để sửa / nhập bổ sung.",
+        "So sánh email cũ – nhập mới: khác, trùng khớp, mới, chưa nhập; xuất Excel, thêm sheet "
+        "trong báo cáo.",
+    ]),
     ("2.18.1", "23/12/2026", "Biểu mẫu GVCN: chỉ chọn lớp; ô nhập luôn sáng", [
         "Bỏ mã lớp và ô họ tên GVCN: GVCN chỉ chọn lớp là mở bảng học sinh (họ tên, ngày sinh, "
         "email phụ huynh).",

@@ -81,8 +81,8 @@ def kiem_tra(ho_ten: str, lop: str, email: str, lops: list[str]) -> list[str]:
         loi.append("Nhập **họ và tên học sinh**.")
     if lop not in lops:
         loi.append("Chọn **lớp** của học sinh.")
-    if not _EMAIL.fullmatch(str(email or "").strip()):
-        loi.append("**Email** chưa đúng (vd tenphuhuynh@gmail.com).")
+    if (ly := loi_email(email)):
+        loi.append(f"**Email** {ly}.")
     return loi
 
 
@@ -206,23 +206,107 @@ def kiem_email(email: str) -> bool:
     return bool(_EMAIL.fullmatch(str(email or "").strip()))
 
 
+# ------------------------------------------------------------------ kiểm tra tên miền email
+TEN_MIEN_PHO_BIEN = ("gmail.com", "yahoo.com", "yahoo.com.vn", "hotmail.com", "outlook.com",
+                     "icloud.com", "live.com", "outlook.com.vn")
+# tên miền thật nhưng gần giống tên miền phổ biến (không coi là gõ nhầm)
+TEN_MIEN_HOP_LE = {"ymail.com", "gmx.com", "mail.com", "email.com", "msn.com", "aol.com",
+                   "me.com", "mac.com", "yandex.com", "live.com", "fpt.vn", "fpt.com.vn",
+                   "vnn.vn", "viettel.vn", "zoho.com", "proton.me", "protonmail.com"}
+_DUOI_SAI = {".con": ".com", ".cm": ".com", ".comm": ".com", ".om": ".com", ".co": ".com",
+             ".cpm": ".com", ".vom": ".com", ".xom": ".com", ".coom": ".com", ".cim": ".com"}
+
+
+def _khoang_cach(a: str, b: str) -> int:
+    """Số ký tự phải sửa để a thành b (Levenshtein)."""
+    truoc = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        nay = [i]
+        for j, y in enumerate(b, 1):
+            nay.append(min(truoc[j] + 1, nay[j - 1] + 1, truoc[j - 1] + (x != y)))
+        truoc = nay
+    return truoc[-1]
+
+
+def loi_email(email: str) -> str:
+    """"" nếu email hợp lệ; ngược lại lời nhắc (kèm gợi ý sửa tên miền gõ nhầm)."""
+    e = str(email or "").strip().lower()
+    if not _EMAIL.fullmatch(e) or ".." in e or e.startswith(".") or "@." in e:
+        return "chưa đúng dạng email (vd tenphuhuynh@gmail.com)"
+    ten, mien = e.rsplit("@", 1)
+    if mien in TEN_MIEN_PHO_BIEN or mien in TEN_MIEN_HOP_LE:
+        return ""
+    if not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}", mien):
+        return f"tên miền “{mien}” chưa đúng"
+    goi_y = None
+    for sai, dung in _DUOI_SAI.items():  # gmail.con, yahoo.co…
+        goc = mien[: -len(sai)]
+        if mien.endswith(sai) and goc + dung in TEN_MIEN_PHO_BIEN:
+            goi_y = goc + dung
+    if goi_y is None:
+        gan = min(TEN_MIEN_PHO_BIEN, key=lambda m: _khoang_cach(mien, m))
+        if _khoang_cach(mien, gan) <= 2:  # gmial.com, gmai.com, hotmial.com…
+            goi_y = gan
+    return f"tên miền “{mien}” có thể gõ nhầm — có phải {ten}@{goi_y}?" if goi_y else ""
+
+
+def nhap_moi(log: list[dict], nam_hoc: str) -> dict[str, dict]:
+    """Email nhập mới năm học (GVCN / phụ huynh / nhân viên ghép) của từng hồ sơ:
+    {id: {"moi": lần nhập sau cùng, "cu": email trước đợt (EmailCu lần đầu), "luc": thời gian}}."""
+    out: dict[str, dict] = {}
+    for r in sorted(log, key=lambda r: str(r.get("ThoiGian") or "")):
+        if not la_da_cap_nhat(r.get("KetQua")) or str(r.get("NamHoc") or "") != nam_hoc:
+            continue
+        k = str(r.get("NhapHocID") or "")
+        if not k:
+            continue
+        cu = out.get(k, {}).get("cu", str(r.get("EmailCu") or ""))
+        out[k] = {"moi": str(r.get("Email") or ""), "cu": cu, "luc": str(r.get("ThoiGian") or "")}
+    return out
+
+
+SS_KHOP, SS_KHAC, SS_MOI, SS_CHUA = ("Trùng khớp", "Khác email cũ", "Mới (trước chưa có)",
+                                     "Chưa nhập")
+
+
+def so_sanh(nh_items: list[dict], log: list[dict], nam_hoc: str) -> pd.DataFrame:
+    """So email cũ (trước đợt) với email nhập mới của từng học sinh đang học."""
+    moi = nhap_moi(log, nam_hoc)
+    rows = []
+    for r in dang_hoc(nh_items, nam_hoc):
+        k = str(r.get("id"))
+        m = moi.get(k)
+        cu = (m["cu"] if m else str(r.get("EmailSLL") or "")).strip().lower()
+        nhap = (m["moi"] if m else "").strip().lower()
+        kq = (SS_CHUA if not nhap else SS_MOI if not cu else SS_KHOP if cu == nhap else SS_KHAC)
+        rows.append({"Lớp": str(r.get("LopHoc") or "").strip() or "Chưa xếp lớp",
+                     "Họ tên học sinh": r.get("HoTen") or "", "Email cũ": cu,
+                     "Email nhập mới": nhap, "So sánh": kq, "Nhập lúc": m["luc"] if m else ""})
+    df = pd.DataFrame(rows, columns=["Lớp", "Họ tên học sinh", "Email cũ", "Email nhập mới",
+                                     "So sánh", "Nhập lúc"])
+    return df.sort_values(["Lớp", "Họ tên học sinh"],
+                          key=lambda s: s.map(_lop_key) if s.name == "Lớp" else s
+                          ).reset_index(drop=True)
+
+
 def luu_lop(storage, hs: list[dict], emails: dict, nam_hoc: str, lop: str, gvcn: str,
             log: list[dict], progress=None) -> tuple[int, list[str]]:
-    """GVCN lưu bảng email của lớp: ghi Email SLL dòng đổi; ghi nhật ký dòng đổi hoặc chưa xác
-    nhận năm nay (để tính "đã cập nhật"). Email sai định dạng: không ghi gì, trả về lỗi."""
-    sai = [f"{r.get('HoTen')}: “{emails.get(str(r['id']), '')}”" for r in hs
-           if str(emails.get(str(r["id"])) or "").strip()
-           and not kiem_email(emails.get(str(r["id"])))]
+    """GVCN lưu bảng email nhập mới của lớp. Ô trống: bỏ qua (chưa nhập). Dòng khác lần nhập
+    trước trong đợt (hoặc lần đầu) thì ghi Email SLL = email mới + nhật ký (giữ email cũ).
+    Có email sai / nghi gõ nhầm tên miền: không ghi gì, trả về danh sách lỗi."""
+    sai = []
+    for r in hs:
+        e = str(emails.get(str(r["id"])) or "").strip()
+        if e and (ly := loi_email(e)):
+            sai.append(f"{r.get('HoTen')}: “{e}” — {ly}")
     if sai:
         return 0, sai
-    da_xn = {str(r.get("NhapHocID")) for r in log
-             if la_da_cap_nhat(r.get("KetQua")) and str(r.get("NamHoc") or "") == nam_hoc}
+    truoc = nhap_moi(log, nam_hoc)
     viec = []
     for r in hs:
         moi = str(emails.get(str(r["id"])) or "").strip().lower()
-        cu = str(r.get("EmailSLL") or "").strip()
-        if moi and (moi != cu.lower() or str(r["id"]) not in da_xn):
-            viec.append((r, moi, cu))
+        if moi and moi != truoc.get(str(r["id"]), {}).get("moi", "").lower():
+            viec.append((r, moi, str(r.get("EmailSLL") or "").strip()))
     if not viec:
         return 0, []
     _dam_bao_list(storage)
