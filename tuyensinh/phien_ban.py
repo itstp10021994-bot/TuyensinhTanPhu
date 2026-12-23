@@ -8,6 +8,12 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.18.1", "23/12/2026", "Biểu mẫu GVCN: chỉ chọn lớp; ô nhập luôn sáng", [
+        "Bỏ mã lớp và ô họ tên GVCN: GVCN chỉ chọn lớp là mở bảng học sinh (họ tên, ngày sinh, "
+        "email phụ huynh).",
+        "Biểu mẫu GVCN và biểu mẫu sự kiện: ô nhập, ô chọn, danh sách xổ xuống, bảng luôn nền "
+        "sáng kể cả khi máy bật chế độ tối.",
+    ]),
     ("2.18.0", "23/12/2026", "Email phụ huynh: giáo viên chủ nhiệm nhập theo lớp", [
         "Biểu mẫu dành cho GVCN: chọn GVCN lớp, ghi họ tên, nhập mã lớp 6 số → bảng học sinh "
         "(STT, họ tên, ngày sinh, email phụ huynh) để điền / sửa / dán cả cột → Lưu email.",

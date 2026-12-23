@@ -196,16 +196,6 @@ def khoi_phuc(storage, dong: dict, nguoi: str = "") -> None:
 DA_GVCN = "Đã cập nhật (GVCN"  # + " <tên>)" — bắt đầu bằng DA_CAP_NHAT nên tính là đã cập nhật
 
 
-def ma_lop(nam_hoc: str, lop: str, bi_mat: str) -> str:
-    """Mã xác nhận 6 số của một lớp (nhân viên gửi riêng cho GVCN lớp đó)."""
-    h = hmac.new(f"gvcn:{bi_mat}".encode(), f"{nam_hoc}|{lop}".encode(), hashlib.sha256)
-    return f"{int.from_bytes(h.digest()[:4], 'big') % 1_000_000:06d}"
-
-
-def dung_ma_lop(nam_hoc: str, lop: str, ma: str, bi_mat: str) -> bool:
-    return hmac.compare_digest(re.sub(r"\D", "", str(ma or "")), ma_lop(nam_hoc, lop, bi_mat))
-
-
 def hs_lop(nh_items: list[dict], nam_hoc: str, lop: str) -> list[dict]:
     """Học sinh đang học của lớp, xếp theo tên (họ tên cuối) như sổ điểm."""
     ds = [r for r in dang_hoc(nh_items, nam_hoc) if str(r.get("LopHoc") or "").strip() == lop]

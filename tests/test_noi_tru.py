@@ -463,7 +463,6 @@ def test_thang_vao_va_tien_do_theo_thang():
 
 
 def test_rut_o_data_tuyen_sinh_cap_nhat_ho_so_nhap_hoc(st_):
-    import pandas as pd
     from tuyensinh import services
     from tuyensinh.schema import NHAP_HOC, TUYEN_SINH
     t = st_.create_item(TUYEN_SINH.name, {"HoTenHS": "E", "TrangThai": "Nhập học", "NamHoc": NAM})

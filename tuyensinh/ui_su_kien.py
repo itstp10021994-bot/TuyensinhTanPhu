@@ -232,7 +232,54 @@ _CSS = """<style>
 .dk-chan {text-align:center; color:#7A869A; font-size:.78rem; margin-top:18px}
 [class*="st-key-dk_hp"] {position:absolute!important; left:-9999px!important; height:1px;
   overflow:hidden}
+/* Ô nhập / ô chọn luôn sáng (máy bật chế độ tối không làm ô thành nền đen) */
+.block-container label p, .block-container .stMarkdown p, .stCheckbox p {color:#24324A !important}
+[data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="textarea"],
+[data-baseweb="select"] > div, [data-testid="stDateInputField"] {background:#FFFFFF !important;
+  border-color:#CBD6EA !important; color:#1D1D1F !important}
+.block-container input, .block-container textarea {background:#FFFFFF !important;
+  color:#1D1D1F !important; -webkit-text-fill-color:#1D1D1F !important; caret-color:#0B3B8C}
+.block-container input::placeholder, .block-container textarea::placeholder {color:#8A94A6 !important;
+  -webkit-text-fill-color:#8A94A6 !important}
+[data-baseweb="select"] div, [data-baseweb="select"] span {color:#1D1D1F !important}
+[data-baseweb="select"] svg, [data-baseweb="input"] svg {color:#5B6B85 !important; fill:#5B6B85 !important}
+[data-baseweb="popover"] [role="listbox"], [data-baseweb="popover"] ul, [data-baseweb="menu"],
+[data-baseweb="calendar"] {background:#FFFFFF !important; color:#1D1D1F !important}
+[data-baseweb="popover"] [role="option"] {background:#FFFFFF !important; color:#1D1D1F !important}
+[data-baseweb="popover"] [role="option"]:hover, [data-baseweb="popover"] [aria-selected="true"]
+  {background:#E8F0FC !important; color:#0B3B8C !important}
+[data-baseweb="calendar"] * {color:#1D1D1F}
+.stCheckbox [data-baseweb="checkbox"] > span:first-child {background-color:#FFFFFF;
+  border-color:#9AA8BF}
+html, body {background:#F6F8FC !important}
+[data-testid="stSelectbox"] .react-aria-ComboBox > div {background:#FFFFFF !important;
+  border-color:#CBD6EA !important}
+[data-testid="stSelectbox"] .react-aria-ComboBox button {background:transparent !important;
+  color:#5B6B85 !important}
+[data-testid="stSelectbox"] .react-aria-ComboBox button svg {fill:#5B6B85 !important;
+  color:#5B6B85 !important}
+[data-testid="stSelectboxVirtualDropdown"] {background:#FFFFFF !important;
+  border:1px solid #DCE5F3 !important; box-shadow:0 10px 28px rgba(15,40,90,.14) !important}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"] {color:#1D1D1F !important}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][data-focused],
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"]
+  {background:#E8F0FC !important; color:#0B3B8C !important}
 </style>"""
+# Bảng nhập (vẽ bằng canvas, không đổi màu bằng CSS được): đảo màu khi máy đang ở chế độ tối
+_CSS_BANG_TOI = """<style>
+[data-testid="stDataFrame"] {filter: invert(1) hue-rotate(180deg); border-radius:10px}
+</style>"""
+
+
+def css_cong_khai() -> str:
+    """CSS biểu mẫu công khai (sáng cố định cả khi máy bật chế độ tối)."""
+    toi = False
+    try:
+        toi = st.context.theme.type == "dark"
+    except Exception:  # noqa: BLE001
+        pass
+    return _CSS + (_CSS_BANG_TOI if toi else "")
 
 
 def _logo_html() -> str:
@@ -259,7 +306,7 @@ def _chan(muc_dich: str = "nhà trường tư vấn tuyển sinh"):
 
 def trang_phhs(ma: str):
     """Biểu mẫu phụ huynh (không đăng nhập). Chỉ ghi thêm liên hệ, không hiện dữ liệu nào."""
-    st.html(_CSS)
+    st.html(css_cong_khai())
     S = st.session_state
     sk, loi = SK.doc_ma(ma, ui.cookie_secret())
     _hero(sk)
