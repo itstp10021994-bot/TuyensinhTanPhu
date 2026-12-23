@@ -147,25 +147,32 @@ def quan_ly(key: str = "em"):
                           key=f"{key}_qr")
         b.link_button("Mở thử biểu mẫu", url, icon=":material/open_in_new:")
 
-    st.markdown("##### Phụ huynh chưa cập nhật")
-    c1, c2 = st.columns([2, 1], vertical_alignment="bottom")
-    kieu = c1.segmented_control("Danh sách", ["Chưa cập nhật", "Chưa có email"],
-                                default="Chưa cập nhật", required=True, key=f"{key}_kieu",
-                                help="Chưa cập nhật: phụ huynh chưa gửi biểu mẫu năm nay (kể cả em "
-                                     "đã có email cũ). Chưa có email: ô Email SLL còn trống.")
-    df = CE.chua_cap_nhat(nh, log, nam_hoc,
-                          "chua_gui" if kieu == "Chưa cập nhật" else "chua_co_email")
-    lops = ["Tất cả lớp", *dict.fromkeys(df["Lớp"])]
+    st.markdown("##### Danh sách phụ huynh")
+    tt = CE.trang_thai(nh, log, nam_hoc)
+    loc = {"Chưa cập nhật": tt["Trạng thái"] != CE.TT_DA,
+           "Chưa có email": tt["Trạng thái"] == CE.TT_CHUA,
+           "Đã cập nhật": tt["Trạng thái"] == CE.TT_DA,
+           "Tất cả": pd.Series(True, index=tt.index)}
+    c1, c2 = st.columns([2.4, 1], vertical_alignment="bottom")
+    kieu = c1.segmented_control(
+        "Danh sách", list(loc), default="Chưa cập nhật", required=True, key=f"{key}_kieu",
+        format_func=lambda k: f"{k}  {int(loc[k].sum())}",
+        help="Chưa cập nhật: phụ huynh chưa gửi biểu mẫu năm nay (kể cả em đã có email cũ). "
+             "Chưa có email: ô Email SLL còn trống. Đã cập nhật: đã gửi biểu mẫu / nhân viên ghép.")
+    df = tt[loc[kieu]]
+    lops = ["Tất cả lớp", *dict.fromkeys(tt["Lớp"])]
     lop = c2.selectbox("Lớp", lops, key=f"{key}_lop")
     if lop != "Tất cả lớp":
         df = df[df["Lớp"] == lop]
     if df.empty:
-        st.success("Tất cả phụ huynh trong danh sách đã cập nhật.", icon=":material/check:")
+        st.info("Không có học sinh nào trong danh sách này.", icon=":material/check:")
     else:
-        st.dataframe(df, hide_index=True, width="stretch", height=min(38 + 35 * len(df), 360))
-        tong = (df.groupby("Lớp").size().rename("Số HS chưa cập nhật").reset_index())
-        ui.download_excel(f"Xuất Excel ({len(df)})", {"Chua_cap_nhat": df, "Theo_lop": tong},
-                          f"PHHS_ChuaCapNhatEmail_{nam_hoc}.xlsx", key=f"{key}_xls")
+        st.dataframe(df, hide_index=True, width="stretch", height=min(38 + 35 * len(df), 360),
+                     column_config={"Trạng thái": st.column_config.TextColumn(width="medium")})
+    lop_tt = CE.theo_lop(tt if lop == "Tất cả lớp" else tt[tt["Lớp"] == lop])
+    ui.download_excel(f"Xuất Excel — {kieu.lower()} ({len(df)})",
+                      {kieu[:31]: df, "Theo_lop": lop_tt, "Tat_ca": tt},
+                      f"PHHS_Email_{kieu.replace(' ', '')}_{nam_hoc}.xlsx", key=f"{key}_xls")
 
     if loi_khop:
         with st.expander(f"{len(loi_khop)} lượt gửi chưa khớp học sinh (sai tên / trùng tên)",
