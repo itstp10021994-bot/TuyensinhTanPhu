@@ -8,6 +8,13 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.19.1", "23/12/2026", "Bảng GVCN 3D, tô đỏ em chưa nhập, lời cảm ơn", [
+        "Bảng nhập email của GVCN: dải tiêu đề xanh đậm nổi 3D với thanh tiến độ x/y đã nhập, "
+        "khung bóng nhiều lớp, nút Lưu 3D.",
+        "Em chưa nhập tô nền đỏ nhạt, trạng thái \"✗ Chưa nhập\" chữ đỏ; đã nhập trạng thái xanh "
+        "(đúng màu cả khi máy bật chế độ tối).",
+        "Lưu xong hiện khung \"Cảm ơn thầy cô!\" kèm số em vừa lưu và số em còn thiếu.",
+    ]),
     ("2.19.0", "23/12/2026", "Email phụ huynh: GVCN nhập mới 100%, so sánh cũ – mới", [
         "Bảng GVCN để trống cột email (không hiện email cũ) để nhập mới hoàn toàn; email GVCN "
         "nhập thay vào hồ sơ, nhật ký giữ email cũ.",

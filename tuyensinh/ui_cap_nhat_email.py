@@ -30,8 +30,43 @@ def duong_dan(ma: str) -> str:
 # ------------------------------------------------------------------ giáo viên chủ nhiệm
 _CSS_GVCN = """<style>
 .block-container {max-width: 860px !important}
-[class*="st-key-em_bang"] {background:#fff; border:1px solid #DCE5F3; border-radius:18px;
-  padding: 16px 16px 10px; box-shadow: 0 6px 22px rgba(15,40,90,.07)}
+/* Khung bảng nổi 3D: viền sáng phía trên, bóng nhiều lớp */
+[class*="st-key-em_bang"] {background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FF 100%);
+  border: 1px solid #C9D8F2; border-radius: 20px; padding: 0 16px 14px; overflow: hidden;
+  box-shadow: 0 1px 0 #FFFFFF inset, 0 -2px 0 rgba(11,59,140,.06) inset,
+    0 2px 4px rgba(11,59,140,.06), 0 10px 24px rgba(11,59,140,.12),
+    0 24px 48px -20px rgba(11,59,140,.25)}
+.em-dau {margin: 0 -16px 12px; padding: 14px 18px 12px; color:#fff;
+  background: linear-gradient(180deg, #3A7BEA 0%, #1A55C2 22%, #0B3B8C 70%, #082C6B 100%);
+  border-bottom: 1px solid rgba(255,255,255,.25);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(0,0,0,.2);
+  text-shadow: 0 1px 1px rgba(0,0,0,.35)}
+.em-dau .dong {display:flex; justify-content:space-between; align-items:baseline; gap:.6rem;
+  flex-wrap: wrap}
+.em-dau b {font-size: 1.08rem; letter-spacing: .01em}
+.em-dau .so {font-size: .86rem; opacity: .95}
+.em-tien {height: 10px; border-radius: 999px; margin-top: 9px; overflow: hidden;
+  background: rgba(255,255,255,.22); box-shadow: inset 0 1px 3px rgba(0,0,0,.35)}
+.em-tien i {display:block; height:100%; border-radius:999px;
+  background: linear-gradient(180deg, #8EF0B2 0%, #34C759 55%, #1E9E46 100%);
+  box-shadow: 0 0 8px rgba(52,199,89,.6), inset 0 1px 0 rgba(255,255,255,.6)}
+[class*="st-key-em_bang"] [data-testid="stDataFrame"] {border-radius: 12px;
+  box-shadow: 0 0 0 1px #D5E2F7, 0 3px 10px rgba(11,59,140,.08)}
+[class*="st-key-em_luu_nut"] button {min-height: 48px; border-radius: 12px !important;
+  font-size: 1.02rem; font-weight: 700; border: 0 !important; color: #fff !important;
+  background: linear-gradient(180deg, #3A7BEA 0%, #1256C4 45%, #0B3B8C 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(0,0,0,.25),
+    0 6px 14px rgba(11,59,140,.35); text-shadow: 0 1px 1px rgba(0,0,0,.35)}
+[class*="st-key-em_luu_nut"] button:active {transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.3)}
+.em-cam-on {border-radius: 18px; padding: 18px 20px; margin: 4px 0 14px; display:flex; gap:14px;
+  align-items:center; color:#0F3D24; border: 1px solid #BFE8CC;
+  background: linear-gradient(135deg, #F0FBF4 0%, #DDF5E6 100%);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 20px rgba(30,158,70,.15)}
+.em-cam-on .ico {font-size: 38px; line-height: 1}
+.em-cam-on h4 {margin: 0 0 4px; color:#136C33; font-size: 1.12rem}
+.em-cam-on p {margin: 0; font-size: .92rem; color:#24563A}
+.em-cam-on p b.do {color:#C62828}
 .em-lop {display:flex; flex-wrap:wrap; gap:.4rem .9rem; align-items:center; color:#3B4A63;
   margin: 2px 2px 8px}
 .em-lop b {color:#0B3B8C; font-size:1.15rem}
@@ -40,6 +75,29 @@ _CSS_GVCN = """<style>
 .em-lop span {background:#E8F0FC; color:#0B3B8C; border-radius:999px; padding:2px 10px;
   font-size:.82rem; font-weight:600}
 </style>"""
+
+
+# Màu tô (nền đỏ nhạt / chữ đỏ / nền xanh nhạt / chữ xanh). Máy bật chế độ tối: bảng bị đảo màu
+# (invert + hue-rotate 180°) để nền sáng, nên dùng màu "bù" — sau khi đảo ra đúng màu sáng.
+_MAU = {"sang": ("#FDE7E7", "#8A1C1C", "#C62828", "#E6F7EC", "#1E7B3C"),
+        "toi": ("#250F0F", "#FFB4B4", "#FF9494", "#001106", "#58B576")}
+
+
+def _to_dong(r: pd.Series, toi: bool = False) -> list[str]:
+    """Tô dòng chưa nhập: nền đỏ nhạt, trạng thái chữ đỏ; đã nhập: trạng thái xanh."""
+    do_nen, do_chu, do_tt, xanh_nen, xanh_chu = _MAU["toi" if toi else "sang"]
+    chua = str(r.get("Trạng thái", "")).startswith("✗")
+    nen = f"background-color: {do_nen}; color: {do_chu}" if chua else ""
+    out = []
+    for c in r.index:
+        if c == "Trạng thái":
+            out.append(f"background-color: {do_nen}; color: {do_tt}; font-weight: 700" if chua
+                       else f"background-color: {xanh_nen}; color: {xanh_chu}; font-weight: 700")
+        elif c in ("Họ và tên học sinh", "Ngày sinh"):
+            out.append(nen)
+        else:
+            out.append("")
+    return out
 
 
 def _ngay(v) -> str:
@@ -80,23 +138,31 @@ def trang_phhs(ma: str):
     # nhập mới 100%: chỉ hiện email đã nhập trong đợt này (không hiện email cũ trong hồ sơ)
     da_nhap = CE.nhap_moi(ui.records(CAP_NHAT_EMAIL, optional=True), nam)
     co = sum(1 for r in hs if str(r["id"]) in da_nhap)
-    st.html(f'<div class="em-lop">Lớp <b>{escape(lop)}</b><span>{len(hs)} học sinh</span>'
-            f'<span>{co}/{len(hs)} đã nhập</span></div>')
-    if "em_luu" in S:  # giữ thông báo đến lần lưu / đổi lớp sau
+    con = len(hs) - co
+    if "em_luu" in S:  # lời cảm ơn giữ đến lần lưu / đổi lớp sau
         n = S["em_luu"]
-        st.success(f"Đã lưu email của **{n}** học sinh lớp {lop}. Cảm ơn thầy cô!" if n else
-                   "Không có thay đổi nào cần lưu.", icon=":material/check_circle:")
+        thieu = (f'Còn <b class="do">{con} em chưa nhập</b> (tô đỏ trong bảng) — thầy cô nhập bổ '
+                 'sung bất cứ lúc nào.' if con else 'Lớp đã nhập <b>đủ 100%</b> email phụ huynh.')
+        st.html('<div class="em-cam-on"><div class="ico">🎉</div><div>'
+                '<h4>Cảm ơn thầy cô!</h4>'
+                + (f'<p>Đã lưu email của <b>{n}</b> học sinh lớp <b>{escape(lop)}</b>. '
+                   if n else '<p>Không có thay đổi nào cần lưu. ')
+                + f'{thieu}</p></div></div>')
     bang = pd.DataFrame([{"id": str(r["id"]), "Họ và tên học sinh": r.get("HoTen") or "",
                           "Ngày sinh": _ngay(r.get("NgaySinh")),
                           "Email phụ huynh": da_nhap.get(str(r["id"]), {}).get("moi", ""),
-                          "Trạng thái": "✓ Đã nhập" if str(r["id"]) in da_nhap else "Chưa nhập"}
+                          "Trạng thái": "✓ Đã nhập" if str(r["id"]) in da_nhap else "✗ Chưa nhập"}
                          for r in hs])
     st.caption("**Nhập mới** email phụ huynh cho từng em (bấm vào ô để gõ, có thể dán cả cột từ "
                "Excel) rồi bấm **Lưu email**. Đã lưu vẫn sửa được hoặc nhập bổ sung các em còn "
                "thiếu. App kiểm tra tên miền (vd gmail.com) trước khi lưu.")
+    phan = round(100 * co / len(hs)) if hs else 0
     with st.container(key="em_bang"):
+        st.html(f'<div class="em-dau"><div class="dong"><b>Lớp {escape(lop)} · {len(hs)} học sinh'
+                f'</b><span class="so">{co}/{len(hs)} đã nhập · {phan}%</span></div>'
+                f'<div class="em-tien"><i style="width:{phan}%"></i></div></div>')
         sua = st.data_editor(
-            bang, hide_index=True, width="stretch", num_rows="fixed",
+            bang.style.apply(_to_dong, axis=1, toi=USK.may_toi()), hide_index=True, width="stretch", num_rows="fixed",
             height=min(40 + 35 * len(bang), 720),
             disabled=["Họ và tên học sinh", "Ngày sinh", "Trạng thái"],
             column_order=["Họ và tên học sinh", "Ngày sinh", "Email phụ huynh", "Trạng thái"],

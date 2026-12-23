@@ -272,14 +272,17 @@ _CSS_BANG_TOI = """<style>
 </style>"""
 
 
+def may_toi() -> bool:
+    """Máy người dùng đang ở chế độ tối."""
+    try:
+        return st.context.theme.type == "dark"
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def css_cong_khai() -> str:
     """CSS biểu mẫu công khai (sáng cố định cả khi máy bật chế độ tối)."""
-    toi = False
-    try:
-        toi = st.context.theme.type == "dark"
-    except Exception:  # noqa: BLE001
-        pass
-    return _CSS + (_CSS_BANG_TOI if toi else "")
+    return _CSS + (_CSS_BANG_TOI if may_toi() else "")
 
 
 def _logo_html() -> str:
