@@ -36,7 +36,7 @@ def test_ma_ban_1_van_doc_duoc():
 def _d(**k):
     d = {"HoTenHS": "Phạm Gia Bảo", "Khoi": "10", "TenLienHe": "Phạm Văn A",
          "SDT": "090 123 4567", "DongY": True, "CheDo": "Nội trú", "PhanHe": "Chưa rõ",
-         "CauHoi": "Học phí nội trú?"}
+         "CauHoi": "Học phí nội trú?", "TruongCu": "THCS Tân Phú", "ThamGia": "Có"}
     return {**d, **k}
 
 
@@ -44,10 +44,18 @@ def test_kiem_tra_va_ban_ghi():
     assert SK.kiem_tra(_d()) == []
     # biểu mẫu online: họ tên HS, họ tên PH, SĐT, khối 6–12
     ph = {"HoTenHS": "Phạm Gia Bảo", "TenLienHe": "Phạm Văn A", "Khoi": "6",
-          "SDT": "0901234567", "DongY": True}
+          "SDT": "0901234567", "DongY": True, "TruongCu": "THCS Tân Phú", "ThamGia": "Có"}
     assert SK.kiem_tra(ph) == []
+    assert SK.kiem_tra({**ph, "LinkFB": "https://www.facebook.com/pham.a"}) == []
+    assert SK.kiem_tra({**ph, "LinkFB": "fb.com/pham.a"}) == []
+    assert len(SK.kiem_tra({**ph, "LinkFB": "https://zalo.me/0901"})) == 1
     assert len(SK.kiem_tra({**ph, "HoTenHS": "", "TenLienHe": "", "Khoi": "5", "SDT": "123",
-                            "DongY": False})) == 5
+                            "DongY": False, "TruongCu": "", "ThamGia": None})) == 7
+    r2 = SK.ban_ghi({**ph, "TenFB": "Phạm A", "LinkFB": "fb.com/pham.a", "ThamGia": "Không"},
+                    {"ten": "X", "nam_hoc": NAM})
+    assert r2["TruongCu"] == "THCS Tân Phú" and r2["TenLienHe"] == "Phạm Văn A"
+    assert "Tên Facebook: Phạm A" in r2["GhiChu"] and "Link Facebook: fb.com/pham.a" in r2["GhiChu"]
+    assert SK.tham_gia(r2["GhiChu"]) == "Không" and SK.tham_gia("") == ""
     r = SK.ban_ghi(ph, {"ten": "X", "nam_hoc": NAM})
     assert (r["HoTenHS"], r["TenLienHe"], r["Khoi"]) == ("Phạm Gia Bảo", "Phạm Văn A", "6")
     sk = {"ten": "Ngày hội 14/12", "nam_hoc": NAM, "han": date(2026, 12, 31)}

@@ -15,7 +15,8 @@ bang = ui_su_kien.bang_su_kien(ts)
 nam = bang[bang["Năm học"] == nam_hoc]
 k = ui.kpi_row(4, key="sk_kpis")
 ui.kpi(k[0], f"Sự kiện năm {nam_hoc}", len(nam))
-ui.kpi(k[1], "Phụ huynh đăng ký", int(nam["Số đăng ký"].sum()))
+ui.kpi(k[1], "Phụ huynh đăng ký", int(nam["Số đăng ký"].sum()),
+       f"{int(nam['Xác nhận tham gia'].sum())} xác nhận tham gia")
 ui.kpi(k[2], "Chưa tư vấn", int(nam["Chưa tư vấn"].sum()))
 ui.kpi(k[3], "Đã nhập học", int(nam["Nhập học"].sum()))
 

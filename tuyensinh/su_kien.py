@@ -83,16 +83,26 @@ def kiem_tra(d: dict, can_ten_ph: bool = True, khois: tuple = KHOI_TU_VAN) -> li
     if can_ten_ph and not str(d.get("TenLienHe") or "").strip():
         loi.append("Nhập **họ và tên phụ huynh**.")
     if str(d.get("Khoi") or "") not in khois:
-        loi.append(f"Chọn **khối cần tư vấn** (khối {khois[0]}–{khois[-1]}).")
+        loi.append(f"Chọn **khối lớp đang học** (khối {khois[0]}–{khois[-1]}).")
+    if can_ten_ph and not str(d.get("TruongCu") or "").strip():
+        loi.append("Nhập **trường đang theo học**.")
+    link = str(d.get("LinkFB") or "").strip().lower()
+    if link and not re.search(r"(^|[/.])(facebook\.com|fb\.com|fb\.me|m\.me)(/|$)", link):
+        loi.append("**Link Facebook** chưa đúng (vd https://facebook.com/ten.phu.huynh) — hoặc để "
+                   "trống.")
+    if can_ten_ph and d.get("ThamGia") not in ("Có", "Không"):
+        loi.append("Chọn **xác nhận đăng ký tham gia sự kiện** (Có / Không).")
     sdt = services.normalize_phone(d.get("SDT"))
     if not re.fullmatch(r"0\d{9}", sdt or ""):
         loi.append("**Số điện thoại** chưa đúng (10 số, vd 0901234567).")
     if not d.get("DongY"):
-        loi.append("Cần **đồng ý** để nhà trường liên hệ tư vấn.")
+        loi.append("Cần tick **đồng ý nhận liên hệ hướng dẫn tham gia sự kiện** từ Trường Tân Phú.")
     return loi
 
 
-_NHAN = {"HoTenHS": 80, "TenLienHe": 80, "TruongCu": 120, "CauHoi": 1000}
+_NHAN = {"HoTenHS": 80, "TenLienHe": 80, "TruongCu": 120, "CauHoi": 1000, "TenFB": 80,
+         "LinkFB": 300}
+THAM_GIA = "Xác nhận tham gia sự kiện"  # dòng ghi trong Nội dung đã trao đổi: "…: Có / Không"
 
 
 def ban_ghi(d: dict, sk: dict, hom_nay: date | None = None) -> dict:
@@ -109,7 +119,11 @@ def ban_ghi(d: dict, sk: dict, hom_nay: date | None = None) -> dict:
         "GioiTinh": d.get("GioiTinh") if d.get("GioiTinh") in ("Nam", "Nữ") else "",
         "CheDo": d.get("CheDo") if d.get("CheDo") in ("Nội trú", "Bán trú", "Ngoại trú") else "",
         "TruongCu": s["TruongCu"], "NgaySinh": d.get("NgaySinh") or None,
-        "GhiChu": (f"Phụ huynh hỏi (biểu mẫu sự kiện): {s['CauHoi']}" if s["CauHoi"] else ""),
+        "GhiChu": "\n".join(x for x in (
+            f"{THAM_GIA}: {d['ThamGia']}" if d.get("ThamGia") in ("Có", "Không") else "",
+            f"Tên Facebook: {s['TenFB']}" if s["TenFB"] else "",
+            f"Link Facebook: {s['LinkFB']}" if s["LinkFB"] else "",
+            f"Phụ huynh hỏi (biểu mẫu sự kiện): {s['CauHoi']}" if s["CauHoi"] else "") if x),
     }
     return {k: v for k, v in out.items() if v not in (None, "")}
 
@@ -144,3 +158,9 @@ class GioiHan:
             return False
         self.luot[khoa] = [*ds, now]
         return True
+
+
+def tham_gia(ghi_chu) -> str:
+    """"Có" / "Không" / "" — xác nhận tham gia sự kiện phụ huynh chọn trên biểu mẫu."""
+    m = re.findall(rf"{THAM_GIA}: (Có|Không)", str(ghi_chu or ""))
+    return m[-1] if m else ""

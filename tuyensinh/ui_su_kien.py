@@ -180,12 +180,14 @@ def phieu_giay_dialog(key: str, sk: dict):
 def bang_su_kien(ts: pd.DataFrame) -> pd.DataFrame:
     """Mỗi sự kiện: số đăng ký, chưa tư vấn, nộp hồ sơ, nhập học."""
     sk = ts[ts["Nguon"] == NGUON_SU_KIEN]
-    cols = ["Chi tiết sự kiện", "Năm học", "Số đăng ký", "Chưa tư vấn", "Nộp hồ sơ", "Nhập học"]
+    cols = ["Chi tiết sự kiện", "Năm học", "Số đăng ký", "Xác nhận tham gia", "Chưa tư vấn",
+            "Nộp hồ sơ", "Nhập học"]
     if sk.empty:
         return pd.DataFrame(columns=cols)
     t = (sk.assign(SuKien=sk["SuKien"].replace("", "(không ghi tên)"))
          .groupby(["SuKien", "NamHoc"], as_index=False)
          .agg(**{"Số đăng ký": ("id", "count"),
+                 "Xác nhận tham gia": ("GhiChu", lambda s: int(s.map(SK.tham_gia).eq("Có").sum())),
                  "Chưa tư vấn": ("TinhTrang", lambda s: int((s.str.strip() == "").sum())),
                  "Nộp hồ sơ": ("TrangThai", lambda s: int((s == "Nộp hồ sơ").sum())),
                  "Nhập học": ("TrangThai", lambda s: int((s == "Nhập học").sum()))})
@@ -252,6 +254,18 @@ _CSS = """<style>
 .stCheckbox [data-baseweb="checkbox"] > span:first-child {background-color:#FFFFFF;
   border-color:#9AA8BF}
 html, body {background:#F6F8FC !important}
+[data-testid="stTextInputRootElement"], [data-testid="stTextAreaRootElement"],
+[data-testid="stNumberInputContainer"], [data-testid="stDateInputField"] {
+  background:#FFFFFF !important; border-color:#CBD6EA !important}
+[data-testid="stRadioOption"] p, [data-testid="stCheckbox"] p {color:#24324A !important}
+[data-testid="stRadioOption"]:not([data-selected="true"]) > div > div:not([data-testid]) {
+  background:#FFFFFF !important; border-color:#9AA8BF !important}
+[data-testid="stRadioOption"][data-selected="true"] > div > div:not([data-testid]) {
+  background:#0B3B8C !important; border-color:#0B3B8C !important}
+[data-testid="stCheckbox"] label:not(:has(input:checked)) > div:not([data-testid]) {
+  background:#FFFFFF !important; border-color:#9AA8BF !important}
+[data-testid="stCheckbox"] label:has(input:checked) > div:not([data-testid]) {
+  background:#0B3B8C !important; border-color:#0B3B8C !important}
 [data-testid="stSelectbox"] .react-aria-ComboBox > div {background:#FFFFFF !important;
   border-color:#CBD6EA !important}
 [data-testid="stSelectbox"] .react-aria-ComboBox button {background:transparent !important;
@@ -293,7 +307,7 @@ def _logo_html() -> str:
         return ""
 
 
-def _hero(sk: dict | None, tieu_de: str = "Đăng ký tư vấn tuyển sinh",
+def _hero(sk: dict | None, tieu_de: str = "Phiếu đăng ký tham gia sự kiện",
           chip: str | None = None):
     if chip is None and sk:
         chip = f'📅 {sk["ten"]} · năm học {sk["nam_hoc"]}'
@@ -331,22 +345,32 @@ def trang_phhs(ma: str):
                 st.rerun()
         _chan()
         return
-    st.html('<p class="dk-loi-moi">Kính chào quý phụ huynh! Vui lòng điền <b>4 thông tin</b> bên '
-            'dưới — nhà trường sẽ liên hệ tư vấn sớm nhất.</p>')
+    st.html('<p class="dk-loi-moi">Kính chào quý phụ huynh! Vui lòng điền thông tin bên dưới '
+            '(mục có dấu <b>*</b> là bắt buộc) — nhà trường sẽ liên hệ hướng dẫn tham gia sự '
+            'kiện.</p>')
     with st.form("dk_form", border=False):
         ho_ten = st.text_input("Họ và tên học sinh *", max_chars=80,
                                placeholder="Vd Nguyễn Minh An")
         ten_ph = st.text_input("Họ và tên phụ huynh *", max_chars=80,
                                placeholder="Vd Nguyễn Văn Bình")
         sdt = st.text_input("Số điện thoại *", max_chars=15, placeholder="0901 234 567")
-        khoi = st.selectbox("Khối *", SK.KHOI_TU_VAN, index=None, placeholder="Chọn khối",
-                            format_func=lambda k: f"Khối {k}")
+        khoi = st.selectbox("Khối lớp đang học *", SK.KHOI_TU_VAN, index=None,
+                            placeholder="Chọn khối", format_func=lambda k: f"Khối {k}")
+        truong = st.text_input("Trường đang theo học *", max_chars=120,
+                               placeholder="Vd THCS Tân Phú, Q. Tân Phú")
+        ten_fb = st.text_input("Tên Facebook", max_chars=80, placeholder="Không bắt buộc")
+        link_fb = st.text_input("Link Facebook", max_chars=300,
+                                placeholder="Không bắt buộc — vd https://facebook.com/ten.cua.ban")
+        tham_gia = st.radio("Xác nhận đăng ký tham gia sự kiện *", ["Có", "Không"], index=None,
+                            horizontal=True)
         with st.container(key="dk_hp"):  # ô bẫy: người thật không thấy, máy gửi tự động điền
             bay = st.text_input("Website", key="dk_web", label_visibility="collapsed")
-        dong_y = st.checkbox("Tôi đồng ý để nhà trường liên hệ tư vấn *")
+        dong_y = st.checkbox("Tôi đồng ý nhận liên hệ hướng dẫn tham gia sự kiện từ Trường Tân "
+                             "Phú *")
         gui = st.form_submit_button("Gửi đăng ký", icon=":material/send:", width="stretch")
     if gui:
-        d = {"HoTenHS": ho_ten, "Khoi": khoi, "TenLienHe": ten_ph, "SDT": sdt, "DongY": dong_y}
+        d = {"HoTenHS": ho_ten, "Khoi": khoi, "TenLienHe": ten_ph, "SDT": sdt, "DongY": dong_y,
+             "TruongCu": truong, "TenFB": ten_fb, "LinkFB": link_fb, "ThamGia": tham_gia}
         loi = SK.kiem_tra(d)
         if loi:
             st.error("\n".join(f"- {x}" for x in loi), icon=":material/error:")

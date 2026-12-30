@@ -1,8 +1,8 @@
 # Nguồn "Sự kiện tuyển sinh": biểu mẫu phụ huynh tự điền → Data_TuyenSinh
 
 Nhân sự tuyển sinh gõ **tên sự kiện** trong app → app tạo **đường dẫn + mã QR** biểu mẫu →
-phụ huynh quét QR, điền trên điện thoại → app ghi **thẳng** một liên hệ vào list
-**Data_TuyenSinh**:
+phụ huynh quét QR, điền **Phiếu đăng ký tham gia sự kiện** trên điện thoại → app ghi **thẳng**
+một liên hệ vào list **Data_TuyenSinh**:
 
 | Cột | Giá trị |
 |---|---|
@@ -12,8 +12,13 @@ phụ huynh quét QR, điền trên điện thoại → app ghi **thẳng** mộ
 | Nam hoc | năm học chọn khi tạo biểu mẫu |
 | Ngày liên hệ | ngày phụ huynh gửi |
 | Tài khoản FB (tên liên hệ), SĐT | họ tên, số điện thoại phụ huynh điền |
-| Khối | khối lớp cần tư vấn phụ huynh chọn (khối 6–12) |
+| Khối | **khối lớp đang học** phụ huynh chọn (khối 6–12) |
 | Họ tên HS | họ và tên học sinh phụ huynh điền |
+| Trường cũ | **trường đang theo học** (bắt buộc) |
+| Nội dung đã trao đổi | `Xác nhận tham gia sự kiện: Có / Không`, `Tên Facebook: …`, `Link Facebook: …` (2 ô Facebook không bắt buộc) |
+
+Phụ huynh phải tick **"Tôi đồng ý nhận liên hệ hướng dẫn tham gia sự kiện từ Trường Tân Phú"**
+mới gửi được. Trang Sự kiện tuyển sinh đếm số phụ huynh **xác nhận tham gia** theo từng sự kiện.
 | Người cập nhật | `PHHS (biểu mẫu sự kiện)` |
 
 Không cần Microsoft Forms hay tạo flow riêng: app ghi qua flow `TuyenSinh-API` đang dùng.

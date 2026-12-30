@@ -8,6 +8,14 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.20.0", "30/12/2026", "Phiếu đăng ký tham gia sự kiện", [
+        "Biểu mẫu sự kiện đổi tên \"Phiếu đăng ký tham gia sự kiện\"; Khối → Khối lớp đang học.",
+        "Thêm Trường đang theo học (bắt buộc), Tên Facebook, Link Facebook (không bắt buộc, "
+        "kiểm tra đúng link Facebook), Xác nhận đăng ký tham gia sự kiện Có / Không.",
+        "Ô tick: Tôi đồng ý nhận liên hệ hướng dẫn tham gia sự kiện từ Trường Tân Phú.",
+        "Trang Sự kiện: đếm số phụ huynh xác nhận tham gia theo từng sự kiện; ô chọn, ô tick "
+        "luôn sáng kể cả khi máy bật chế độ tối.",
+    ]),
     ("2.19.1", "23/12/2026", "Bảng GVCN 3D, tô đỏ em chưa nhập, lời cảm ơn", [
         "Bảng nhập email của GVCN: dải tiêu đề xanh đậm nổi 3D với thanh tiến độ x/y đã nhập, "
         "khung bóng nhiều lớp, nút Lưu 3D.",
