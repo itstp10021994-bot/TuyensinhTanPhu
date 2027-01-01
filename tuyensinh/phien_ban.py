@@ -8,6 +8,18 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.27.0", "01/01/2027", "Nhắc hạn bổ sung, Ctrl+K tìm nhanh, bắt trùng hồ sơ nhập học", [
+        "Tổng quan — Cần xử lý: thêm \"Quá hạn bổ sung giấy tờ\" và \"Sắp đến hạn bổ sung (3 ngày "
+        "tới)\"; bấm là mở Hồ sơ nhập học đã lọc sẵn đúng các em đó.",
+        "Hồ sơ nhập học: bộ lọc Giấy tờ (Còn thiếu / Sắp đến hạn / Quá hạn bổ sung).",
+        "Thêm hồ sơ nhập học: cảnh báo khi năm học đã có hồ sơ trùng họ tên + ngày sinh hoặc mã "
+        "học sinh (vẫn lưu được nếu đúng là em khác).",
+        "Phím tắt Ctrl/⌘+K hoặc / để nhảy vào ô tìm của trang đang mở.",
+        "Chuyển bước hàng loạt nhanh hơn: đọc danh sách hồ sơ nhập học một lần cho cả lượt thay "
+        "vì mỗi em một lần.",
+        "Kiểm thử chạy thật toàn bộ app (mọi trang, biểu mẫu công khai, lỗi mạng) bằng dữ liệu giả; "
+        "tài liệu quy trình thao tác & quy tắc nghiệp vụ (docs/quy_trinh_thao_tac.md).",
+    ]),
     ("2.26.1", "01/01/2027", "Phím tắt thêm mới, gợi ý lớp đúng khối", [
         "Phím tắt Alt+N: Thêm liên hệ (Tổng quan, Data tuyển sinh) và Thêm hồ sơ (Hồ sơ nhập học); "
         "nút hiện sẵn \"Alt + N\". Đang gõ trong ô nhập thì phím tắt không kích hoạt.",

@@ -121,15 +121,24 @@ with st.container(key="tq"):
         thieu = int((services.completeness(nh_live) < 1).sum()) if len(nh_live) else 0
         cu = ngay_lh.dt.date < hom_nay - timedelta(days=14)
         tu_van_cu = int(((ts["TrangThai"] == "Tư vấn") & cu).sum())
-        todo = [(thieu, "Hồ sơ nhập học thiếu thông tin", "views/ho_so_nhap_hoc.py"),
-                (tu_van_cu, "Tư vấn quá 14 ngày chưa chuyển bước", "views/data_tuyen_sinh.py")]
+        bs = ([services.tinh_trang_bo_sung(r) for r in nh_live.to_dict("records")]
+              if len(nh_live) else [])
+        todo = [(bs.count(services.BS_QUA_HAN), "Quá hạn bổ sung giấy tờ",
+                 "views/ho_so_nhap_hoc.py", {"gt": services.BS_QUA_HAN}),
+                (bs.count(services.BS_SAP_HAN),
+                 f"Sắp đến hạn bổ sung ({services.SAP_HAN_NGAY} ngày tới)",
+                 "views/ho_so_nhap_hoc.py", {"gt": services.BS_SAP_HAN}),
+                (thieu, "Hồ sơ nhập học thiếu thông tin", "views/ho_so_nhap_hoc.py", None),
+                (tu_van_cu, "Tư vấn quá 14 ngày chưa chuyển bước", "views/data_tuyen_sinh.py",
+                 None)]
         pending = [t for t in todo if t[0] and ui.co_trang(t[2])]
         if not pending:
             ui.empty_state("task_alt", "Không có việc tồn đọng")
-        for n, label, page in pending:
+        for n, label, page, loc in pending:
             c = st.container(horizontal=True, vertical_alignment="center", gap="small",
                              wrap=False)
             c.html(f'<div class="tq-todo"><span class="n">{n}</span>{escape(label)}</div>',
                    width="stretch")
             with c:
-                ui.page_link(page, label="", icon=":material/arrow_forward:")
+                ui.page_link(page, label="", icon=":material/arrow_forward:", help=f"Mở: {label}",
+                             query_params=loc)

@@ -195,7 +195,7 @@ def card(r: dict, selected: bool):
     step = r["TrangThai"] or "Tư vấn"
     with ui.card_box(rid, selected):
         menu = ui.card_head(r["HoTenHS"] or "(Chưa có tên)", rid, open_record)
-        color = STEP_COLOR.get(step, "#6B7280")
+        color = STEP_COLOR.get(step, ui.TOKENS["text_3"])
         khoi = escape((r["Khoi"] or "—") + (f'-{r["PhanHe"]}' if r["PhanHe"] else ""))
         st.html(
             f'<p class="tp-card">Khối <b>{khoi}</b> · {escape(r["CheDo"] or "—")} · '

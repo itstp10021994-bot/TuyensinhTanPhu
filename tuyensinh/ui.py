@@ -45,7 +45,7 @@ TOKENS = {
     "bg": "#EEF6FC", "surface": "#FFFFFF", "surface_2": "#F5FAFE",
     "text": "#0B1B2B", "text_2": "#3E5568", "text_3": "#536B80",
     "border": "#D3E4F0", "divider": "#E4EFF7",
-    "success": "#15803D", "warning": "#B45309", "danger": "#DC2626", "info": "#0369A1",
+    "success": "#15803D", "warning": "#B45309", "danger": "#B91C1C", "info": "#0369A1",
 }
 # Màu trạng thái: tên màu theme của Streamlit (tự đổi theo sáng/tối) + mã hex ngữ nghĩa.
 # Luôn đi kèm biểu tượng + chữ — không truyền đạt trạng thái chỉ bằng màu.
@@ -478,6 +478,42 @@ def doi_giao_dien(theme: str, slugs: list[str]) -> None:
     _giao_dien(key="ts_giao_dien", data={"theme": theme, "slugs": slugs}, height=0)
 
 
+_PHIM_TIM_JS = """
+export default function(component) {
+  // Ctrl/⌘ + K (mọi lúc) hoặc "/" (khi không đang gõ): nhảy vào ô tìm của trang đang mở
+  if (window.__tpPhimTim) return;
+  window.__tpPhimTim = true;
+  document.addEventListener("keydown", (e) => {
+    const t = e.target;
+    const dangGo = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+    const ctrlK = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key || "").toLowerCase() === "k";
+    const gach = e.key === "/" && !dangGo && !e.ctrlKey && !e.metaKey && !e.altKey;
+    if (!ctrlK && !gach) return;
+    const o = [...document.querySelectorAll('[data-testid="stTextInputRootElement"] input')].find(
+      (i) => i.offsetParent && !i.closest('[data-testid="stDialog"]') &&
+        /^tìm/i.test(i.getAttribute("aria-label") || i.placeholder || ""));
+    if (!o) return;
+    e.preventDefault();
+    o.focus();
+    o.select();
+  }, true);
+}
+"""
+_phim_tim = None
+
+
+def phim_tat_tim() -> None:
+    """Gắn phím tắt Ctrl/⌘+K và "/" để nhảy vào ô tìm (một lần cho cả phiên trình duyệt)."""
+    global _phim_tim
+    try:
+        if _phim_tim is None:
+            from streamlit.components.v2 import component
+            _phim_tim = component("ts_phim_tim", js=_PHIM_TIM_JS)
+        _phim_tim(key="ts_phim_tim", data={}, height=0)
+    except Exception:  # noqa: BLE001 — phím tắt là tiện ích, không được làm hỏng trang
+        pass
+
+
 XOA_TS = ("Quản trị",)                  # được xóa liên hệ Data tuyển sinh
 XOA_NH = ("Quản trị", "Giáo vụ")       # được xóa hồ sơ nhập học
 
@@ -655,6 +691,7 @@ def chan_trang():
     """Thanh bản quyền cố định ở chân trang (một dòng; điện thoại tự xuống dòng)."""
     from . import __version__
 
+    phim_tat_tim()
     st.html('<footer class="tp-chan" role="contentinfo"><span>© 2025 Trường TH, THCS &amp; THPT '
             'Tân Phú</span><i aria-hidden="true">·</i><span>Thiết kế và phát triển bởi Chuyên '
             f'viên Quản lý hệ thống <b>LTA</b></span><i aria-hidden="true">·</i><span>Phiên bản '

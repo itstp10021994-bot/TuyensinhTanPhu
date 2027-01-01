@@ -21,6 +21,7 @@ from tuyensinh.schema import (G_CHUNG, G_DIACHI, G_GIADINH, G_GIAYTO, G_HOCPHI, 
 
 S = st.session_state
 S.setdefault("nh_v", 0)
+GT_LOC = (services.BS_THIEU, services.BS_SAP_HAN, services.BS_QUA_HAN)  # bộ lọc Giấy tờ
 qp = st.query_params
 nam_hoc = ui.nam_hoc()
 storage = ui.storage()
@@ -508,7 +509,7 @@ def card(r: dict, selected: bool):
         st.html(
             f'<p class="tp-card">Khối <b>{escape(r["KhoiPH"] or "—")}</b> · '
             f'{escape(r["NoiTruBanTru"] or "—")} · {lop}<br>'
-            + (ui.pill(tt, TT_HEX.get(tt, "#6B7280")) + " &nbsp;" if tt else "")
+            + (ui.pill(tt, TT_HEX.get(tt, ui.TOKENS["text_3"])) + " &nbsp;" if tt else "")
             + f'<span class="k">{escape(r["DienThoaiSLL"] or "—")}{gt}{xe}</span></p>')
         if not r["LopHoc"] and tt not in ("Rút hồ sơ", "Không học tiếp") and st.button(
                 "Xếp lớp", key=f"nhanh_lop_{rid}", icon=":material/school:",
@@ -541,13 +542,18 @@ def card(r: dict, selected: bool):
 
 def filters() -> pd.DataFrame:
     # thanh lọc gọn: tìm kiếm nổi bật · Bộ lọc (thu gọn) · kiểu hiển thị Thẻ / Bảng
-    for k, v in (("nh_khoi", "Tất cả"), ("nh_lop", "Tất cả"), ("nh_tt", DANG_HOC)):
+    for k, v in (("nh_khoi", "Tất cả"), ("nh_lop", "Tất cả"), ("nh_tt", DANG_HOC),
+                 ("nh_gt", "Tất cả")):
         S.setdefault(k, v)
+    if qp.get("gt") in GT_LOC:  # mở từ "Cần xử lý" ở Tổng quan: lọc sẵn
+        S["nh_gt"] = qp["gt"]
+        del qp["gt"]
     top = st.container(horizontal=True, vertical_alignment="center", gap="small", key="nh_loc")
     q = top.text_input("Tìm kiếm", icon=":material/search:", key="nh_q", width="stretch",
                        label_visibility="collapsed",
                        placeholder="Tìm theo tên học sinh, mã học sinh, SĐT, tên cha mẹ / NGH")
-    n_loc = (S["nh_khoi"] != "Tất cả") + (S["nh_lop"] != "Tất cả") + (S["nh_tt"] != DANG_HOC)
+    n_loc = (S["nh_khoi"] != "Tất cả") + (S["nh_lop"] != "Tất cả") + (S["nh_tt"] != DANG_HOC) \
+        + (S["nh_gt"] != "Tất cả")
     with top.popover("Bộ lọc" + (f" · {n_loc}" if n_loc else ""), icon=":material/tune:",
                      type="primary" if n_loc else "secondary"):
         khois = sorted({x for x in nh["KhoiPH"] if x},
@@ -558,6 +564,10 @@ def filters() -> pd.DataFrame:
         lop = st.selectbox("Lớp", ["Tất cả", "Chưa xếp lớp", *lops], key="nh_lop")
         tt = st.selectbox("Trạng thái", [DANG_HOC, "Tất cả", *TINH_TRANG_HS], key="nh_tt",
                           help=f"{DANG_HOC}: bỏ học sinh đã rút hồ sơ / không học tiếp")
+        gt_loc = st.selectbox("Giấy tờ", ["Tất cả", *GT_LOC], key="nh_gt",
+                              help=f"Còn thiếu: chưa nộp đủ giấy tờ của khối · Sắp đến hạn: hạn bổ "
+                                   f"sung trong {services.SAP_HAN_NGAY} ngày tới · Quá hạn: đã qua "
+                                   "hạn bổ sung mà vẫn thiếu")
     top.segmented_control("Hiển thị", ["Thẻ", "Bảng"], key="nh_kieu", required=True,
                           default="Thẻ", label_visibility="collapsed",
                           help="Thẻ: xem nhanh từng em · Bảng: sắp xếp theo cột, chọn nhiều dòng")
@@ -565,6 +575,11 @@ def filters() -> pd.DataFrame:
     view = dang_hoc if tt == DANG_HOC else nh if tt == "Tất cả" else nh[nh["TinhTrangHS"] == tt]
     if khoi != "Tất cả":
         view = view[view["KhoiPH"] == khoi]
+    if gt_loc != "Tất cả":
+        tinh = view.apply(lambda r: services.tinh_trang_bo_sung(r.to_dict()), axis=1) \
+            if len(view) else pd.Series(dtype=str)
+        # "Còn thiếu" gồm cả em sắp / quá hạn (đều là còn thiếu giấy tờ)
+        view = view[tinh != ""] if gt_loc == services.BS_THIEU else view[tinh == gt_loc]
     if lop == "Chưa xếp lớp":
         view = view[view["LopHoc"] == ""]
     elif lop != "Tất cả":
@@ -576,7 +591,7 @@ def filters() -> pd.DataFrame:
         if not chinh_xac:
             st.caption(f"Không có tên nào đúng “{q.strip()}” — đang hiện {len(view)} kết quả "
                        "gần giống. Kiểm tra lại dấu / chính tả.")
-    S["_nh_filter"] = (khoi, lop, tt, q)
+    S["_nh_filter"] = (khoi, lop, tt, gt_loc, q)
     return view.sort_values(["LopHoc", "HoTen"]).reset_index(drop=True)
 
 
@@ -604,7 +619,7 @@ def bang(view: pd.DataFrame):
         "Khối": st.column_config.TextColumn(width="small"),
         "Lớp": st.column_config.TextColumn(width="small"),
         "Tình trạng": st.column_config.MultiselectColumn(
-            options=list(TINH_TRANG_HS), color=[TT_HEX.get(t, "#8E8E93") for t in TINH_TRANG_HS]),
+            options=list(TINH_TRANG_HS), color=[TT_HEX.get(t, ui.TOKENS["text_3"]) for t in TINH_TRANG_HS]),
         "Hoàn thiện": st.column_config.ProgressColumn(format="%d%%", min_value=0, max_value=100,
                                                       help="Mức đủ thông tin theo VEMIS")})
     loi = S.pop("nh_bang_loi", None)
@@ -797,8 +812,21 @@ def render_right(item_id: str | None):
     save_bottom = bar[3].button("Lưu hồ sơ", type="primary", icon=":material/save:",
                                 key="save_bot", width="stretch")
 
-    if save_top or save_bottom:
+    confirmed = S.pop("_nh_dup_ok", False)
+    if save_top or save_bottom or confirmed:
         values["NamHoc"] = values.get("NamHoc") or nam_hoc
+        dups = services.trung_nhap_hoc(ui.records(NHAP_HOC), values) if new and not confirmed \
+            else []
+        if dups:  # thêm mới trùng họ tên + ngày sinh (hoặc mã HS): hỏi trước khi lưu
+            ten = ", ".join(f"{d.get('HoTen')} ({d.get('LopHoc') or 'chưa xếp lớp'})" for d in dups[:3])
+            st.warning(f"Năm học {values['NamHoc']} đã có {len(dups)} hồ sơ trùng họ tên + ngày sinh "
+                       f"hoặc mã học sinh: {ten}. Bạn vẫn muốn thêm hồ sơ mới?",
+                       icon=":material/content_copy:")
+            c1, c2 = st.columns(2)
+            c1.button("Vẫn lưu", type="primary", width="stretch", key="nh_dup_ok",
+                      on_click=lambda: S.update(_nh_dup_ok=True))
+            c2.button("Quay lại sửa", width="stretch", key="nh_dup_no")
+            return
         res = ui.mutate(services.save_nhap_hoc, storage, values, None if new else item_id,
                         success="Đã lưu hồ sơ")
         if res is not None:

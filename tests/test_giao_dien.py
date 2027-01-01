@@ -1,0 +1,202 @@
+"""Kiểm thử giao diện + nghiệp vụ mới (2.27.0) — dữ liệu giả, kho SQLite tạm.
+
+- Unit: nhắc hạn bổ sung, cảnh báo trùng hồ sơ nhập học, bộ nhớ tạm cho thao tác hàng loạt.
+- AppTest: chạy thật từng trang của app (không lỗi), Tổng quan nhắc quá hạn, tìm không dấu,
+  chuyển bước nhanh + Hoàn tác, biểu mẫu công khai với mã hỏng, trang lỗi mạng (Xu hướng).
+"""
+from datetime import date, timedelta
+from pathlib import Path
+
+import pytest
+
+from tuyensinh import services as sv
+from tuyensinh.schema import NHAP_HOC, TUYEN_SINH
+from tuyensinh.storage.local import LocalStorage
+
+APP = str(Path(__file__).resolve().parent.parent / "app.py")
+NAM = "2026-2027"
+HS = {"NamHoc": NAM, "NgayLienHe": "2026-08-06", "Khoi": "10", "CheDo": "Nội trú"}
+
+
+# ================================================================== unit
+def _nh(hsdn: str, khoi="10") -> dict:
+    return {"Khoi": khoi, "PhanHe": "", "HoSoDaNop": hsdn, "LaHSCu": ""}
+
+
+def test_tinh_trang_bo_sung():
+    hom_nay = date(2027, 1, 10)
+    bs = lambda han: sv.ghi_ho_so(date(2026, 12, 1), {}, ["Giấy khai sinh"], han)  # noqa: E731
+    assert sv.tinh_trang_bo_sung(_nh(bs(date(2027, 1, 9))), hom_nay) == sv.BS_QUA_HAN
+    assert sv.tinh_trang_bo_sung(_nh(bs(date(2027, 1, 12))), hom_nay) == sv.BS_SAP_HAN
+    assert sv.tinh_trang_bo_sung(_nh(bs(date(2027, 2, 1))), hom_nay) == sv.BS_THIEU
+    # đã nhận đúng giấy tờ cần bổ sung -> không còn thiếu (dù hạn đã qua)
+    xong = sv.ghi_ho_so(None, {"Giấy khai sinh": "Bản sao"}, ["Giấy khai sinh"], date(2027, 1, 1))
+    assert sv.tinh_trang_bo_sung(_nh(xong), hom_nay) == ""
+    # nhân viên xác nhận "Đã thu đủ" -> tôn trọng
+    assert sv.tinh_trang_bo_sung(_nh(sv.ghi_ho_so(None, {}, du=True)), hom_nay) == ""
+
+
+def test_trung_nhap_hoc():
+    items = [{"id": "1", "NamHoc": NAM, "HoTen": "Nguyễn Văn An", "NgaySinh": "2011-05-02",
+              "MaHocSinh": "HS001"}]
+    d = {"NamHoc": NAM, "HoTen": " nguyễn  văn an ", "NgaySinh": date(2011, 5, 2)}
+    assert len(sv.trung_nhap_hoc(items, d)) == 1                                  # tên + ngày sinh
+    assert sv.trung_nhap_hoc(items, {**d, "NgaySinh": "2011-05-03"}) == []        # khác ngày sinh
+    assert sv.trung_nhap_hoc(items, {**d, "HoTen": "Nguyễn Văn Ân"}) == []         # khác dấu
+    assert len(sv.trung_nhap_hoc(items, {"NamHoc": NAM, "HoTen": "X", "MaHocSinh": "hs001"})) == 1
+    assert sv.trung_nhap_hoc(items, {**d, "NamHoc": "2027-2028"}) == []            # khác năm học
+    assert sv.trung_nhap_hoc(items, d, exclude_id="1") == []                       # chính nó
+
+
+class _DemGoi:
+    """Bọc Storage để đếm số lần đọc cả list (mỗi lần = một lượt gọi Power Automate)."""
+
+    def __init__(self, base):
+        self.b, self.doc = base, {}
+
+    def __getattr__(self, n):
+        return getattr(self.b, n)
+
+    def list_items(self, name):
+        self.doc[name] = self.doc.get(name, 0) + 1
+        return self.b.list_items(name)
+
+
+def test_chuyen_nhieu_chi_doc_list_nhap_hoc_mot_lan(tmp_path):
+    k = LocalStorage(tmp_path / "t.sqlite3")
+    ids = [sv.save_tuyen_sinh(k, {**HS, "HoTenHS": f"Học Sinh {i}", "SDT": f"090123456{i}"})["id"]
+           for i in range(5)]
+    dem = _DemGoi(k)
+    assert sv.chuyen_buoc_nhieu(dem, ids, "Nhập học") == (5, 0)
+    assert dem.doc.get(NHAP_HOC.name, 0) == 1          # trước đây: 5 lần (mỗi em một lần)
+    assert len(k.list_items(NHAP_HOC.name)) == 5       # mỗi em đúng một hồ sơ nhập học
+    # chạy lại: em đã ở Nhập học được bỏ qua, không tạo trùng
+    hien = {i: k.get_item(TUYEN_SINH.name, i)["TrangThai"] for i in ids}
+    assert sv.chuyen_buoc_nhieu(dem, ids, "Nhập học", "", hien) == (0, 5)
+    assert len(k.list_items(NHAP_HOC.name)) == 5
+
+
+def test_nho_danh_sach_thay_ban_ghi_vua_tao(tmp_path):
+    k = sv.NhoDanhSach(LocalStorage(tmp_path / "t.sqlite3"))
+    assert k.list_items(TUYEN_SINH.name) == []
+    r = k.create_item(TUYEN_SINH.name, {"HoTenHS": "A", "NamHoc": NAM})
+    k.update_item(TUYEN_SINH.name, r["id"], {"Khoi": "6"})
+    assert [(x["HoTenHS"], x["Khoi"]) for x in k.list_items(TUYEN_SINH.name)] == [("A", "6")]
+    k.delete_item(TUYEN_SINH.name, r["id"])
+    assert k.list_items(TUYEN_SINH.name) == []
+
+
+# ================================================================== AppTest (chạy thật app)
+@pytest.fixture(scope="module")
+def app_env(tmp_path_factory):
+    import streamlit as st
+
+    db = tmp_path_factory.mktemp("app") / "app.sqlite3"
+    k = LocalStorage(db)
+    an = sv.save_tuyen_sinh(k, {**HS, "HoTenHS": "Nguyễn Văn An", "SDT": "0901111111"})
+    binh = sv.save_tuyen_sinh(k, {**HS, "HoTenHS": "Trần Thị Bình", "SDT": "0902222222"})
+    sv.set_trang_thai(k, binh["id"], "Nhập học")
+    nh = sv.nhap_hoc_of(k, binh["id"])
+    qua_han = date.today() - timedelta(days=2)
+    k.update_item(NHAP_HOC.name, nh["id"], {"HoSoDaNop": sv.ghi_ho_so(
+        date.today() - timedelta(days=20), {}, ["Giấy khai sinh"], qua_han)})
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setenv("BACKEND", "local")
+        mp.setenv("LOCAL_DB", str(db))
+        mp.setenv("COOKIE_SECRET", "kiem-thu")
+        mp.setenv("NAM_HOC_MAC_DINH", NAM)
+        from tuyensinh import xu_huong
+        # không gọi mạng khi kiểm thử: địa chỉ số liệu trỏ vào cổng đóng -> lỗi kết nối ngay
+        mp.setenv("XU_HUONG_URL", "http://127.0.0.1:9/xu-huong.json")
+        xu_huong._DEM.clear()
+        st.cache_resource.clear()
+        st.cache_data.clear()
+        yield {"an": an, "binh": binh}
+        st.cache_resource.clear()
+        st.cache_data.clear()
+
+
+def _app():
+    from streamlit.testing.v1 import AppTest
+
+    return AppTest.from_file(APP, default_timeout=60)
+
+
+def _loi(at) -> list[str]:
+    return [e.message for e in at.exception]
+
+
+TRANG = ["views/data_tuyen_sinh.py", "views/su_kien.py", "views/email_phhs.py",
+         "views/ho_so_nhap_hoc.py", "views/giay_to.py", "views/xu_huong.py", "views/noi_tru.py",
+         "views/bao_cao.py", "views/cai_dat.py"]
+
+
+def test_moi_trang_chay_khong_loi(app_env):
+    at = _app().run()
+    assert not _loi(at), _loi(at)
+    for p in TRANG:
+        at.switch_page(p).run()
+        assert not _loi(at), (p, _loi(at))
+
+
+def test_tong_quan_nhac_qua_han_bo_sung(app_env):
+    at = _app().run()
+    html = " ".join(h.proto.body for h in at.get("html"))
+    assert "Quá hạn bổ sung giấy tờ" in html
+    from urllib.parse import parse_qs
+
+    lk = [parse_qs(p.proto.query_string or "") for p in at.get("page_link")
+          if "ho-so-nhap-hoc" in p.proto.page]
+    assert {"gt": [sv.BS_QUA_HAN]} in lk, lk      # bấm là mở Hồ sơ nhập học đã lọc sẵn
+
+
+def test_loc_qua_han_tu_duong_dan(app_env):
+    at = _app().run()
+    at.query_params["gt"] = sv.BS_QUA_HAN
+    at.switch_page("views/ho_so_nhap_hoc.py").run()
+    assert not _loi(at), _loi(at)
+    assert at.session_state["nh_gt"] == sv.BS_QUA_HAN
+    ten = [b.label for b in at.button]
+    assert "Trần Thị Bình" in ten and "Nguyễn Văn An" not in ten
+
+
+def test_tim_khong_dau_va_chuyen_nhanh_hoan_tac(app_env):
+    at = _app().run()
+    at.switch_page("views/data_tuyen_sinh.py").run()
+    at.text_input(key="ts_q").input("nguyen an").run()
+    ten = [b.label for b in at.button]
+    assert "Nguyễn Văn An" in ten and "Trần Thị Bình" not in ten
+    rid = app_env["an"]["id"]
+    at.button(key=f"nhanh_{rid}").click().run()                       # Tư vấn -> Nộp hồ sơ
+    assert not _loi(at), _loi(at)
+    assert at.session_state["ts_hoan_tac"]["id"] == rid
+    assert LocalStorage_get(rid)["TrangThai"] == "Nộp hồ sơ"
+    at.button(key="ts_undo").click().run()                            # Hoàn tác
+    assert not _loi(at), _loi(at)
+    assert LocalStorage_get(rid)["TrangThai"] == "Tư vấn"
+    assert "ts_hoan_tac" not in at.session_state
+
+
+def LocalStorage_get(rid):
+    import os
+
+    return LocalStorage(Path(os.environ["LOCAL_DB"])).get_item(TUYEN_SINH.name, rid)
+
+
+def test_xu_huong_loi_mang_bao_than_thien(app_env):
+    at = _app().run()
+    at.switch_page("views/xu_huong.py").run()
+    assert not _loi(at), _loi(at)
+    html = " ".join(h.proto.body for h in at.get("html"))
+    assert "Chưa tải được số liệu xu hướng" in html          # trạng thái lỗi thân thiện
+    assert any(b.label == "Thử lại" for b in at.button)
+
+
+@pytest.mark.parametrize("q", ["em", "dk"])
+def test_bieu_mau_cong_khai_ma_hong(app_env, q):
+    at = _app()
+    at.query_params[q] = "ma-hong.khong-hop-le"
+    at.run()
+    assert not _loi(at), _loi(at)
+    html = " ".join(h.proto.body for h in at.get("html"))
+    assert "Không mở được biểu mẫu" in html      # báo rõ cho phụ huynh / GVCN, không vỡ trang

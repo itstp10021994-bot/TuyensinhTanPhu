@@ -308,6 +308,45 @@ def hoan_tac_buoc(storage: Storage, item_id: str, buoc_moi: str, buoc_cu: str,
                                {"TrangThai": buoc_cu, "NguoiNhanHoSo": nguoi_nhan_cu or ""})
 
 
+class NhoDanhSach:
+    """Bọc Storage trong một lượt thao tác hàng loạt: mỗi list chỉ đọc từ SharePoint MỘT lần
+    (set_trang_thai đọc cả list hồ sơ nhập học cho từng em), các lần ghi vẫn gửi thẳng đi và cập
+    nhật bản nhớ tạm — em sau thấy đúng hồ sơ em trước vừa tạo. Chỉ dùng trong một lượt."""
+
+    def __init__(self, base: Storage):
+        self._b, self._ds = base, {}
+
+    def __getattr__(self, name):
+        return getattr(self._b, name)
+
+    def list_items(self, list_name):
+        if list_name not in self._ds:
+            self._ds[list_name] = [dict(x) for x in self._b.list_items(list_name)]
+        return [dict(x) for x in self._ds[list_name]]
+
+    def create_item(self, list_name, data):
+        rec = self._b.create_item(list_name, data)
+        if list_name in self._ds:
+            self._ds[list_name].append(dict(rec))
+        return rec
+
+    def update_item(self, list_name, item_id, data):
+        rec = self._b.update_item(list_name, item_id, data)
+        if list_name in self._ds:
+            ds = self._ds[list_name]
+            for k, x in enumerate(ds):
+                if str(x.get("id")) == str(item_id):
+                    ds[k] = {**x, **dict(rec)}
+        return rec
+
+    def delete_item(self, list_name, item_id):
+        out = self._b.delete_item(list_name, item_id)
+        if list_name in self._ds:
+            self._ds[list_name] = [x for x in self._ds[list_name]
+                                   if str(x.get("id")) != str(item_id)]
+        return out
+
+
 class LoiGiuaChung(Exception):
     """Thao tác hàng loạt dừng giữa chừng: `xong` em đã ghi xong trước khi gặp lỗi `loi`."""
 
@@ -327,10 +366,11 @@ def chuyen_buoc_nhieu(storage: Storage, ids: list, buoc: str, nguoi: str = "",
         raise ValueError("Rút hồ sơ cần lý do — làm từng em trong hồ sơ.")
     hien_tai = buoc_hien_tai or {}
     can = [i for i in ids if (hien_tai.get(i) or "Tư vấn") != buoc]
+    kho = NhoDanhSach(storage)  # đọc list hồ sơ nhập học 1 lần cho cả lượt, không phải N lần
     xong = 0
     for i in can:
         try:
-            set_trang_thai(storage, i, buoc, nguoi=nguoi)
+            set_trang_thai(kho, i, buoc, nguoi=nguoi)
         except Exception as e:  # mất kết nối / flow giới hạn tốc độ giữa chừng
             raise LoiGiuaChung(xong, len(can), e) from e
         xong += 1
@@ -471,6 +511,31 @@ def tao_len_lop(storage: Storage, rows: list[dict], nam_moi: str, workers: int =
             if progress:
                 progress(done, len(todo))
     return done
+
+
+def _ngay_chuan(v) -> str:
+    """Ngày ở mọi dạng (date, "2011-05-02", Timestamp) -> "YYYY-MM-DD"; trống / sai -> ""."""
+    if _empty(v):
+        return ""
+    t = pd.to_datetime(v, errors="coerce", dayfirst=isinstance(v, str) and "/" in v)
+    return "" if pd.isna(t) else t.date().isoformat()
+
+
+def trung_nhap_hoc(items: list[dict], data: dict, exclude_id: str | None = None) -> list[dict]:
+    """Hồ sơ nhập học có thể trùng khi thêm mới (cùng năm học): cùng họ tên (chuẩn Unicode, gộp
+    khoảng trắng, giữ dấu) + cùng ngày sinh, hoặc cùng mã học sinh. Chỉ để cảnh báo."""
+    ten, ngay = _chuan_ten(data.get("HoTen")), _ngay_chuan(data.get("NgaySinh"))
+    ma = _chuan_ten(data.get("MaHocSinh"))
+    out = []
+    for it in items:
+        if it.get("id") == exclude_id or it.get("NamHoc") != data.get("NamHoc"):
+            continue
+        cung_ten = ten and _chuan_ten(it.get("HoTen")) == ten and ngay and \
+            _ngay_chuan(it.get("NgaySinh")) == ngay
+        cung_ma = ma and _chuan_ten(it.get("MaHocSinh")) == ma
+        if cung_ten or cung_ma:
+            out.append(it)
+    return out
 
 
 def save_nhap_hoc(storage: Storage, data: dict, item_id: str | None = None) -> dict:
@@ -771,6 +836,27 @@ def tien_do_giay_to(rec: dict) -> tuple[list[str], dict[str, str], list[str]]:
     if tt == "bo_sung":  # chỉ những giấy tờ tuyển sinh chọn cần bổ sung
         return can, da, [g for g in bo_sung if g not in da]
     return can, da, [g for g in can if g not in da]
+
+
+# tình trạng bổ sung giấy tờ (nhắc hạn ở Tổng quan, bộ lọc Hồ sơ nhập học)
+BS_QUA_HAN, BS_SAP_HAN, BS_THIEU = "Quá hạn bổ sung", "Sắp đến hạn bổ sung", "Còn thiếu giấy tờ"
+SAP_HAN_NGAY = 3  # "sắp đến hạn": còn ≤ 3 ngày
+
+
+def tinh_trang_bo_sung(rec: dict, hom_nay: date | None = None) -> str:
+    """Một hồ sơ: còn thiếu giấy tờ và hạn bổ sung đã qua -> BS_QUA_HAN; hạn trong 3 ngày tới ->
+    BS_SAP_HAN; còn thiếu (chưa có hạn / hạn còn xa) -> BS_THIEU; không thiếu -> "".
+    Dựa đúng tien_do_giay_to (cờ "Đã thu đủ" của nhân viên được tôn trọng)."""
+    thieu = tien_do_giay_to(rec)[2]
+    if not thieu:
+        return ""
+    han = doc_bo_sung(rec.get("HoSoDaNop"))[2]
+    hom_nay = hom_nay or date.today()
+    if han and han < hom_nay:
+        return BS_QUA_HAN
+    if han and (han - hom_nay).days <= SAP_HAN_NGAY:
+        return BS_SAP_HAN
+    return BS_THIEU
 
 
 def ghi_ho_so(ngay: date | None, docs: dict[str, str], bo_sung: list[str] | None = None,

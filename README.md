@@ -10,7 +10,7 @@ xem [docs/power_automate.md](docs/power_automate.md).
 | **Hồ sơ học sinh** | **Hồ sơ nhập học** |
 | ![Hồ sơ](docs/ho_so_tuyen_sinh.png) | ![Nhập học](docs/ho_so_nhap_hoc.png) |
 
-Thiết kế giao diện: [docs/ux_redesign.md](docs/ux_redesign.md).
+Thiết kế giao diện: [docs/ux_redesign.md](docs/ux_redesign.md). Quy trình thao tác & quy tắc nghiệp vụ: [docs/quy_trinh_thao_tac.md](docs/quy_trinh_thao_tac.md).
 
 ## Chức năng
 
