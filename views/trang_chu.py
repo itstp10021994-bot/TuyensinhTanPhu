@@ -1,5 +1,5 @@
-"""Tổng quan: bảng điều khiển gọn trong một màn hình — chỉ số chính, phễu, xu hướng theo tuần,
-nguồn liên hệ, liên hệ theo khối, sĩ số đang học, việc cần xử lý."""
+"""Tổng quan: bắt đầu từ VIỆC CẦN LÀM (mỗi việc một ô, bấm là mở danh sách đã lọc đúng), rồi chỉ
+số chính, rồi biểu đồ — phễu, xu hướng theo tuần, nguồn, liên hệ theo khối, sĩ số đang học."""
 from datetime import date, timedelta
 from html import escape
 
@@ -54,6 +54,36 @@ def _pct(a, b):
     return f"{a / b:.0%}" if b else "—"
 
 
+# ------------------------------------------------------------------ việc cần làm (đầu trang)
+# Quy tắc đếm nằm trong services -> con số ở đây khớp đúng danh sách khi bấm mở.
+nh_live = nh[~nh["TinhTrangHS"].isin(NGHI)]
+bs = [services.tinh_trang_bo_sung(r) for r in nh_live.to_dict("records")] if len(nh_live) else []
+VIEC = [  # (số, việc, mô tả, trang, bộ lọc mở sẵn, mức: do / cam / xanh)
+    (bs.count(services.BS_QUA_HAN), "Quá hạn bổ sung giấy tờ", "đã qua hạn mà vẫn thiếu",
+     "views/ho_so_nhap_hoc.py", {"gt": services.BS_QUA_HAN}, "do"),
+    (bs.count(services.BS_SAP_HAN), "Sắp đến hạn bổ sung",
+     f"hạn trong {services.SAP_HAN_NGAY} ngày tới", "views/ho_so_nhap_hoc.py",
+     {"gt": services.BS_SAP_HAN}, "cam"),
+    (int(services.tu_van_cham(ts).sum()), "Tư vấn chậm",
+     f"quá {services.TU_VAN_CHAM_NGAY} ngày chưa chuyển", "views/data_tuyen_sinh.py",
+     {"loc": "cham"}, "xanh"),
+    (int(services.ho_so_thieu_tin(nh_live).sum()), "Hồ sơ thiếu thông tin",
+     "chưa đủ thông tin VEMIS", "views/ho_so_nhap_hoc.py", {"loc": "thieu_tin"}, "xanh"),
+]
+viec = [v for v in VIEC if v[0] and ui.co_trang(v[3])]
+with st.container(key="tq_viec"):
+    if not viec:
+        st.markdown(":material/task_alt: **Không có việc tồn đọng** — hồ sơ đúng hạn, liên hệ "
+                    "đều đã được chăm sóc.")
+    else:
+        cot = st.columns(len(viec), gap="small")
+        for i, (c, (n, ten, mo_ta, trang, loc, muc)) in enumerate(zip(cot, viec)):
+            with c, st.container(key=f"tq_viec_{muc}_{i}"):
+                st.html(f'<div class="tq-viec {muc}"><b>{n}</b><span>{escape(ten)}</span>'
+                       f'<em>{escape(mo_ta)}</em></div>')
+                ui.page_link(trang, label="Xem danh sách", icon=":material/arrow_forward:",
+                             icon_position="right", query_params=loc)
+
 with st.container(key="tq"):
     # -------------------------------------------------------------- hàng chỉ số
     k = ui.kpi_row(5)
@@ -89,7 +119,7 @@ with st.container(key="tq"):
               height=H, gon=True, key="tq_nguon")
 
     # -------------------------------------------------------------- hàng 2: khối · sĩ số · việc
-    d1, d2, d3 = st.columns([1.25, 1.1, .9], gap="small")
+    d1, d2 = st.columns(2, gap="small")
     with d1, ui.section("Liên hệ theo khối", "Mỗi khối chia theo bước tuyển sinh"):
         g = ts.assign(Khoi=ts["Khoi"].fillna("").replace("", "?")).groupby(
             ["Khoi", "TrangThai"]).size().reset_index(name="Số HS")
@@ -116,29 +146,3 @@ with st.container(key="tq"):
                 Khối=lambda d: "K" + d["Khoi"].astype(str)).rename(columns={"CheDo": "Chế độ"})
             BD.ve({"kind": "stack_cat", "data": s, "x": "Khối", "y": "Số HS",
                    "color": "Chế độ"}, height=H, gon=True, key="tq_siso")
-    with d3, ui.section("Cần xử lý", "Việc đang chờ trong năm học"):
-        nh_live = nh[~nh["TinhTrangHS"].isin(NGHI)]
-        thieu = int((services.completeness(nh_live) < 1).sum()) if len(nh_live) else 0
-        cu = ngay_lh.dt.date < hom_nay - timedelta(days=14)
-        tu_van_cu = int(((ts["TrangThai"] == "Tư vấn") & cu).sum())
-        bs = ([services.tinh_trang_bo_sung(r) for r in nh_live.to_dict("records")]
-              if len(nh_live) else [])
-        todo = [(bs.count(services.BS_QUA_HAN), "Quá hạn bổ sung giấy tờ",
-                 "views/ho_so_nhap_hoc.py", {"gt": services.BS_QUA_HAN}),
-                (bs.count(services.BS_SAP_HAN),
-                 f"Sắp đến hạn bổ sung ({services.SAP_HAN_NGAY} ngày tới)",
-                 "views/ho_so_nhap_hoc.py", {"gt": services.BS_SAP_HAN}),
-                (thieu, "Hồ sơ nhập học thiếu thông tin", "views/ho_so_nhap_hoc.py", None),
-                (tu_van_cu, "Tư vấn quá 14 ngày chưa chuyển bước", "views/data_tuyen_sinh.py",
-                 None)]
-        pending = [t for t in todo if t[0] and ui.co_trang(t[2])]
-        if not pending:
-            ui.empty_state("task_alt", "Không có việc tồn đọng")
-        for n, label, page, loc in pending:
-            c = st.container(horizontal=True, vertical_alignment="center", gap="small",
-                             wrap=False)
-            c.html(f'<div class="tq-todo"><span class="n">{n}</span>{escape(label)}</div>',
-                   width="stretch")
-            with c:
-                ui.page_link(page, label="", icon=":material/arrow_forward:", help=f"Mở: {label}",
-                             query_params=loc)

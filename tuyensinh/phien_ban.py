@@ -8,6 +8,16 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.29.0", "01/01/2027", "Bố cục mới: menu theo hành trình, Việc cần làm lên đầu", [
+        "Menu xếp theo hành trình của học sinh: Tổng quan · Tuyển sinh (Data tuyển sinh, Sự kiện) "
+        "· Học sinh (Hồ sơ nhập học, Email phụ huynh, Nội trú) · Phân tích (Báo cáo, Xu hướng) · "
+        "Hệ thống (Giấy tờ cần thu, Cài đặt). Quyền truy cập từng trang giữ nguyên.",
+        "Tổng quan bắt đầu bằng \"Việc cần làm\": mỗi việc một ô lớn (quá hạn đỏ, sắp đến hạn cam) "
+        "— Quá hạn bổ sung, Sắp đến hạn, Tư vấn chậm, Hồ sơ thiếu thông tin; bấm \"Xem danh sách\" "
+        "mở đúng các em đó. Sau đó mới đến chỉ số và biểu đồ.",
+        "Trang mở từ một việc hiện dòng \"Đang lọc: … · N học sinh\" kèm nút Bỏ lọc. Con số ở Tổng "
+        "quan và danh sách dùng chung một quy tắc nên luôn khớp nhau.",
+    ]),
     ("2.28.1", "01/01/2027", "Giao diện tối là mặc định", [
         "Lần đầu mở app (trình duyệt chưa từng chọn giao diện) tự chuyển sang giao diện tối "
         "\"Neon glass\" — tải lại một lần, không lặp.",

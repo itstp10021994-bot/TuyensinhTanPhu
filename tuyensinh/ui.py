@@ -694,6 +694,16 @@ def card_head(name: str, rid: str, on_open):
         return st.popover("", icon=":material/more_horiz:", type="tertiary", help="Thao tác")
 
 
+def chip_loc(nhan: str, key: str, on_clear, so: int | None = None):
+    """Dòng "Đang lọc: … · Bỏ lọc" khi trang mở từ một việc tồn đọng (Tổng quan) — người dùng luôn
+    biết vì sao danh sách ngắn lại và bỏ lọc được bằng một lần bấm."""
+    with st.container(horizontal=True, vertical_alignment="center", gap="small", key=f"chip_{key}"):
+        st.markdown(f":material/filter_alt: Đang lọc: **{nhan}**"
+                    + (f" · {so} học sinh" if so is not None else ""))
+        st.button("Bỏ lọc", icon=":material/close:", type="tertiary", key=f"chip_x_{key}",
+                  on_click=on_clear)
+
+
 def pill(text: str, color: str) -> str:
     """Nhãn trạng thái nhỏ có màu (dùng trong thẻ HTML)."""
     # --c: sắc gốc; CSS tự pha đậm (tông sáng) / sáng (tông tối) để chữ luôn đạt tương phản ≥ 4.5:1

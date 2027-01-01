@@ -223,9 +223,9 @@ def _dang_xuat():
     S["_xoa_ghi_nho"] = True  # xóa mã ghi nhớ trên máy này
 
 
-# Thanh menu theo bộ phận: Tổng quan · Tuyển sinh ▾ (Data tuyển sinh, Hồ sơ nhập học) ·
-# Nội trú · Báo cáo · Cài đặt & đồng bộ. Phân quyền: chỉ thấy các trang được phép.
-_pages = [P["home"], P["ts"], P["sk"], P["nh"], P["em"], P["gt"], P["xh"], P["nt"], P["bc"],
+# Menu theo hành trình của một học sinh: Tổng quan · Tuyển sinh (tìm & tư vấn) · Học sinh (sau
+# nhập học) · Phân tích · Hệ thống. Phân quyền theo tên trang — nhóm chỉ là cách xếp.
+_pages = [P["home"], P["ts"], P["sk"], P["nh"], P["em"], P["nt"], P["bc"], P["xh"], P["gt"],
           P["cd"]]
 if S.get("tk"):
     _pages = [p for p in _pages if p.title in S["tk"]["Quyen"]] or [P["home"]]
@@ -236,8 +236,8 @@ _FILE = {"home": "trang_chu", "ts": "data_tuyen_sinh", "sk": "su_kien", "nh": "h
 # liên kết giữa các trang chỉ hiện khi tài khoản được vào trang đích (ui.page_link)
 S["_trang_duoc_vao"] = {f"views/{_FILE[k]}.py" for k in P if P[k] in _pages}
 # Thanh bên trái, nhóm theo bộ phận (nhóm không có trang được phép thì ẩn)
-_NHOM = [("", ["home"]), ("Tuyển sinh", ["ts", "sk", "nh", "em", "gt", "xh"]),
-         ("Nội trú", ["nt"]), ("Báo cáo", ["bc"]), ("Hệ thống", ["cd"])]
+_NHOM = [("", ["home"]), ("Tuyển sinh", ["ts", "sk"]), ("Học sinh", ["nh", "em", "nt"]),
+         ("Phân tích", ["bc", "xh"]), ("Hệ thống", ["gt", "cd"])]
 _nav = {}
 for _ten, _ks in _NHOM:
     _ds = [P[k] for k in _ks if P[k] in _pages]

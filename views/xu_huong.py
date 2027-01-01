@@ -9,7 +9,7 @@ from tuyensinh import ui
 from tuyensinh import xu_huong as XH
 
 ui.page_header("Xu hướng", "Mọi người và báo chí đang quan tâm gì về giáo dục — số liệu công khai, "
-               "tự cập nhật mỗi 3 giờ", eyebrow="Tuyển sinh")
+               "tự cập nhật mỗi 3 giờ", eyebrow="Phân tích")
 
 data, loi = XH.tai()
 if data is None:

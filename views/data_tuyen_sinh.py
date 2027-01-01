@@ -390,6 +390,7 @@ FILTER_KEYS = ("ts_q", "ts_khoi", "ts_chedo", "ts_nguon", "ts_sukien")
 
 
 def clear_filters():
+    S.ts_cham = False
     S.ts_q = ""
     S.ts_khoi = S.ts_chedo = S.ts_nguon = S.ts_sukien = "Tất cả"
 
@@ -397,6 +398,9 @@ def clear_filters():
 def filters(step: str):
     for k in FILTER_KEYS:
         S.setdefault(k, "" if k == "ts_q" else "Tất cả")
+    if qp.get("loc") == "cham":  # mở từ "Việc cần làm" ở Tổng quan
+        S["ts_cham"] = True
+        del qp["loc"]
     # thanh lọc gọn: tìm kiếm nổi bật · Bộ lọc (thu gọn) · kiểu hiển thị Thẻ / Bảng
     top = st.container(horizontal=True, vertical_alignment="center", gap="small", key="ts_loc")
     q = top.text_input("Tìm kiếm", key="ts_q", icon=":material/search:", width="stretch",
@@ -438,11 +442,15 @@ def filters(step: str):
         if phone:
             mask |= view["SDT"].str.contains(phone, regex=False)
         view = view[mask]
-    if bool(q.strip()) or any(S[k] != "Tất cả" for k in FILTER_KEYS[1:]):
+    if S.get("ts_cham"):
+        view = view[services.tu_van_cham(view)]
+        ui.chip_loc(f"Tư vấn quá {services.TU_VAN_CHAM_NGAY} ngày chưa chuyển bước", "ts_cham",
+                    lambda: S.update(ts_cham=False), len(view))
+    elif bool(q.strip()) or any(S[k] != "Tất cả" for k in FILTER_KEYS[1:]):
         st.button("Xóa bộ lọc", icon=":material/filter_alt_off:", type="tertiary",
                   on_click=clear_filters)
     return (view.sort_values(["NgayLienHe", "id"], ascending=False).reset_index(drop=True),
-            (step, q, khoi, che_do, nguon, su_kien))
+            (step, q, khoi, che_do, nguon, su_kien, bool(S.get("ts_cham"))))
 
 
 def _chuyen_nhieu(view: pd.DataFrame, ids: list, buoc: str):

@@ -838,6 +838,29 @@ def tien_do_giay_to(rec: dict) -> tuple[list[str], dict[str, str], list[str]]:
     return can, da, [g for g in can if g not in da]
 
 
+# ---------------------------------------------------------------- việc tồn đọng (Tổng quan)
+# Một nguồn quy tắc cho cả con số ở Tổng quan và danh sách lọc ở trang đích -> luôn khớp nhau.
+TU_VAN_CHAM_NGAY = 14
+
+
+def tu_van_cham(ts_df: pd.DataFrame, hom_nay: date | None = None,
+                ngay: int = TU_VAN_CHAM_NGAY) -> pd.Series:
+    """Liên hệ còn ở bước Tư vấn mà ngày liên hệ đã quá `ngay` ngày (chưa chuyển bước)."""
+    if ts_df.empty:
+        return pd.Series(False, index=ts_df.index)
+    hom_nay = hom_nay or date.today()
+    ngay_lh = pd.to_datetime(ts_df["NgayLienHe"], errors="coerce").dt.date
+    buoc = ts_df["TrangThai"].fillna("").replace("", "Tư vấn")
+    return (buoc == "Tư vấn") & ngay_lh.notna() & (ngay_lh < hom_nay - pd.Timedelta(days=ngay))
+
+
+def ho_so_thieu_tin(nh_df: pd.DataFrame) -> pd.Series:
+    """Hồ sơ nhập học còn thiếu thông tin VEMIS (mức hoàn thiện < 100%)."""
+    if nh_df.empty:
+        return pd.Series(False, index=nh_df.index)
+    return pd.Series(completeness(nh_df) < 1, index=nh_df.index)
+
+
 # tình trạng bổ sung giấy tờ (nhắc hạn ở Tổng quan, bộ lọc Hồ sơ nhập học)
 BS_QUA_HAN, BS_SAP_HAN, BS_THIEU = "Quá hạn bổ sung", "Sắp đến hạn bổ sung", "Còn thiếu giấy tờ"
 SAP_HAN_NGAY = 3  # "sắp đến hạn": còn ≤ 3 ngày

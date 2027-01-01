@@ -3,6 +3,6 @@ nhật theo lớp, ghép lượt gửi chưa khớp, khôi phục email cũ. Ph�
 from tuyensinh import ui, ui_cap_nhat_email
 
 ui.page_header("Email phụ huynh", f"Phụ huynh tự cập nhật email · năm học {ui.nam_hoc()}",
-               eyebrow="Tuyển sinh")
+               eyebrow="Học sinh")
 with ui.section():
     ui_cap_nhat_email.quan_ly()

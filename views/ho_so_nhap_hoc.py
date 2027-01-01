@@ -545,9 +545,12 @@ def filters() -> pd.DataFrame:
     for k, v in (("nh_khoi", "Tất cả"), ("nh_lop", "Tất cả"), ("nh_tt", DANG_HOC),
                  ("nh_gt", "Tất cả")):
         S.setdefault(k, v)
-    if qp.get("gt") in GT_LOC:  # mở từ "Cần xử lý" ở Tổng quan: lọc sẵn
+    if qp.get("gt") in GT_LOC:  # mở từ "Việc cần làm" ở Tổng quan: lọc sẵn
         S["nh_gt"] = qp["gt"]
         del qp["gt"]
+    if qp.get("loc") == "thieu_tin":
+        S["nh_thieu_tin"] = True
+        del qp["loc"]
     top = st.container(horizontal=True, vertical_alignment="center", gap="small", key="nh_loc")
     q = top.text_input("Tìm kiếm", icon=":material/search:", key="nh_q", width="stretch",
                        label_visibility="collapsed",
@@ -591,7 +594,11 @@ def filters() -> pd.DataFrame:
         if not chinh_xac:
             st.caption(f"Không có tên nào đúng “{q.strip()}” — đang hiện {len(view)} kết quả "
                        "gần giống. Kiểm tra lại dấu / chính tả.")
-    S["_nh_filter"] = (khoi, lop, tt, gt_loc, q)
+    if S.get("nh_thieu_tin"):
+        view = view[services.ho_so_thieu_tin(view)]
+        ui.chip_loc("Hồ sơ còn thiếu thông tin (mức hoàn thiện dưới 100%)", "nh_thieu_tin",
+                    lambda: S.update(nh_thieu_tin=False), len(view))
+    S["_nh_filter"] = (khoi, lop, tt, gt_loc, q, bool(S.get("nh_thieu_tin")))
     return view.sort_values(["LopHoc", "HoTen"]).reset_index(drop=True)
 
 
@@ -1088,7 +1095,7 @@ def luu_tru_rut_dialog():
 
 def render_page():
     actions = ui.page_header("Hồ sơ nhập học", f"Hồ sơ học sinh, giấy tờ, xếp lớp · năm học {nam_hoc}",
-                             eyebrow="Tuyển sinh")
+                             eyebrow="Học sinh")
     view_all = nh
     # Việc ít dùng gom vào "Công cụ"; nút chính để riêng
     so_dang_hoc = int((~nh["TinhTrangHS"].isin(["Rút hồ sơ", "Không học tiếp"])).sum())

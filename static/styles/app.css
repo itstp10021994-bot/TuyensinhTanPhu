@@ -440,3 +440,32 @@ div[role="dialog"] {border: 1px solid var(--glass-edge);}
 .stApp [data-testid="stBaseButton-primary"] kbd {opacity: 1 !important; color: inherit !important;
   background: rgba(255,255,255,.2) !important; border: 0 !important; border-radius: 4px;
   padding: 0 .3rem; font-size: .72rem; font-weight: 600;}
+
+/* ===== 2.29.0 — Tổng quan: "Việc cần làm" ở đầu trang ===== */
+.st-key-tq_viec {margin-bottom: .6rem;}
+.st-key-tq_viec [data-testid="stMarkdownContainer"] p {margin: 0;}
+[class*="st-key-tq_viec_"] {background: var(--glass-bg); border: 1px solid var(--glass-edge);
+  border-radius: var(--r-card); padding: .75rem .9rem .55rem; box-shadow: var(--glass-shadow);
+  gap: .15rem; height: 100%; transition: border-color var(--dur-2) var(--ease-out);}
+[class*="st-key-tq_viec_do_"] {border-left: 3px solid var(--danger);}
+[class*="st-key-tq_viec_cam_"] {border-left: 3px solid var(--warning);}
+[class*="st-key-tq_viec_xanh_"] {border-left: 3px solid var(--primary);}
+[class*="st-key-tq_viec_"]:hover {border-color: var(--glass-edge-hover);}
+.tq-viec {display: grid; grid-template-columns: auto 1fr; column-gap: .65rem; align-items: baseline;}
+.tq-viec b {grid-row: span 2; font-family: var(--font-head); font-size: 1.9rem; line-height: 1;
+  font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text);}
+.tq-viec.do b {color: var(--danger);} .tq-viec.cam b {color: var(--warning);}
+.tq-viec span {font-weight: 600; font-size: .92rem; color: var(--text);}
+.tq-viec em {font-style: normal; font-size: .8rem; color: var(--text-3);}
+[class*="st-key-tq_viec_"] [data-testid="stPageLink"] a {padding: .15rem 0; font-size: .85rem;}
+[class*="st-key-tq_viec_"] [data-testid="stPageLink"] p {color: var(--primary); font-weight: 600;}
+@media (max-width: 900px) {
+  .st-key-tq_viec [data-testid="stHorizontalBlock"] {flex-wrap: wrap; gap: .5rem;}
+  .st-key-tq_viec [data-testid="stColumn"] {flex: 1 1 calc(50% - .5rem) !important;
+    min-width: calc(50% - .5rem) !important; width: auto !important;}
+}
+/* dòng "Đang lọc: … · Bỏ lọc" */
+[class*="st-key-chip_"]:not([class*="st-key-chip_x_"]) {width: fit-content !important; padding: .2rem .35rem .2rem .8rem;
+  border-radius: 999px; background: var(--primary-light);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);}
+[class*="st-key-chip_"] [data-testid="stMarkdownContainer"] p {margin: 0; font-size: .86rem;}

@@ -200,3 +200,48 @@ def test_bieu_mau_cong_khai_ma_hong(app_env, q):
     assert not _loi(at), _loi(at)
     html = " ".join(h.proto.body for h in at.get("html"))
     assert "Không mở được biểu mẫu" in html      # báo rõ cho phụ huynh / GVCN, không vỡ trang
+
+
+# ================================================================== 2.29.0 — bố cục mới
+def test_tu_van_cham_va_thieu_tin():
+    import pandas as pd
+
+    ts = pd.DataFrame({"TrangThai": ["Tư vấn", "", "Nộp hồ sơ", "Tư vấn"],
+                       "NgayLienHe": ["2026-12-01", "2026-12-10", "2026-11-01", "2026-12-30"]})
+    m = sv.tu_van_cham(ts, date(2027, 1, 1))
+    assert list(m) == [True, True, False, False]   # bước trống = Tư vấn; 30/12 chưa quá 14 ngày
+    assert sv.tu_van_cham(ts.iloc[0:0]).empty
+    assert sv.ho_so_thieu_tin(pd.DataFrame()).empty
+
+
+def test_tong_quan_viec_can_lam_mo_dung_bo_loc(app_env):
+    from urllib.parse import parse_qs
+
+    at = _app().run()
+    assert not _loi(at), _loi(at)
+    loc = [(p.proto.page, parse_qs(p.proto.query_string or "")) for p in at.get("page_link")]
+    assert ("ho-so-nhap-hoc", {"gt": [sv.BS_QUA_HAN]}) in loc
+    assert ("data-tuyen-sinh", {"loc": ["cham"]}) in loc
+    assert ("ho-so-nhap-hoc", {"loc": ["thieu_tin"]}) in loc
+
+
+def test_data_ts_loc_tu_van_cham_va_bo_loc(app_env):
+    at = _app().run()
+    at.query_params["loc"] = "cham"
+    at.switch_page("views/data_tuyen_sinh.py").run()
+    assert not _loi(at), _loi(at)
+    ten = [b.label for b in at.button]
+    assert "Nguyễn Văn An" in ten and "Trần Thị Bình" not in ten      # chỉ em Tư vấn quá 14 ngày
+    assert any("Đang lọc" in m.value for m in at.markdown)
+    at.button(key="chip_x_ts_cham").click().run()                      # Bỏ lọc
+    ten = [b.label for b in at.button]
+    assert "Nguyễn Văn An" in ten and "Trần Thị Bình" in ten
+
+
+def test_menu_theo_hanh_trinh(app_env):
+    import re
+
+    src = Path(APP).read_text(encoding="utf-8")
+    nhom = re.search(r"_NHOM = \[(.*?)\]\n", src, re.S).group(1)
+    assert [n for n in re.findall(r'\("([^"]*)"', nhom)] == ["", "Tuyển sinh", "Học sinh",
+                                                              "Phân tích", "Hệ thống"]

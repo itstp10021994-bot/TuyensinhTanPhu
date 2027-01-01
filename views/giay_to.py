@@ -2,5 +2,5 @@
 from tuyensinh import ui, ui_giay_to
 
 ui.page_header("Giấy tờ cần thu", "Loại giấy tờ học sinh mới mỗi khối phải nộp khi nhập học — "
-               "dùng cho Thu hồ sơ, tiến độ giấy tờ trên thẻ và báo cáo", eyebrow="Tuyển sinh")
+               "dùng cho Thu hồ sơ, tiến độ giấy tờ trên thẻ và báo cáo", eyebrow="Hệ thống")
 ui_giay_to.render(ui.storage())

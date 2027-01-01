@@ -1,4 +1,4 @@
-# Quy trình thao tác & quy tắc nghiệp vụ (2.27.0)
+# Quy trình thao tác & quy tắc nghiệp vụ (2.29.0)
 
 Tài liệu cho nhân viên tuyển sinh / giáo vụ và người bảo trì app: luồng thao tác thường ngày,
 số lần bấm, quy tắc xử lý khi ghi hàng loạt, trạng thái màn hình và kiểm thử.
@@ -22,6 +22,20 @@ Liên hệ (Data tuyển sinh) ─► Tư vấn ─► Nộp hồ sơ ─► Nh�
 | Xếp lớp cả nhóm | Bảng → tick → Xếp lớp → chọn / gõ lớp → Xếp | 3 + tick |
 | Thu cùng giấy tờ cho nhiều em | Bảng → tick → Thu giấy tờ → chọn giấy tờ → Ghi nhận | 3 + tick |
 | Nhắc em quá hạn bổ sung | Tổng quan → *Cần xử lý* → **Quá hạn bổ sung giấy tờ** → mở sẵn danh sách | 1 |
+
+**Menu** (theo hành trình): Tổng quan · **Tuyển sinh** (Data tuyển sinh, Sự kiện tuyển sinh) ·
+**Học sinh** (Hồ sơ nhập học, Email phụ huynh, Nội trú) · **Phân tích** (Báo cáo, Xu hướng) ·
+**Hệ thống** (Giấy tờ cần thu, Cài đặt & đồng bộ).
+
+**Tổng quan** bắt đầu bằng *Việc cần làm* — mỗi việc một ô, bấm *Xem danh sách* mở trang đích đã
+lọc đúng (dòng *Đang lọc … · Bỏ lọc*):
+
+| Ô | Quy tắc (`services`) | Mở |
+|---|---|---|
+| Quá hạn bổ sung giấy tờ | `tinh_trang_bo_sung` = Quá hạn | Hồ sơ nhập học, lọc Giấy tờ |
+| Sắp đến hạn bổ sung | hạn trong `SAP_HAN_NGAY` (3) ngày | Hồ sơ nhập học, lọc Giấy tờ |
+| Tư vấn chậm | `tu_van_cham`: bước Tư vấn, liên hệ quá `TU_VAN_CHAM_NGAY` (14) ngày | Data tuyển sinh |
+| Hồ sơ thiếu thông tin | `ho_so_thieu_tin`: hoàn thiện < 100% | Hồ sơ nhập học |
 
 ## 2. Quy tắc xử lý
 
