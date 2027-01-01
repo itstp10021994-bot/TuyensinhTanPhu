@@ -609,9 +609,12 @@ def tien_do_giay_to(rec: dict) -> tuple[list[str], dict[str, str], list[str]]:
     tt, bo_sung, _ = doc_bo_sung(rec.get("HoSoDaNop"))
     if tt == "du":  # tuyển sinh xác nhận đã thu đủ
         return can, da, []
-    if tt == "bo_sung":  # chỉ những giấy tờ tuyển sinh chọn cần bổ sung
-        return can, da, [g for g in bo_sung if g not in da]
-    return can, da, [g for g in can if g not in da]
+    # 2.32.1: đủ = tick đủ giấy tờ phải nộp của khối (vd 5/5); giấy tờ cần bổ sung ngoài danh
+    # sách của khối (gõ thêm khi thu hồ sơ) chưa nộp cũng tính là còn thiếu
+    thieu = [g for g in can if g not in da]
+    if tt == "bo_sung":
+        thieu += [g for g in bo_sung if g not in da and g not in thieu]
+    return can, da, thieu
 
 
 # ---------------------------------------------------------------- việc tồn đọng (Tổng quan)

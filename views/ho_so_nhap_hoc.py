@@ -142,16 +142,29 @@ def thu_ho_so_dialog(rec: dict):
             if nhan:
                 chon[g] = ban or "Bản gốc"
     thieu = [g for g in can if g not in chon]
-    st.caption(f"Đã nhận **{len(chon)}** giấy tờ · khối còn thiếu **{len(thieu)}**"
-               + (": " + "; ".join(thieu) if thieu else ""))
+    so_da = sum(g in chon for g in can)
+    if can and not thieu:
+        st.success(f"Đã nhận **{so_da}/{len(can)}** giấy tờ — **đầy đủ**.",
+                   icon=":material/check_circle:")
+    else:
+        st.caption(f"Đã nhận **{so_da}/{len(can)}** giấy tờ phải nộp" if can else
+                   f"Đã nhận **{len(chon)}** giấy tờ")
+        if thieu:
+            st.caption(f"Còn thiếu {len(thieu)}: " + "; ".join(thieu))
     # Tình trạng hồ sơ: tuyển sinh chọn giấy tờ cần bổ sung, hoặc xác nhận đã thu đủ
     tt0, bs0, han0 = services.doc_bo_sung(rec.get("HoSoDaNop"))
-    tinh = st.segmented_control(
-        "Tình trạng hồ sơ", ["Cần bổ sung", "Đã thu đủ"], required=True, key=f"{p}_tt",
-        default="Đã thu đủ" if tt0 == "du" or (not tt0 and not thieu) else "Cần bổ sung")
-    du = tinh == "Đã thu đủ"
+    if can and not thieu:  # tick đủ giấy tờ phải nộp (vd 5/5) -> tự là Đã thu đủ
+        du = True
+    else:
+        tinh = st.segmented_control(
+            "Tình trạng hồ sơ", ["Cần bổ sung", "Đã thu đủ"], required=True, key=f"{p}_tt",
+            default="Đã thu đủ" if tt0 == "du" or (not tt0 and not thieu) else "Cần bổ sung",
+            help="Đã thu đủ: xác nhận không cần nộp thêm dù chưa tick đủ (vd em được miễn)")
+        du = tinh == "Đã thu đủ"
     bo_sung: list[str] = []
-    if du:
+    if can and not thieu:
+        pass  # đã báo "đầy đủ" ở trên
+    elif du:
         st.caption(":material/check_circle: Phiếu ký nhận **không có mục hồ sơ cần bổ sung**"
                    + (f" (dù còn {len(thieu)} giấy tờ của khối chưa tick đã nhận)." if thieu
                       else "."))
@@ -305,7 +318,7 @@ def nhap_hoc_dialog(rec: dict):
     else:
         st.success("Đã hoàn tất thủ tục.", icon=":material/check_circle:")
     st.caption("Tình trạng hồ sơ → **Đã nhập học**; Data tuyển sinh của em → bước **Nhập học**.")
-    if st.button("Vẫn nhập học" if thieu else "Xác nhận nhập học", type="primary",
+    if st.button("Vẫn nhập học" if thieu else "Xác nhận chính thức nhập học", type="primary",
                  icon=":material/how_to_reg:", width="stretch", key=f"nh_ok_{rec['id']}"):
         _xac_nhan(rec)
 
@@ -538,15 +551,15 @@ def card(r: dict, selected: bool):
         tt = r["TinhTrangHS"]
         can, da, thieu = services.tien_do_giay_to(r)
         tt_bs = services.doc_bo_sung(r["HoSoDaNop"])[0]
+        # số giấy tờ đã nhận / số giấy tờ khối phải nộp (mục Giấy tờ cần thu), vd 5/5 = đủ
+        so_da = sum(g in da for g in can)
         if not can:
             gt = ""
-        elif not thieu and (tt_bs == "du" or all(g in da for g in can)):
-            gt = ' · Giấy tờ <b>đã thu đủ</b>'
-        elif tt_bs == "bo_sung":
-            gt = (f' · Giấy tờ {sum(g in da for g in can)}/{len(can)} · '
-                  f'<b class="red">bổ sung {len(thieu)}</b>')
+        elif not thieu:
+            gt = f' · Giấy tờ <b>{so_da}/{len(can)} đủ</b>' if tt_bs != "du" or so_da == len(can) \
+                else ' · Giấy tờ <b>đã thu đủ</b>'
         else:
-            gt = f' · Giấy tờ <b class="red">{sum(g in da for g in can)}/{len(can)}</b>'
+            gt = f' · Giấy tờ <b class="red">{so_da}/{len(can)}</b>'
 
         xe = (f' · <span class="ms" aria-label="Xe đưa đón">directions_bus</span> '
               f'{escape(r["DangKyXe"])}' if noi_tru(r) and r["DangKyXe"] else "")
@@ -566,20 +579,21 @@ def card(r: dict, selected: bool):
             + f'<span class="k">{escape(r["DienThoaiSLL"] or "—")}{gt}{hp}{xe}</span></p>')
         if thu_tuc:  # Hoàn tất thủ tục: học phí · thu hồ sơ · nhập học ngay trên thẻ
             xong = not services.con_thieu(r)
-            with st.container(horizontal=True, gap="small", key=f"nh_tt_{rid}"):
-                if tt_hp != "du" and st.button("Học phí", key=f"nhanh_hp_{rid}",
-                                               icon=":material/payments:",
-                                               help="Thanh toán học phí"):
-                    hoc_phi_dialog(r)
-                if services.tien_do_giay_to(r)[2] and st.button(
-                        "Thu hồ sơ", key=f"nhanh_hs_{rid}", icon=":material/folder_open:",
-                        help="Ghi nhận giấy tờ đã nhận"):
-                    thu_ho_so_dialog(r)
-                if st.button("Nhập học", key=f"nhanh_nhap_{rid}", icon=":material/how_to_reg:",
-                             type="primary" if xong else "secondary",
-                             help="Chuyển em sang Chính thức nhập học" + (
-                                 "" if xong else " (còn thiếu thủ tục — sẽ hỏi lại)")):
-                    nhap_hoc_dialog(r)
+            c1, c2 = st.columns([1.4, 1], gap="small")  # nhãn dài hơn: không xuống dòng
+            if c1.button("Thanh toán học phí", key=f"nhanh_hp_{rid}", width="stretch",
+                         icon=":material/check_circle:" if tt_hp == "du" else ":material/payments:",
+                         help="Đã đóng đủ — bấm để xem / sửa" if tt_hp == "du"
+                         else "Nhập số tiền phụ huynh đã đóng"):
+                hoc_phi_dialog(r)
+            if c2.button("Thu hồ sơ", key=f"nhanh_hs_{rid}", width="stretch",
+                         icon=":material/check_circle:" if not thieu else ":material/folder_open:",
+                         help="Tick giấy tờ phụ huynh đã nộp"):
+                thu_ho_so_dialog(r)
+            if st.button("Xác nhận chính thức nhập học", key=f"nhanh_nhap_{rid}", type="primary",
+                         icon=":material/how_to_reg:", width="stretch",
+                         help="Chuyển em sang Chính thức nhập học" + (
+                             "" if xong else " (còn thiếu thủ tục — sẽ hỏi lại)")):
+                nhap_hoc_dialog(r)
         elif not r["LopHoc"] and tt not in ("Rút hồ sơ", "Không học tiếp") and st.button(
                 "Xếp lớp", key=f"nhanh_lop_{rid}", icon=":material/school:",
                 help="Chọn lớp cho em — không cần mở menu ⋯"):
@@ -775,7 +789,8 @@ def bang(view: pd.DataFrame):
     cho = chon_df[(chon_df["Nhom"] == services.NHOM_THU_TUC)
                   & ~chon_df["TinhTrangHS"].isin(services.NGHI)]
     if len(cho):
-        with thanh.popover(f"Nhập học ({len(cho)})", icon=":material/how_to_reg:"):
+        with thanh.popover(f"Xác nhận nhập học ({len(cho)})", icon=":material/how_to_reg:",
+                           type="primary"):
             recs = cho.to_dict("records")
             chua_xong = sum(bool(services.con_thieu(r)) for r in recs)
             bo_qua = len(chon) - len(cho)
@@ -944,7 +959,8 @@ def render_right(item_id: str | None):
         rec, ts_buoc.get(str(rec.get("TuyenSinhID") or ""), "")) \
         and rec.get("TinhTrangHS") not in services.NGHI
     bar = st.columns(5 if thu_tuc else 4, gap="small")
-    if thu_tuc and bar[4].button("Nhập học", icon=":material/how_to_reg:", width="stretch",
+    if thu_tuc and bar[4].button("Xác nhận nhập học", icon=":material/how_to_reg:",
+                                 width="stretch",
                                  type="primary", key="nh_nhap_bot",
                                  help="Hoàn tất thủ tục: chuyển em sang Chính thức nhập học"):
         mo_sau(nhap_hoc_dialog, rec)

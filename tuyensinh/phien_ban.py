@@ -8,6 +8,12 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.32.1", "01/01/2027", "Hoàn tất thủ tục: 3 nút rõ ràng, đếm giấy tờ theo số đã tick", [
+        "Thẻ ở Hoàn tất thủ tục luôn có 3 nút: Thanh toán học phí, Thu hồ sơ (có dấu ✓ khi đã "
+        "xong) và nút lớn Xác nhận chính thức nhập học.",
+        "Giấy tờ đếm theo số đã tick / số giấy tờ khối phải nộp (mục Giấy tờ cần thu): khối cần 5, "
+        "phụ huynh nộp 5 → 5/5 đủ. Tick đủ thì Thu hồ sơ tự ghi Đã thu đủ, không phải chọn thêm.",
+    ]),
     ("2.32.0", "01/01/2027", "Quy trình mới: Hoàn tất thủ tục → Chính thức nhập học", [
         "Hồ sơ nhập học chia hai danh sách: Hoàn tất thủ tục (đã nộp hồ sơ, đang đóng học phí / "
         "thu giấy tờ) và Chính thức nhập học (đã bấm Nhập học), kèm Tất cả; số em ghi trên nút.",

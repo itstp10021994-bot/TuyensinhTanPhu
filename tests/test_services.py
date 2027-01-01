@@ -307,13 +307,19 @@ def test_ho_so_can_bo_sung_va_da_thu_du():
     from datetime import date
     rec = {"Khoi": "6", "PhanHe": "IEP", "TuyenSinhID": "5"}
     can = services.giay_to_can_nop("6", "IEP")
-    # cần bổ sung: chỉ giấy tờ tuyển sinh chọn mới tính là còn thiếu
+    # 2.32.1: còn thiếu = giấy tờ phải nộp của khối chưa tick (đủ khi tick đủ, vd 5/5)
     t = services.ghi_ho_so(date(2026, 11, 3), {"Giấy khai sinh": "Bản sao"},
                            ["Học bạ Tiểu học"], date(2026, 11, 20))
     assert services.doc_ho_so(t) == (date(2026, 11, 3), {"Giấy khai sinh": "Bản sao"})
     assert services.doc_bo_sung(t) == ("bo_sung", ["Học bạ Tiểu học"], date(2026, 11, 20))
     c, da, thieu = services.tien_do_giay_to({**rec, "HoSoDaNop": t})
-    assert c == can and thieu == ["Học bạ Tiểu học"]
+    assert c == can and thieu == [g for g in can if g != "Giấy khai sinh"]
+    # tick đủ mọi giấy tờ phải nộp -> không còn thiếu
+    t = services.ghi_ho_so(None, {g: "Bản gốc" for g in can})
+    assert services.tien_do_giay_to({**rec, "HoSoDaNop": t})[2] == []
+    # giấy tờ bổ sung ngoài danh sách của khối chưa nộp vẫn tính là thiếu
+    t = services.ghi_ho_so(None, {g: "Bản gốc" for g in can}, ["Giấy xác nhận cư trú"])
+    assert services.tien_do_giay_to({**rec, "HoSoDaNop": t})[2] == ["Giấy xác nhận cư trú"]
     # đã thu đủ: không còn thiếu, dù chưa tick đủ danh mục của khối
     t = services.ghi_ho_so(date(2026, 11, 3), {"Giấy khai sinh": "Bản sao"}, du=True)
     assert services.doc_bo_sung(t)[0] == "du" and "Đã thu đủ" not in services.doc_ho_so(t)[1]

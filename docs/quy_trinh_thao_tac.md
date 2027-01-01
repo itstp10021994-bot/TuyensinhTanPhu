@@ -18,7 +18,8 @@ Mọi bước ─► Rút hồ sơ (cần lý do)
 **Hoàn tất thủ tục / Chính thức nhập học (2.32.0)** — hai danh sách đầu trang Hồ sơ nhập học (kèm
 *Tất cả*), số em ghi ngay trên nút:
 - Chuyển sang **Nộp hồ sơ** ở Data tuyển sinh → app tạo hồ sơ nhập học ("Đang nhập hồ sơ") → em vào
-  **Hoàn tất thủ tục**. Thẻ có sẵn nút *Học phí* · *Thu hồ sơ* (chỉ hiện khi còn thiếu) · *Nhập học*.
+  **Hoàn tất thủ tục**. Thẻ luôn có 3 nút: *Thanh toán học phí* · *Thu hồ sơ* (hiện dấu ✓ khi đã xong)
+  và nút lớn nổi bật **Xác nhận chính thức nhập học**.
 - Bấm **Nhập học** (trên thẻ, trong hồ sơ, hoặc Bảng → tick nhiều em → Nhập học) → hộp xác nhận
   liệt kê học phí / giấy tờ; còn thiếu vẫn cho *Vẫn nhập học* (vd bổ sung sau) nhưng nói rõ thiếu gì.
   Kết quả: tình trạng hồ sơ **Đã nhập học**, liên hệ Data tuyển sinh sang bước **Nhập học**.
@@ -86,6 +87,11 @@ nhận được bỏ khỏi *Cần bổ sung*; *Đã thu đủ* vẫn do nhân v
 từ chối nếu em đó đã được chuyển sang bước khác. Hồ sơ nhập học vừa được tạo bởi chính lần chuyển đó
 bị xóa theo **chỉ khi chưa ai ghi gì** (chưa thu giấy tờ, chưa nhập học phí); có dữ liệu thì giữ.
 Nhập học không hoàn tác nên luôn có bước xác nhận.
+
+**Đếm giấy tờ** (`tien_do_giay_to`, 2.32.1): số giấy tờ đã tick nhận / số giấy tờ khối phải nộp
+(mục *Giấy tờ cần thu*). Khối phải nộp 5, phụ huynh nộp đủ 5 → **5/5 đủ** (Thu hồ sơ tự ghi *Đã thu
+đủ*, không phải chọn). Chưa đủ: nhân viên vẫn chọn được *Đã thu đủ* cho trường hợp được miễn; giấy tờ
+bổ sung gõ thêm ngoài danh sách khối chưa nộp cũng tính là còn thiếu.
 
 **Hạn bổ sung giấy tờ**: còn thiếu và đã qua hạn → *Quá hạn*; hạn trong 3 ngày tới → *Sắp đến hạn*;
 còn thiếu mà chưa có hạn / hạn còn xa → *Còn thiếu*. Bộ lọc **Giấy tờ** ở Hồ sơ nhập học dùng đúng
