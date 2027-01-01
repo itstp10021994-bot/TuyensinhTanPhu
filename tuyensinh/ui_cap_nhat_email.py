@@ -9,7 +9,7 @@ from urllib.parse import urlencode
 import pandas as pd
 import streamlit as st
 
-from . import cap_nhat_email as CE, ui, ui_su_kien as USK
+from . import cap_nhat_email as CE, services, ui, ui_su_kien as USK
 from .schema import CAP_NHAT_EMAIL, NHAP_HOC
 
 NGUOI_GHI = "PHHS (biểu mẫu email)"
@@ -242,17 +242,20 @@ def quan_ly(key: str = "em"):
            "Chưa có email": tt["Trạng thái"] == CE.TT_CHUA,
            "Đã cập nhật": tt["Trạng thái"] == CE.TT_DA,
            "Tất cả": pd.Series(True, index=tt.index)}
-    c1, c2 = st.columns([2.4, 1], vertical_alignment="bottom")
-    kieu = c1.segmented_control(
+    kieu = st.segmented_control(
         "Danh sách", list(loc), default="Chưa cập nhật", required=True, key=f"{key}_kieu",
         format_func=lambda k: f"{k}  {int(loc[k].sum())}",
         help="Chưa cập nhật: phụ huynh chưa gửi biểu mẫu năm nay (kể cả em đã có email cũ). "
              "Chưa có email: ô Email SLL còn trống. Đã cập nhật: đã gửi biểu mẫu / nhân viên ghép.")
     df = tt[loc[kieu]]
+    c2, c3 = st.columns([1, 2], vertical_alignment="bottom")
     lops = ["Tất cả lớp", *dict.fromkeys(tt["Lớp"])]
-    lop = c2.selectbox("Lớp", lops, key=f"{key}_lop")
+    lop = c2.selectbox("Lớp", lops, key=f"{key}_lop", label_visibility="collapsed")
     if lop != "Tất cả lớp":
         df = df[df["Lớp"] == lop]
+    tim = c3.text_input("Tìm", key=f"{key}_tim", icon=":material/search:",
+                        placeholder="Tên HS, lớp, email…", label_visibility="collapsed")
+    df = services.loc_bang(df, tim)
     if df.empty:
         st.info("Không có học sinh nào trong danh sách này.", icon=":material/check:")
     else:

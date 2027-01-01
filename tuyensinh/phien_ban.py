@@ -8,6 +8,15 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.23.1", "01/01/2027", "Tìm không dấu khắp app", [
+        "Mọi ô tìm dùng chung một quy tắc: gõ có dấu -> tìm đúng cụm đã gõ; gõ không dấu -> khớp "
+        "đầu chữ, không cần thứ tự (\"nguy va\" ra Nguyễn Văn; \"an\" không còn ra Trần, Thanh); "
+        "dãy số (SĐT, mã) khớp cả ở giữa.",
+        "Áp dụng: Data tuyển sinh, Hồ sơ nhập học, Nội trú (tìm học sinh, tìm trong nhận xét, xếp "
+        "phòng), Lưu trữ rút hồ sơ, Nhật ký (Cài đặt).",
+        "Email phụ huynh: thêm ô tìm (tên học sinh, lớp, email) cho danh sách phụ huynh; Xuất Excel "
+        "theo đúng kết quả đang lọc.",
+    ]),
     ("2.23.0", "01/01/2027", "Tìm không dấu, bắt trùng chắc hơn, chuyển bước hàng loạt an toàn", [
         "Tìm kiếm (Data tuyển sinh, Hồ sơ nhập học): gõ không dấu vẫn ra (\"nguyen van an\" → "
         "Nguyễn Văn An), nhiều chữ không cần đúng thứ tự; gõ có dấu vẫn tìm chính xác như cũ.",

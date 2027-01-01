@@ -13,8 +13,7 @@ import pandas as pd
 import streamlit as st
 
 from tuyensinh import bieu_do as BD
-from tuyensinh import importer, ui
-from tuyensinh.danh_muc import fold
+from tuyensinh import importer, services, ui
 from tuyensinh.ui_noi_tru import nhap_phan_phong
 from tuyensinh import noi_tru as NT
 from tuyensinh.schema import (NHAP_HOC, NOI_TRU_DANH_GIA, NOI_TRU_PHONG,
@@ -204,7 +203,7 @@ def render_danh_gia():
                                key="nt_loc_tt", label_visibility="collapsed")
     v = BANG
     if q.strip():
-        v = v[[fold(q) in fold(f"{a} {b}") for a, b in zip(v["Học sinh"], v["Lớp"])]]
+        v = services.loc_bang(v, q, ["Học sinh", "Lớp"])
     if chon_p != "Tất cả phòng":
         v = v[v["Phòng"] == chon_p]
     if loc == "Chưa nhận xét":
@@ -333,8 +332,7 @@ def render_bao_cao():
                             placeholder="Tên học sinh, phòng hoặc nội dung nhận xét",
                             label_visibility="collapsed")
         if tim.strip():
-            nx = nx[[fold(tim) in fold(" ".join(map(str, r)))
-                     for r in nx.itertuples(index=False)]]
+            nx = services.loc_bang(nx, tim)
         if nx.empty:
             st.caption("Chưa có lời nhận xét nào phù hợp.")
         else:
@@ -431,9 +429,8 @@ def render_chua_xep():
         gts = sorted({HS[i]["gt"] for i in chua if HS[i]["gt"]})
         gt = c3.selectbox("Giới tính", ["Nam và nữ", *gts], key="nt_cx_gt",
                           label_visibility="collapsed")
-        from tuyensinh.danh_muc import fold
         ds = [i for i in chua
-              if (not tim or fold(tim) in fold(f"{HS[i]['ten']} {HS[i]['lop']}"))
+              if services.khop_chuoi(f"{HS[i]['ten']} {HS[i]['lop']}", tim)
               and (khoi == "Tất cả khối" or str(HS[i]["khoi"]) == khoi)
               and (gt == "Nam và nữ" or HS[i]["gt"] == gt)]
         ca = st.checkbox(f"Chọn tất cả {len(ds)} em đang hiện", key="nt_cx_ca")

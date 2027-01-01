@@ -110,3 +110,24 @@ def test_chuyen_nhieu_khong_cho_rut_ho_so(kho):
     k, ids = kho
     with pytest.raises(ValueError, match="lý do"):
         sv.chuyen_buoc_nhieu(k, ids, "Rút hồ sơ")
+
+
+# ---------------------------------------------------------------- ô tìm chung (khắp app)
+def test_khop_chuoi():
+    assert sv.khop_chuoi("Đặng Đức Minh · 10A1", "dang 10a1")
+    assert sv.khop_chuoi("Đặng Đức Minh · 10A1", "minh dang")      # không cần thứ tự
+    assert sv.khop_chuoi("Đặng Đức Minh", "Đức Minh")               # có dấu: đúng cụm
+    assert not sv.khop_chuoi("Lê Thiên An", "Thiên Ân")             # có dấu khác -> không
+    assert sv.khop_chuoi("bất kỳ", "  ")                            # ô trống: không lọc
+
+
+def test_loc_bang():
+    df = pd.DataFrame({"Họ tên": ["Nguyễn Văn An", "Trần Thị Bình"], "Lớp": ["10A1", "11B2"],
+                       "Email": ["an@gmail.com", "binh@yahoo.com"]})
+    assert list(sv.loc_bang(df, "tran binh")["Lớp"]) == ["11B2"]
+    assert list(sv.loc_bang(df, "gmail")["Lớp"]) == ["10A1"]
+    assert list(sv.loc_bang(df, "an", ["Họ tên"])["Lớp"]) == ["10A1"]   # "an" không ra "Trần"
+    assert list(sv.loc_bang(df, "nguy va")["Lớp"]) == ["10A1"]           # gõ dở đầu chữ
+    assert list(sv.loc_bang(df, "1b")["Lớp"]) == []                       # không khớp giữa chữ
+    assert list(sv.loc_bang(pd.DataFrame({"SĐT": ["0901234567"]}), "2345")["SĐT"]) == ["0901234567"]
+    assert len(sv.loc_bang(df, "")) == 2

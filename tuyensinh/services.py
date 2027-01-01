@@ -54,17 +54,47 @@ def co_dau(q: str) -> bool:
     return bo_dau(q) != _chuan_ten(q)
 
 
+def _khop_dau_chu(van_ban: str, q: str) -> bool:
+    """Gõ không dấu: mỗi chữ của từ khóa là ĐẦU một chữ trong văn bản (bỏ dấu), không cần thứ tự
+    ("nguy va" ra "Nguyễn Văn An"; "an" không ra "Trần"). Dãy số (SĐT, mã) khớp cả ở giữa."""
+    chu_vb = re.split(r"[^0-9a-z]+", bo_dau(van_ban))
+    for c in re.split(r"[^0-9a-z]+", bo_dau(q)):
+        if not c:
+            continue
+        if c.isdigit():
+            if not any(c in w for w in chu_vb):
+                return False
+        elif not any(w.startswith(c) for w in chu_vb):
+            return False
+    return True
+
+
 def khop_tim(cot: pd.Series, q: str) -> pd.Series:
-    """Ô tìm nhanh: chuỗi chứa đúng từ khóa (giữ dấu), HOẶC — khi gõ không dấu — mọi chữ của từ
-    khóa đều có trong tên không dấu, không cần đúng thứ tự ("van an" ra "Nguyễn Văn An")."""
+    """Ô tìm nhanh trên một cột: gõ có dấu -> chứa đúng cụm đó (như trước); gõ không dấu -> khớp
+    đầu chữ, không cần thứ tự (_khop_dau_chu)."""
+    ten = cot.fillna("").astype(str)
+    if co_dau(q):
+        qn = _chuan_ten(q)
+        return ten.map(_chuan_ten).str.contains(qn, regex=False)
+    return ten.map(lambda t: _khop_dau_chu(t, q))
+
+
+def khop_chuoi(van_ban, q: str) -> bool:
+    """Cùng quy tắc với khop_tim, cho một chuỗi (dòng nhật ký, nhận xét, ô bảng ghép lại)."""
     qn = _chuan_ten(q)
-    ten = cot.fillna("").astype(str).map(_chuan_ten)
-    mask = ten.str.contains(qn, regex=False)
-    if not co_dau(q):
-        chu = bo_dau(q).split()
-        khong_dau = ten.map(bo_dau)
-        mask |= khong_dau.map(lambda t: all(c in t for c in chu))
-    return mask
+    if not qn:
+        return True
+    if co_dau(q):
+        return qn in _chuan_ten(van_ban)
+    return _khop_dau_chu(str(van_ban or ""), q)
+
+
+def loc_bang(df: pd.DataFrame, q: str, cot: list | None = None) -> pd.DataFrame:
+    """Lọc bảng theo ô tìm nhanh: mỗi dòng ghép các cột `cot` (mặc định mọi cột) rồi khop_chuoi."""
+    if not _chuan_ten(q) or df.empty:
+        return df
+    x = df[cot] if cot else df
+    return df[[khop_chuoi(" ".join(map(str, r)), q) for r in x.itertuples(index=False)]]
 
 
 def tim_ho_so(df: pd.DataFrame, q: str, cot_ten: tuple, cot_ma: tuple = (),

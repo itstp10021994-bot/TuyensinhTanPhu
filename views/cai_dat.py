@@ -4,7 +4,7 @@ import hmac
 import pandas as pd
 import streamlit as st
 
-from tuyensinh import config, importer, tai_khoan, ui
+from tuyensinh import config, importer, services, tai_khoan, ui
 from tuyensinh import noi_tru as NT
 from tuyensinh.schema import (ALL_LISTS, NHAP_DUOC, NHAT_KY, GIAY_TO, NHAP_HOC, NOI_TRU_DANH_GIA,
                               NOI_TRU_PHONG, QUYEN_MAC_DINH, TAI_KHOAN, TRANG, TUYEN_SINH, VAI_TRO)
@@ -315,7 +315,7 @@ def render_nhat_ky():
         elif loai == "Lưu / sửa":
             x = x[hd.str.contains("lưu|cập nhật|đổi|chuyển|xếp")]
         if tim:
-            x = x[x.apply(lambda r: tim.lower() in " ".join(map(str, r.values)).lower(), axis=1)]
+            x = services.loc_bang(x, tim)
         st.dataframe(x.head(1000).rename(columns={
             "ThoiGian": "Thời gian", "NguoiDung": "Người thao tác", "VaiTro": "Vai trò",
             "HanhDong": "Hành động", "ChiTiet": "Chi tiết"}), hide_index=True, width="stretch",

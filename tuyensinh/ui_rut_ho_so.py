@@ -69,11 +69,10 @@ def render(storage, key: str = "rut"):
     c1, c2 = st.columns([1, 2], vertical_alignment="bottom")
     nam = c1.selectbox("Năm học", ["Tất cả", *nams], key=f"{key}_nam")
     tim = c2.text_input("Tìm", placeholder="Họ tên, lớp, lý do, SĐT…", key=f"{key}_tim",
-                        label_visibility="collapsed").strip().lower()
+                        label_visibility="collapsed")
     if nam != "Tất cả":
         df = df[df["Năm học"] == nam]
-    if tim:
-        df = df[df.astype(str).apply(lambda r: tim in " ".join(r).lower(), axis=1)]
+    df = services.loc_bang(df, tim)  # có dấu / không dấu đều tìm được
 
     k = ui.kpi_row(3, key=f"{key}_kpis")
     ui.kpi(k[0], "Hồ sơ đã rút", len(df))
