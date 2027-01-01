@@ -50,7 +50,12 @@ div[data-baseweb="popover"] [data-testid="stElementContainer"]:has(hr) {margin: 
 /* thanh tiêu đề khung chi tiết */
 [class*="st-key-head_"] {background: var(--brand); border-radius: var(--r-sm); padding: 8px 14px;}
 [class*="st-key-head_"] h3 {color: #fff !important; margin: 0; font-size: 1.05rem;}
-[class*="st-key-head_"] button {background: #fff; color: var(--primary); border: 0; font-weight: 600;}
+/* 2.32.3: nút trên thanh tiêu đề xanh đậm: nền kính trắng mờ, chữ trắng — rõ ở cả hai tông */
+[class*="st-key-head_"] button {background: rgba(255,255,255,.14) !important; color: #fff !important;
+  border: 1px solid rgba(255,255,255,.45) !important; font-weight: 600;}
+[class*="st-key-head_"] button:hover {background: rgba(255,255,255,.26) !important;
+  border-color: #fff !important;}
+[class*="st-key-head_"] button p, [class*="st-key-head_"] button span {color: #fff !important;}
 h1, h2, h3 {letter-spacing: -0.01em;}
 [data-testid="stSidebarNav"] {padding-top: .25rem;}
 [data-testid="stSidebarNavSeparator"] {margin: .25rem 0;}
@@ -277,7 +282,9 @@ section[data-testid="stSidebar"] {border-right: 1px solid var(--border);}
 .tp-ban-quyen p {margin: 0;}
 .tp-ban-quyen.giua {text-align: center; margin-top: 2rem;}
 /* thanh lọc gọn (tìm kiếm · Bộ lọc · Thẻ/Bảng): chừa chỗ cho thanh công cụ nổi của bảng */
-.st-key-ts_loc, .st-key-nh_loc {margin-bottom: 1.9rem !important;}
+.st-key-ts_loc, .st-key-nh_loc {margin-bottom: .25rem !important;}
+[data-testid="stVerticalBlock"]:has([data-testid="stDataFrame"]) :is(.st-key-ts_loc, .st-key-nh_loc) {
+  margin-bottom: 1.9rem !important;}  /* chỉ chế độ Bảng mới cần chỗ cho thanh công cụ nổi */
 /* ô nhập: chiều cao thống nhất */
 .stApp [data-baseweb="input"], .stApp [data-baseweb="select"] > div {min-height: 2.5rem;}
 /* máy tính bảng (≤ 1024px): hàng chỉ số 3 ô / hàng thay vì bóp chữ */
@@ -481,3 +488,43 @@ div[role="dialog"] {border: 1px solid var(--glass-edge);}
 .tp-kiem li::before {font-family: "Material Symbols Rounded"; font-size: 1.25rem; line-height: 1;}
 .tp-kiem li.ok::before {content: "check_circle"; color: var(--success);}
 .tp-kiem li.no::before {content: "error"; color: var(--warning);}
+
+/* ---- 2.32.3: bỏ khoảng trống đầu trang ----
+   Đầu mỗi trang có vài thành phần ẩn (cao 0: JS tông tối, phím tắt, CSS, thanh công cụ nổi) —
+   mỗi cái vẫn chiếm một khoảng cách hàng (~1rem) -> trống ~60px dưới header. Rút lại khoảng đó.
+   Chỉ áp dụng cho trang trong app (có thanh công cụ), không đụng biểu mẫu công khai. */
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"]:has(.st-key-tp_toolbar)
+  > [data-testid="stElementContainer"]:nth-child(-n+3):is(:has(> .stBidiComponent), :has(> .stHtml)) {
+  margin-bottom: -1rem;
+}
+@media (min-width: 641px) {
+  [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"]
+    > [data-testid="stLayoutWrapper"]:has(> .st-key-tp_toolbar) {margin-bottom: -1rem;}
+}
+
+/* ---- 2.32.3: thẻ trong cùng một hàng cao bằng nhau; nút thao tác dồn xuống đáy thẻ ---- */
+[class*="st-key-cards_"] [data-testid="stColumn"] > [data-testid="stVerticalBlock"] {height: 100%;}
+[class*="st-key-cards_"] [data-testid="stColumn"] > [data-testid="stVerticalBlock"]
+  > [data-testid="stLayoutWrapper"] {flex: 1 1 auto;}
+[class*="st-key-cards_"] [data-testid="stLayoutWrapper"] > [class*="st-key-card_"] {flex: 1 1 auto;}
+[class*="st-key-card_"] > [data-testid="stElementContainer"]:has(> .stHtml) {margin-bottom: auto;}
+
+/* ---- 2.32.3: cửa sổ hồ sơ vừa màn hình 16:9 (laptop 1366×768, 1920×1080) ----
+   Khung nội dung tab co theo chiều cao cửa sổ để thanh nút (Thu hồ sơ · Học phí · Lưu) luôn
+   thấy mà không phải cuộn cả hộp thoại. */
+[data-testid="stLayoutWrapper"]:has(> [class*="st-key-nh_tab_"]) {
+  flex: 0 0 clamp(220px, calc(100vh - 470px), 560px) !important;
+  height: clamp(220px, calc(100vh - 470px), 560px) !important;}
+.st-key-nh_bar {position: sticky; bottom: 0; z-index: 3; padding: .6rem 0 .2rem;
+  background: var(--dlg-bg, var(--surface));
+  border-top: 1px solid var(--border, rgba(255,255,255,.08));}
+[data-testid="stDialog"] [class*="st-key-head_"] {padding: 4px 12px;}
+[data-testid="stDialog"] [class*="st-key-head_"] h3 {font-size: .98rem;}
+@media (max-height: 820px) {
+  [data-testid="stDialog"] {padding-top: 8px !important; padding-bottom: 8px !important;}
+  [data-testid="stDialog"] > div {margin-top: 0 !important; margin-bottom: 0 !important;}
+}
+/* nút thủ tục trên thẻ: một dòng, không xuống chữ ở laptop 1366px */
+[class*="st-key-nh_ttbtn_"] {flex-wrap: wrap !important;}
+[class*="st-key-nh_ttbtn_"] > * {flex: 1 1 auto !important; min-width: max-content;}
+:is([class*="st-key-nhanh_hp_"], [class*="st-key-nhanh_hs_"]) button p {white-space: nowrap;}

@@ -579,7 +579,9 @@ def card(r: dict, selected: bool):
             + f'<span class="k">{escape(r["DienThoaiSLL"] or "—")}{gt}{hp}{xe}</span></p>')
         if thu_tuc:  # Hoàn tất thủ tục: học phí · thu hồ sơ · nhập học ngay trên thẻ
             xong = not services.con_thieu(r)
-            c1, c2 = st.columns([1.4, 1], gap="small")  # nhãn dài hơn: không xuống dòng
+            # 2 nút trên một hàng khi thẻ đủ rộng, tự xuống hàng (không cắt chữ) khi thẻ hẹp
+            hang = st.container(horizontal=True, gap="small", key=f"nh_ttbtn_{rid}")
+            c1 = c2 = hang
             if c1.button("Thanh toán học phí", key=f"nhanh_hp_{rid}", width="stretch",
                          icon=":material/check_circle:" if tt_hp == "du" else ":material/payments:",
                          help="Đã đóng đủ — bấm để xem / sửa" if tt_hp == "du"
@@ -952,13 +954,14 @@ def render_right(item_id: str | None):
     n_miss = {name: sum(1 for k in missing if F(k).group in groups) for name, groups in TABS}
     tabs = st.tabs([f"{name} ({n_miss[name]})" if n_miss[name] else name for name, _ in TABS])
     for tab, (name, groups) in zip(tabs, TABS):
-        with tab, st.container(border=True, height=560):
+        with tab, st.container(border=True, height=560, key=f"nh_tab_{TABS.index((name, groups))}"):
             values.update(render_tab(name, groups, rec, prefix))
 
     thu_tuc = not new and not services.la_chinh_thuc(
         rec, ts_buoc.get(str(rec.get("TuyenSinhID") or ""), "")) \
         and rec.get("TinhTrangHS") not in services.NGHI
-    bar = st.columns(5 if thu_tuc else 4, gap="small")
+    # thanh nút dính đáy cửa sổ (màn 16:9 thấp vẫn thấy Lưu hồ sơ mà không phải cuộn)
+    bar = st.container(key="nh_bar").columns(5 if thu_tuc else 4, gap="small")
     if thu_tuc and bar[4].button("Xác nhận nhập học", icon=":material/how_to_reg:",
                                  width="stretch",
                                  type="primary", key="nh_nhap_bot",

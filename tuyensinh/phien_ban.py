@@ -8,6 +8,15 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.32.3", "02/01/2027", "Giao diện gọn cho màn hình 16:9", [
+        "Bỏ khoảng trống thừa ở đầu mọi trang (nội dung bắt đầu ngay dưới thanh trên cùng) và giữa "
+        "ô tìm kiếm với danh sách thẻ.",
+        "Các thẻ học sinh trong cùng một hàng cao bằng nhau; nút thao tác luôn nằm ở đáy thẻ. Thẻ "
+        "hẹp (laptop) tự xếp nút thành hàng, không cắt chữ.",
+        "Cửa sổ hồ sơ nhập học vừa màn hình laptop 1366×768 và màn 1920×1080: phần thông tin co "
+        "theo chiều cao, thanh nút Thu hồ sơ · Thanh toán học phí · Lưu hồ sơ luôn thấy ở đáy.",
+        "Nút Lưu hồ sơ trên thanh tiêu đề xanh: chữ trắng trên nền kính mờ, rõ ở cả tông sáng và tối.",
+    ]),
     ("2.32.2", "01/01/2027", "Tổng quan gọn hơn", [
         "Bỏ ô \"Tư vấn chậm\" khỏi Việc cần làm ở Tổng quan.",
     ]),
