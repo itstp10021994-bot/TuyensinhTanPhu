@@ -14,6 +14,7 @@ import json
 import re
 import time
 from datetime import date
+from functools import lru_cache
 
 from . import services
 from .schema import NGUON_SU_KIEN, TUYEN_SINH
@@ -75,6 +76,54 @@ def doc_ma(ma: str, bi_mat: str, hom_nay: date | None = None) -> tuple[dict | No
 KHOI_TU_VAN = tuple(str(k) for k in range(6, 13))
 
 
+# ---------------------------------------------------------------- chọn trường từ danh mục
+TRUONG_KHAC = "Trường khác (không có trong danh sách)"
+CAP_DK = {"THCS", "THPT", "Liên cấp", ""}   # học sinh khối 6–12: bỏ mầm non, tiểu học
+TINH_UU_TIEN = "Thành phố Đồng Nai"          # tỉnh của Trường Tân Phú: xếp trường ở đây lên đầu
+
+
+def ds_tinh() -> list[str]:
+    """Tỉnh / thành phố theo địa giới mới (34 đơn vị) — cùng danh mục với form trong app;
+    tỉnh của Trường Tân Phú xếp đầu."""
+    from . import danh_muc
+
+    ds = list(danh_muc.load()["tinh"])
+    return sorted(ds, key=lambda t: (t != TINH_UU_TIEN, danh_muc.fold(t)))
+
+
+def ds_xa(tinh: str | None) -> list[str]:
+    """Phường / xã mới (sau sáp nhập) của tỉnh — giống ô Phường/Xã trong app."""
+    from . import danh_muc
+
+    return danh_muc.xa_of(tinh or "") if tinh else []
+
+
+@lru_cache(maxsize=512)
+def _ds_truong(tinh: str, xa: str) -> tuple[str, ...]:
+    from . import danh_muc
+
+    return tuple(t for t in danh_muc.truong_hoc(tinh, xa)
+                 if danh_muc.cap_hoc(t, tinh, xa) in CAP_DK)
+
+
+def ds_truong(tinh: str | None, xa: str | None = None) -> list[str]:
+    """Trường THCS / THPT / liên cấp trong danh mục của app theo Phường/Xã đã chọn (chưa chọn xã:
+    cả tỉnh) — giống gợi ý "Tên trường" của form Thêm liên hệ."""
+    return list(_ds_truong(tinh or "", xa or "")) if tinh else []
+
+
+def truong_da_chon(tinh: str | None, xa: str | None, ten: str | None,
+                   ten_khac: str = "") -> dict:
+    """Lựa chọn 3 ô (Tỉnh · Phường/Xã · Trường) -> các cột ghi vào hồ sơ. Chỉ nhận trường có
+    trong danh mục của đúng tỉnh / xã đã chọn (hoặc "Trường khác" + tên tự ghi)."""
+    out = {"TruongCu_Tinh": tinh or "", "TruongCu_PhuongXa": xa or ""}
+    if ten == TRUONG_KHAC:
+        out["TruongCu"] = " ".join(str(ten_khac or "").split())
+    elif ten and ten in ds_truong(tinh, xa):
+        out["TruongCu"] = ten
+    return {k: v for k, v in out.items() if v}
+
+
 def kiem_tra(d: dict, can_ten_ph: bool = True, khois: tuple = KHOI_TU_VAN) -> list[str]:
     """Lỗi nhập (rỗng = hợp lệ). Biểu mẫu online hỏi cả họ tên phụ huynh; phiếu giấy thì không."""
     loi = []
@@ -85,7 +134,8 @@ def kiem_tra(d: dict, can_ten_ph: bool = True, khois: tuple = KHOI_TU_VAN) -> li
     if str(d.get("Khoi") or "") not in khois:
         loi.append(f"Chọn **khối lớp đang học** (khối {khois[0]}–{khois[-1]}).")
     if can_ten_ph and not str(d.get("TruongCu") or "").strip():
-        loi.append("Nhập **trường đang theo học**.")
+        loi.append("Ghi **tên trường** (đã chọn Trường khác)." if d.get("TruongChon") == TRUONG_KHAC
+                   else "Chọn **trường đang theo học** trong danh sách (gõ tên để tìm).")
     link = str(d.get("LinkFB") or "").strip().lower()
     if link and not re.search(r"(^|[/.])(facebook\.com|fb\.com|fb\.me|m\.me)(/|$)", link):
         loi.append("**Link Facebook** chưa đúng (vd https://facebook.com/ten.phu.huynh) — hoặc để "
@@ -119,6 +169,9 @@ def ban_ghi(d: dict, sk: dict, hom_nay: date | None = None) -> dict:
         "GioiTinh": d.get("GioiTinh") if d.get("GioiTinh") in ("Nam", "Nữ") else "",
         "CheDo": d.get("CheDo") if d.get("CheDo") in ("Nội trú", "Bán trú", "Ngoại trú") else "",
         "TruongCu": s["TruongCu"], "NgaySinh": d.get("NgaySinh") or None,
+        # chọn từ danh mục: ghi luôn Tỉnh + Phường/Xã (giống form Thêm liên hệ trong app)
+        "TruongCu_Tinh": str(d.get("TruongCu_Tinh") or "")[:80],
+        "TruongCu_PhuongXa": str(d.get("TruongCu_PhuongXa") or "")[:80],
         "GhiChu": "\n".join(x for x in (
             f"{THAM_GIA}: {d['ThamGia']}" if d.get("ThamGia") in ("Có", "Không") else "",
             f"Tên Facebook: {s['TenFB']}" if s["TenFB"] else "",

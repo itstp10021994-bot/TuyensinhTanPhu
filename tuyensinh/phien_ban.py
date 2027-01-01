@@ -8,6 +8,13 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.31.0", "01/01/2027", "Phiếu sự kiện: chọn trường từ danh mục", [
+        "Phiếu đăng ký sự kiện của phụ huynh: trường đang theo học chọn theo Tỉnh/Thành phố → "
+        "Phường/Xã → Tên trường giống form Thêm liên hệ trong app (địa giới mới sau sáp nhập, tỉnh "
+        "Đồng Nai chọn sẵn, chỉ trường THCS / THPT / liên cấp) — không còn gõ tay.",
+        "Hồ sơ ghi đủ Trường cũ + Tỉnh + Phường/Xã nên lọc, báo cáo theo trường / địa bàn chính xác "
+        "hơn. Trường chưa có trong danh mục: chọn \"Trường khác\" rồi ghi tên.",
+    ]),
     ("2.30.0", "01/01/2027", "Chắc chắn hơn: khóa phiên bản, kiểm thử tự động, bảo vệ biểu mẫu GVCN", [
         "Biểu mẫu Email GVCN: đường dẫn RIÊNG từng lớp (chỉ mở đúng lớp mình, kèm QR và danh sách "
         "tải về); đường dẫn chung phải nhập mã PIN 6 số gửi riêng, sai nhiều lần thì tạm khóa.",

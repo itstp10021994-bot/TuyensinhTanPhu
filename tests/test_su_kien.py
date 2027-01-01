@@ -97,3 +97,33 @@ def test_kiem_phieu_giay_va_ban_in():
     for pdf in (ban_in.phieu_thong_tin_pdf("Ngày hội 14/12", NAM, url),
                 ban_in.poster_pdf("Ngày hội 14/12", NAM, url)):
         assert pdf.startswith(b"%PDF") and len(pdf) > 50_000
+
+
+# ---------------------------------------------------------------- chọn trường từ danh mục (2.31.0)
+def test_chon_truong_tu_danh_muc():
+    tinhs = SK.ds_tinh()
+    assert len(tinhs) == 34 and tinhs[0] == SK.TINH_UU_TIEN        # địa giới mới, Đồng Nai đầu
+    xas = SK.ds_xa(SK.TINH_UU_TIEN)
+    assert xas and SK.ds_xa(None) == []
+    ca_tinh = SK.ds_truong(SK.TINH_UU_TIEN)
+    assert ca_tinh and SK.ds_truong(None) == []
+    from tuyensinh import danh_muc
+    # chỉ THCS / THPT / liên cấp (học sinh khối 6–12)
+    assert all(danh_muc.cap_hoc(t, SK.TINH_UU_TIEN) not in ("Mầm non", "Tiểu học") for t in ca_tinh)
+    xa = next(x for x in xas if SK.ds_truong(SK.TINH_UU_TIEN, x))
+    ten = SK.ds_truong(SK.TINH_UU_TIEN, xa)[0]
+    d = SK.truong_da_chon(SK.TINH_UU_TIEN, xa, ten)
+    assert d == {"TruongCu": ten, "TruongCu_Tinh": SK.TINH_UU_TIEN, "TruongCu_PhuongXa": xa}
+    # tên không có trong danh mục của xã đã chọn -> không nhận (không cho tự gõ)
+    assert "TruongCu" not in SK.truong_da_chon(SK.TINH_UU_TIEN, xa, "Trường tự đặt")
+    # Trường khác: ghi tên tự điền
+    assert SK.truong_da_chon(SK.TINH_UU_TIEN, None, SK.TRUONG_KHAC, "  THCS  Mới ")["TruongCu"] == \
+        "THCS Mới"
+    # kiểm tra + ghi hồ sơ mang theo Tỉnh / Phường/Xã
+    base = {"HoTenHS": "An", "TenLienHe": "Bình", "Khoi": "9", "SDT": "0901234567",
+            "DongY": True, "ThamGia": "Có"}
+    assert any("Chọn **trường" in x for x in SK.kiem_tra({**base, "TruongChon": "x"}))
+    assert any("Ghi **tên trường" in x for x in SK.kiem_tra({**base, "TruongChon": SK.TRUONG_KHAC}))
+    assert SK.kiem_tra({**base, **d}) == []
+    rec = SK.ban_ghi({**base, **d}, {"ten": "Ngày hội", "nam_hoc": NAM})
+    assert (rec["TruongCu"], rec["TruongCu_Tinh"], rec["TruongCu_PhuongXa"]) == (ten, SK.TINH_UU_TIEN, xa)

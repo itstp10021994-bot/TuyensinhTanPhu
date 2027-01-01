@@ -14,7 +14,7 @@ một liên hệ vào list **Data_TuyenSinh**:
 | Tài khoản FB (tên liên hệ), SĐT | họ tên, số điện thoại phụ huynh điền |
 | Khối | **khối lớp đang học** phụ huynh chọn (khối 6–12) |
 | Họ tên HS | họ và tên học sinh phụ huynh điền |
-| Trường cũ | **trường đang theo học** (bắt buộc) |
+| Trường cũ · Tỉnh · Phường/Xã | **trường đang theo học** (bắt buộc) — chọn Tỉnh/Thành phố → Phường/Xã → Tên trường từ danh mục của app (địa giới mới sau sáp nhập, chỉ THCS / THPT / liên cấp); ghi cả 3 cột `TruongCu`, `TruongCu_Tinh`, `TruongCu_PhuongXa`. Không thấy trường: chọn "Trường khác" rồi ghi tên |
 | Nội dung đã trao đổi | `Xác nhận tham gia sự kiện: Có / Không`, `Tên Facebook: …`, `Link Facebook: …` (2 ô Facebook không bắt buộc) |
 
 Phụ huynh phải tick **"Tôi đồng ý nhận liên hệ hướng dẫn tham gia sự kiện từ Trường Tân Phú"**

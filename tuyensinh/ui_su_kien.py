@@ -218,17 +218,20 @@ _CSS = """<style>
 .dk-chip {display:inline-flex; gap:6px; align-items:center; margin-top:12px; padding:5px 12px;
   border-radius:999px; background:rgba(255,255,255,.16); font-size:.86rem; font-weight:600}
 .dk-loi-moi {color:#3B4A63; font-size:.92rem; margin:14px 4px 6px}
-[data-testid="stForm"] {background:#fff; border:1px solid #DCE5F3 !important; border-radius:18px;
+[data-testid="stForm"], .st-key-dk_form {background:#fff; border:1px solid #DCE5F3 !important; border-radius:18px;
   padding: 18px 18px 8px !important; box-shadow: 0 6px 22px rgba(15,40,90,.07)}
 .dk-muc {display:flex; align-items:center; gap:10px; margin:6px 0 2px; color:#0B3B8C;
   font-weight:700; font-size:1.02rem}
 .dk-muc b {display:inline-flex; width:26px; height:26px; border-radius:50%; align-items:center;
   justify-content:center; background:#0B3B8C; color:#fff; font-size:.85rem}
 [data-testid="stForm"] input, [data-testid="stForm"] textarea,
-[data-testid="stForm"] [data-baseweb="select"] > div {border-radius:10px !important;
+[data-testid="stForm"] [data-baseweb="select"] > div, .st-key-dk_form input,
+.st-key-dk_form [data-baseweb="select"] > div {border-radius:10px !important;
   min-height: 44px}
-[data-testid="stForm"] label p {font-weight:600; color:#24324A}
-[data-testid="stFormSubmitButton"] button {min-height:50px; border-radius:12px !important;
+[data-testid="stForm"] label p, .st-key-dk_form label p {font-weight:600; color:#24324A}
+.dk-nhom {margin:.35rem 0 -.35rem; font-size:.78rem; font-weight:700; letter-spacing:.05em;
+  text-transform:uppercase; color:#0B3B8C}
+[data-testid="stFormSubmitButton"] button, .st-key-dk_gui button {min-height:50px; border-radius:12px !important;
   font-size:1.05rem; font-weight:700; border:0 !important;
   background: linear-gradient(135deg, #0B3B8C, #1E78E0) !important; color:#fff !important}
 .dk-xong {background:#fff; border-radius:18px; padding:28px 22px; text-align:center;
@@ -352,35 +355,60 @@ def trang_phhs(ma: str):
             if g.button("Đăng ký thêm cho học sinh khác", icon=":material/person_add:",
                         width="stretch"):
                 S.pop("dk_xong", None)
+                S["dk_v"] = S.get("dk_v", 0) + 1  # biểu mẫu trống cho em tiếp theo
                 st.rerun()
         _chan()
         return
     st.html('<p class="dk-loi-moi">Kính chào quý phụ huynh! Vui lòng điền thông tin bên dưới '
             '(mục có dấu <b>*</b> là bắt buộc) — nhà trường sẽ liên hệ hướng dẫn tham gia sự '
             'kiện.</p>')
-    with st.form("dk_form", border=False):
-        ho_ten = st.text_input("Họ và tên học sinh *", max_chars=80,
+    # Không dùng st.form: Phường/Xã và Trường phải đổi ngay khi chọn Tỉnh / Phường/Xã (giống form
+    # Thêm liên hệ trong app). Khóa ô kèm số lượt -> "Đăng ký thêm" mở biểu mẫu trống.
+    v = S.setdefault("dk_v", 0)
+    with st.container(key="dk_form"):
+        ho_ten = st.text_input("Họ và tên học sinh *", max_chars=80, key=f"dk_ten_{v}",
                                placeholder="Vd Nguyễn Minh An")
-        ten_ph = st.text_input("Họ và tên phụ huynh *", max_chars=80,
+        ten_ph = st.text_input("Họ và tên phụ huynh *", max_chars=80, key=f"dk_ph_{v}",
                                placeholder="Vd Nguyễn Văn Bình")
-        sdt = st.text_input("Số điện thoại *", max_chars=15, placeholder="0901 234 567")
-        khoi = st.selectbox("Khối lớp đang học *", SK.KHOI_TU_VAN, index=None,
+        sdt = st.text_input("Số điện thoại *", max_chars=15, key=f"dk_sdt_{v}",
+                            placeholder="0901 234 567")
+        khoi = st.selectbox("Khối lớp đang học *", SK.KHOI_TU_VAN, index=None, key=f"dk_khoi_{v}",
                             placeholder="Chọn khối", format_func=lambda k: f"Khối {k}")
-        truong = st.text_input("Trường đang theo học *", max_chars=120,
-                               placeholder="Vd THCS Tân Phú, Q. Tân Phú")
-        ten_fb = st.text_input("Tên Facebook", max_chars=80, placeholder="Không bắt buộc")
-        link_fb = st.text_input("Link Facebook", max_chars=300,
+        st.html('<p class="dk-nhom">Trường đang theo học</p>')
+        tinhs = SK.ds_tinh()
+        tinh = st.selectbox("Tỉnh/Thành phố *", tinhs, index=0, key=f"dk_tinh_{v}",
+                            help="Theo địa giới mới sau sáp nhập (34 tỉnh, thành phố).")
+        xa = st.selectbox("Phường/Xã", SK.ds_xa(tinh), index=None, key=f"dk_xa_{v}_{tinh}",
+                          placeholder="Chọn phường/xã (không rõ thì để trống)",
+                          help="Phường/Xã mới sau sáp nhập — chọn để danh sách trường ngắn lại.")
+        ds_tr = SK.ds_truong(tinh, xa)
+        truong = st.selectbox(
+            "Tên trường *", [*ds_tr, SK.TRUONG_KHAC], index=None, key=f"dk_truong_{v}_{tinh}_{xa}",
+            placeholder=(f"Chọn trường ({len(ds_tr)} trường" + (f" ở {xa})" if xa else
+                                                             f" ở {SK._tinh_ngan(tinh)})")),
+            help="Trường THCS, THPT, liên cấp trong danh mục của nhà trường. Không thấy trường: "
+                 "chọn dòng cuối “Trường khác”.")
+        truong_khac = ""
+        if truong == SK.TRUONG_KHAC:
+            truong_khac = st.text_input("Ghi tên trường *", max_chars=120, key=f"dk_tk_{v}",
+                                        placeholder="Vd Trường THCS …")
+        ten_fb = st.text_input("Tên Facebook", max_chars=80, key=f"dk_fb_{v}",
+                               placeholder="Không bắt buộc")
+        link_fb = st.text_input("Link Facebook", max_chars=300, key=f"dk_lk_{v}",
                                 placeholder="Không bắt buộc — vd https://facebook.com/ten.cua.ban")
         tham_gia = st.radio("Xác nhận đăng ký tham gia sự kiện *", ["Có", "Không"], index=None,
-                            horizontal=True)
+                            horizontal=True, key=f"dk_tg_{v}")
         with st.container(key="dk_hp"):  # ô bẫy: người thật không thấy, máy gửi tự động điền
             bay = st.text_input("Website", key="dk_web", label_visibility="collapsed")
         dong_y = st.checkbox("Tôi đồng ý nhận liên hệ hướng dẫn tham gia sự kiện từ Trường Tân "
-                             "Phú *")
-        gui = st.form_submit_button("Gửi đăng ký", icon=":material/send:", width="stretch")
+                             "Phú *", key=f"dk_dy_{v}")
+        gui = st.button("Gửi đăng ký", icon=":material/send:", width="stretch", type="primary",
+                        key="dk_gui")
     if gui:
         d = {"HoTenHS": ho_ten, "Khoi": khoi, "TenLienHe": ten_ph, "SDT": sdt, "DongY": dong_y,
-             "TruongCu": truong, "TenFB": ten_fb, "LinkFB": link_fb, "ThamGia": tham_gia}
+             "TruongChon": truong, **SK.truong_da_chon(tinh, xa, truong, truong_khac),
+             "TenFB": ten_fb,
+             "LinkFB": link_fb, "ThamGia": tham_gia}
         loi = SK.kiem_tra(d)
         if loi:
             st.error("\n".join(f"- {x}" for x in loi), icon=":material/error:")
