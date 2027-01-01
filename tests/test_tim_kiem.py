@@ -154,3 +154,29 @@ def test_hoan_tac_tu_choi_khi_da_doi_buoc_khac(kho):
     with pytest.raises(ValueError, match="Nộp hồ sơ"):
         sv.hoan_tac_buoc(k, ids[1], "Nhập học", "Nộp hồ sơ")  # nhập học không hoàn tác
     assert k.get_item("Data_TuyenSinh", ids[1])["TrangThai"] == "Nhập học"
+
+
+# ---------------------------------------------------------------- xếp lớp hàng loạt (Hồ sơ nhập học)
+def test_xep_lop_nhieu(kho, monkeypatch):
+    k, ids = kho
+    for i in ids:
+        sv.set_trang_thai(k, i, "Nhập học")
+    nh = [r["id"] for r in k.list_items(NHAP_HOC.name)]
+    sv.cap_nhat_nhap_hoc(k, nh[0], {"LopHoc": "10A1"})
+    hien = {r["id"]: r.get("LopHoc") for r in k.list_items(NHAP_HOC.name)}
+    assert sv.xep_lop_nhieu(k, nh, " 10A1 ", hien) == (3, 1)          # gộp khoảng trắng, bỏ qua em đã ở lớp
+    assert {r.get("LopHoc") for r in k.list_items(NHAP_HOC.name)} == {"10A1"}
+    with pytest.raises(ValueError, match="Chưa chọn lớp"):
+        sv.xep_lop_nhieu(k, nh, "  ")
+    goc, dem = sv.cap_nhat_nhap_hoc, {"n": 0}
+
+    def hong(storage, i, data):
+        dem["n"] += 1
+        if dem["n"] == 2:
+            raise ConnectionError("mất mạng")
+        return goc(storage, i, data)
+
+    monkeypatch.setattr(sv, "cap_nhat_nhap_hoc", hong)
+    with pytest.raises(sv.LoiGiuaChung) as e:
+        sv.xep_lop_nhieu(k, nh, "10A2")
+    assert (e.value.xong, e.value.tong) == (1, 4)

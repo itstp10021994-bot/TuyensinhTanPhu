@@ -8,6 +8,14 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.25.0", "01/01/2027", "Xếp lớp nhanh và xếp lớp hàng loạt", [
+        "Hồ sơ nhập học — chế độ Bảng: tick chọn nhiều em → Xếp lớp → chọn hoặc gõ lớp mới → xếp "
+        "cả nhóm một lần (trước đây từng em, 4 lần bấm mỗi em). Báo trước em đã ở lớp đó (bỏ qua) "
+        "và khi chọn học sinh nhiều khối.",
+        "Thẻ chưa xếp lớp có nút \"Xếp lớp\" mở thẳng hộp chọn lớp, không cần menu ⋯.",
+        "Mất kết nối giữa chừng: báo đã xếp x/y em, bấm lại chỉ xếp nốt các em còn lại. Gợi ý lớp "
+        "theo khối không còn lẫn khối 1 với lớp 10, 11.",
+    ]),
     ("2.24.0", "01/01/2027", "Chuyển bước ngay trên thẻ, có Hoàn tác", [
         "Thẻ học sinh ở bước Tư vấn có nút \"Nộp hồ sơ\": một lần bấm là chuyển (trước đây phải mở "
         "menu ⋯); thanh nổi ở đáy màn hình cho Hoàn tác — trả lại bước và người nhận hồ sơ cũ.",

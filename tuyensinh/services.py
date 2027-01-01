@@ -497,6 +497,26 @@ def cap_nhat_nhap_hoc(storage: Storage, item_id: str, data: dict) -> dict:
     return rec
 
 
+def xep_lop_nhieu(storage: Storage, ids: list, lop: str,
+                  lop_hien_tai: dict | None = None) -> tuple[int, int]:
+    """Xếp nhiều hồ sơ nhập học vào cùng một lớp — mỗi em qua cap_nhat_nhap_hoc như khi xếp lẻ.
+    Bỏ qua em đã ở đúng lớp đó. Trả về (số em đã xếp, số em bỏ qua); lỗi giữa chừng ->
+    LoiGiuaChung (bấm lại chỉ xếp nốt các em còn lại)."""
+    lop = " ".join(str(lop or "").split())
+    if not lop:
+        raise ValueError("Chưa chọn lớp.")
+    hien_tai = lop_hien_tai or {}
+    can = [i for i in ids if str(hien_tai.get(i) or "").strip() != lop]
+    xong = 0
+    for i in can:
+        try:
+            cap_nhat_nhap_hoc(storage, i, {"LopHoc": lop})
+        except Exception as e:  # mất kết nối / flow giới hạn tốc độ giữa chừng
+            raise LoiGiuaChung(xong, len(can), e) from e
+        xong += 1
+    return xong, len(ids) - len(can)
+
+
 # ------------------------------------------------------------------ đồng bộ chế độ nội / bán trú
 def dam_bao_cot(storage: Storage, ld: ListDef, key: str) -> bool:
     """Cột `key` có trên list SharePoint chưa — chưa thì tự thêm (các cột thiếu của list).

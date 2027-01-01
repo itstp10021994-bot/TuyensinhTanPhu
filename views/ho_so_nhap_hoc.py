@@ -10,6 +10,7 @@ from dataclasses import replace
 from datetime import date, timedelta
 
 from html import escape
+import re
 
 import pandas as pd
 import streamlit as st
@@ -510,6 +511,10 @@ def card(r: dict, selected: bool):
             f'{escape(r["NoiTruBanTru"] or "—")} · {lop}<br>'
             + (ui.pill(tt, TT_HEX.get(tt, "#6B7280")) + " &nbsp;" if tt else "")
             + f'<span class="k">{escape(r["DienThoaiSLL"] or "—")}{gt}{xe}</span></p>')
+        if not r["LopHoc"] and tt not in ("Rút hồ sơ", "Không học tiếp") and st.button(
+                "Xếp lớp", key=f"nhanh_lop_{rid}", icon=":material/school:",
+                help="Chọn lớp cho em — không cần mở menu ⋯"):
+            xep_lop_dialog(r)
         with menu:
             # lưới 2 cột dạng ô: gọn, không phải cuộn (thao tác thường dùng trước, rút / xóa sau)
             khoi = int(r["Khoi"]) if str(r["Khoi"]).isdigit() else 0
@@ -603,9 +608,17 @@ def bang(view: pd.DataFrame):
             options=list(TINH_TRANG_HS), color=[TT_HEX.get(t, "#8E8E93") for t in TINH_TRANG_HS]),
         "Hoàn thiện": st.column_config.ProgressColumn(format="%d%%", min_value=0, max_value=100,
                                                       help="Mức đủ thông tin theo VEMIS")})
+    loi = S.pop("nh_bang_loi", None)
+    if loi:  # lần xếp trước dừng giữa chừng: giữ thông báo sau khi tải lại
+        xong, tong, lop_loi, e = loi
+        st.warning(f"Đã xếp **{xong}/{tong}** em vào lớp **{lop_loi}** thì bị lỗi kết nối. Bấm xếp "
+                   "lần nữa (chọn lại nếu cần) — em đã ở lớp đó sẽ được bỏ qua.",
+                   icon=":material/sync_problem:")
+        ui.error_state(e, compact=True)
     thanh = st.container(horizontal=True, vertical_alignment="center", gap="small")
     if not chon:
-        thanh.caption(f"{len(hien)} hồ sơ · tick ô đầu dòng để chọn; bấm tiêu đề cột để sắp xếp.")
+        thanh.caption(f"{len(hien)} hồ sơ · tick ô đầu dòng để chọn (xếp lớp, xuất VEMIS cả nhóm); "
+                      "bấm tiêu đề cột để sắp xếp.")
         return
     thanh.markdown(f"**Đã chọn {len(chon)}**")
     if len(chon) == 1:
@@ -615,6 +628,46 @@ def bang(view: pd.DataFrame):
     thanh.download_button(f"Xuất VEMIS ({len(chon)})", lambda: export_vemis.to_bytes(xuat),
                           file_name=f"VEMIS_chon_{nam_hoc}.xlsx", mime=ui.XLSX,
                           icon=":material/download:", on_click="ignore", key="nh_bang_vemis")
+    with thanh.popover("Xếp lớp", icon=":material/school:"):
+        chon_df = view[view["id"].isin(chon)]
+        khois = {str(k) for k in chon_df["Khoi"] if str(k)}
+        lops = sorted({x for x in ui.df(NHAP_HOC, nam_hoc)["LopHoc"] if x})
+        # "10A1" thuộc khối 10; khối 1 không gợi ý nhầm lớp 10A1 / 11B2
+        goi_y = [x for x in lops if any(re.match(rf"{re.escape(k)}(?!\d)", x) for k in khois)] \
+            or lops
+        lop = st.selectbox("Lớp", goi_y, index=None, accept_new_options=True, key="nh_bang_lop",
+                           placeholder="Chọn hoặc gõ tên lớp (vd 10A1)")
+        if len(khois) > 1:
+            st.caption(f"Đang chọn học sinh của {len(khois)} khối ({', '.join(sorted(khois))}) — "
+                       "kiểm tra lại trước khi xếp chung một lớp.")
+        da_o = int((chon_df["LopHoc"].str.strip() == (lop or "").strip()).sum()) if lop else 0
+        if da_o:
+            st.caption(f"{da_o} em đã ở lớp {lop} — sẽ bỏ qua.")
+        if st.button(f"Xếp {len(chon) - da_o} em vào lớp {lop or '…'}", type="primary",
+                     key="nh_bang_lop_go", disabled=not lop or da_o == len(chon), width="stretch"):
+            _xep_lop_nhieu(view, chon, lop)
+
+
+def _xep_lop_nhieu(view: pd.DataFrame, ids: list, lop: str):
+    """Xếp lớp hàng loạt: bỏ qua em đã ở lớp đó; lỗi giữa chừng báo rõ đã xếp bao nhiêu em."""
+    hien_tai = dict(zip(view["id"], view["LopHoc"]))
+    try:
+        with st.spinner(f"Đang xếp {len(ids)} em vào lớp {lop}…"):
+            xong, bo_qua = services.xep_lop_nhieu(storage, ids, lop, hien_tai)
+    except services.LoiGiuaChung as e:
+        ui.invalidate()  # một phần đã ghi: tải lại để danh sách đúng với SharePoint
+        ui.ghi_nhat_ky(f"Xếp {e.xong}/{e.tong} em vào lớp {lop} (dừng vì lỗi)")
+        S["nh_bang_loi"] = (e.xong, e.tong, lop, e.loi)
+        st.rerun()
+    except ValueError as e:
+        st.error(str(e), icon=":material/error:")
+        return
+    ui.invalidate()
+    ui.ghi_nhat_ky(f"Xếp {xong} em vào lớp {lop}" + (f" (bỏ qua {bo_qua} em đã ở lớp này)"
+                                                     if bo_qua else ""))
+    st.toast(f"Đã xếp {xong} em vào lớp {lop}" + (f" · {bo_qua} em đã ở lớp này" if bo_qua else ""),
+             icon=":material/check_circle:")
+    st.rerun()
 
 
 def load_record(item_id: str) -> tuple[dict | None, pd.DataFrame]:
