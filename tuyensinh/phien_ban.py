@@ -8,6 +8,12 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.21.1", "01/01/2027", "Rà soát khả năng tiếp cận theo bộ quy tắc UI/UX", [
+        "Không còn chữ nhỏ hơn 12px (nhãn trạng thái, tên nhóm menu, chân thanh bên, số liệu "
+        "báo cáo, thanh bản quyền trên điện thoại).",
+        "Điện thoại: nút, ô nhập, tên học sinh trên thẻ và nút ⋯ có vùng chạm ≥ 44px; chữ trong ô "
+        "nhập 16px để iPhone không tự phóng to khi gõ; ô chọn năm học không còn bị cắt chữ.",
+    ]),
     ("2.21.0", "01/01/2027", "Làm mới giao diện theo nhận diện trường", [
         "Màu: thống nhất theo nhận diện Trường Tân Phú — navy #0B3B8C và một màu xanh tương tác "
         "#1856C9 (thay xanh Apple); nền, chữ, viền chuyển sang tông slate lạnh; chữ phụ đậm hơn "
