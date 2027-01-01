@@ -8,6 +8,14 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.23.0", "01/01/2027", "Tìm không dấu, bắt trùng chắc hơn, chuyển bước hàng loạt an toàn", [
+        "Tìm kiếm (Data tuyển sinh, Hồ sơ nhập học): gõ không dấu vẫn ra (\"nguyen van an\" → "
+        "Nguyễn Văn An), nhiều chữ không cần đúng thứ tự; gõ có dấu vẫn tìm chính xác như cũ.",
+        "Thêm liên hệ: cảnh báo trùng (cùng năm học, SĐT, họ tên) bắt được cả tên thừa khoảng "
+        "trắng hoặc dán từ Zalo / Excel; khác dấu (An / Ân) vẫn là hai em khác nhau.",
+        "Chuyển bước hàng loạt: báo trước số em đã ở bước đó và bỏ qua (đỡ gọi SharePoint); mất kết "
+        "nối giữa chừng thì báo rõ đã chuyển x/y em, bấm lại chỉ chuyển nốt các em còn lại.",
+    ]),
     ("2.22.1", "01/01/2027", "Màu chữ nổi bật theo từng tông", [
         "Nhãn trạng thái (Tư vấn, Nộp hồ sơ, Nhập học, Rút hồ sơ, tình trạng hồ sơ nhập học) tự pha "
         "màu theo tông: đậm hơn trên nền sáng, sáng hơn trên nền gương tối — cùng sắc, luôn ≥ 4.5:1.",

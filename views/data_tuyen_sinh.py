@@ -346,7 +346,7 @@ def filters(step: str):
     top = st.container(horizontal=True, vertical_alignment="center", gap="small", key="ts_loc")
     q = top.text_input("Tìm kiếm", key="ts_q", icon=":material/search:", width="stretch",
                        label_visibility="collapsed",
-                       placeholder="Tìm theo tên học sinh, SĐT, tên người liên hệ")
+                       placeholder="Tìm tên học sinh, SĐT, người liên hệ (không dấu cũng được)")
     n_loc = sum(S[k] != "Tất cả" for k in FILTER_KEYS[1:])
     with top.popover("Bộ lọc" + (f" · {n_loc}" if n_loc else ""), icon=":material/tune:",
                      type="primary" if n_loc else "secondary"):
@@ -377,10 +377,9 @@ def filters(step: str):
     if su_kien != "Tất cả":
         view = view[view["SuKien"] == su_kien]
     if q.strip():
-        ql = q.strip().lower()
         phone = services.phone_query(q)
-        mask = (view["HoTenHS"].str.lower().str.contains(ql, regex=False)
-                | view["TenLienHe"].str.lower().str.contains(ql, regex=False))
+        # có dấu hay không dấu đều tìm được; nhiều chữ không cần đúng thứ tự
+        mask = services.khop_tim(view["HoTenHS"], q) | services.khop_tim(view["TenLienHe"], q)
         if phone:
             mask |= view["SDT"].str.contains(phone, regex=False)
         view = view[mask]
@@ -391,10 +390,26 @@ def filters(step: str):
             (step, q, khoi, che_do, nguon, su_kien))
 
 
-def _chuyen_nhieu(ids: list, buoc: str) -> int:
-    for i in ids:
-        services.set_trang_thai(storage, i, buoc, nguoi=ui.current_user())
-    return len(ids)
+def _chuyen_nhieu(view: pd.DataFrame, ids: list, buoc: str):
+    """Chuyển bước hàng loạt: bỏ qua em đã ở bước đó; lỗi giữa chừng báo rõ đã xong bao nhiêu."""
+    hien_tai = dict(zip(view["id"], view["TrangThai"]))
+    try:
+        with st.spinner(f"Đang chuyển {len(ids)} em sang {buoc}…"):
+            xong, bo_qua = services.chuyen_buoc_nhieu(storage, ids, buoc, ui.current_user(),
+                                                      hien_tai)
+    except services.LoiGiuaChung as e:
+        ui.invalidate()  # một phần đã ghi: tải lại để danh sách đúng với SharePoint
+        ui.ghi_nhat_ky(f"Chuyển {e.xong}/{e.tong} em sang {buoc} (dừng vì lỗi)")
+        S["ts_bang_loi"] = (e.xong, e.tong, buoc, e.loi)
+        S.ts_v += 1
+        st.rerun()
+    ui.invalidate()
+    ui.ghi_nhat_ky(f"Chuyển {xong} em sang {buoc}" + (f" (bỏ qua {bo_qua} em đã ở bước này)"
+                                                        if bo_qua else ""))
+    st.toast(f"Đã chuyển {xong} em sang {buoc}" + (f" · {bo_qua} em đã ở bước này" if bo_qua
+                                                     else ""), icon=":material/check_circle:")
+    S.ts_v += 1
+    st.rerun()
 
 
 def bang(view: pd.DataFrame):
@@ -408,6 +423,13 @@ def bang(view: pd.DataFrame):
         "Học sinh": st.column_config.TextColumn(width="medium", pinned=True),
         "Khối": st.column_config.TextColumn(width="small"), "Bước": ui.status_column(),
         "Ngày liên hệ": st.column_config.DateColumn(**ui.DATE_COL)})
+    loi = S.pop("ts_bang_loi", None)
+    if loi:  # lần chuyển trước dừng giữa chừng: giữ thông báo sau khi tải lại
+        xong, tong, buoc_loi, e = loi
+        st.warning(f"Đã chuyển **{xong}/{tong}** em sang **{buoc_loi}** thì bị lỗi kết nối. Bấm chuyển lần "
+                   f"nữa (chọn lại nếu cần) — em đã chuyển sẽ được bỏ qua.",
+                   icon=":material/sync_problem:")
+        ui.error_state(e, compact=True)
     thanh = st.container(horizontal=True, vertical_alignment="center", gap="small")
     if not chon:
         thanh.caption(f"{len(hien)} liên hệ · tick ô đầu dòng để chọn; bấm tiêu đề cột để sắp xếp.")
@@ -423,11 +445,12 @@ def bang(view: pd.DataFrame):
     with thanh.popover("Chuyển bước", icon=":material/swap_horiz:"):
         buoc = st.selectbox("Chuyển sang", ["Tư vấn", "Nộp hồ sơ", "Nhập học"], key="ts_bang_buoc",
                             help="Rút hồ sơ cần lý do — làm từng em trong hồ sơ.")
-        if st.button(f"Chuyển {len(chon)} em sang {buoc}", type="primary", key="ts_bang_go"):
-            if ui.mutate(_chuyen_nhieu, chon, buoc,
-                         success=f"Đã chuyển {len(chon)} em sang {buoc}") is not None:
-                S.ts_v += 1
-                st.rerun()
+        da_o = int((view[view["id"].isin(chon)]["TrangThai"].replace("", "Tư vấn") == buoc).sum())
+        if da_o:
+            st.caption(f"{da_o} em đã ở bước {buoc} — sẽ bỏ qua.")
+        if st.button(f"Chuyển {len(chon) - da_o} em sang {buoc}", type="primary", key="ts_bang_go",
+                     disabled=da_o == len(chon)):
+            _chuyen_nhieu(view, chon, buoc)
 
 
 @ui.dialog("Lưu trữ rút hồ sơ", width="large")

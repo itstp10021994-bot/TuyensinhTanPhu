@@ -40,6 +40,33 @@ def _chuan_ten(s) -> str:
     return " ".join(unicodedata.normalize("NFC", str(s or "")).lower().split())
 
 
+@lru_cache(maxsize=1 << 16)
+def bo_dau(s) -> str:
+    """Bỏ dấu tiếng Việt để tìm kiếm ("Nguyễn Đức" -> "nguyen duc"); chữ thường, gộp khoảng trắng.
+    Chỉ dùng cho TÌM KIẾM — không dùng để so trùng (Lê Thiên An ≠ Lê Thiên Ân)."""
+    import unicodedata
+    t = unicodedata.normalize("NFD", _chuan_ten(s))
+    return "".join(c for c in t if unicodedata.category(c) != "Mn").replace("đ", "d")
+
+
+def co_dau(q: str) -> bool:
+    """Từ khóa có gõ dấu tiếng Việt không."""
+    return bo_dau(q) != _chuan_ten(q)
+
+
+def khop_tim(cot: pd.Series, q: str) -> pd.Series:
+    """Ô tìm nhanh: chuỗi chứa đúng từ khóa (giữ dấu), HOẶC — khi gõ không dấu — mọi chữ của từ
+    khóa đều có trong tên không dấu, không cần đúng thứ tự ("van an" ra "Nguyễn Văn An")."""
+    qn = _chuan_ten(q)
+    ten = cot.fillna("").astype(str).map(_chuan_ten)
+    mask = ten.str.contains(qn, regex=False)
+    if not co_dau(q):
+        chu = bo_dau(q).split()
+        khong_dau = ten.map(bo_dau)
+        mask |= khong_dau.map(lambda t: all(c in t for c in chu))
+    return mask
+
+
 def tim_ho_so(df: pd.DataFrame, q: str, cot_ten: tuple, cot_ma: tuple = (),
               cot_sdt: tuple = ()) -> tuple[pd.DataFrame, bool]:
     """Tìm chính xác: gõ đủ họ tên (≥ 2 chữ) -> đúng họ tên đó ("lê thiên an" không ra
@@ -65,10 +92,22 @@ def tim_ho_so(df: pd.DataFrame, q: str, cot_ten: tuple, cot_ma: tuple = (),
             mask |= df[c].map(_chuan_ten) == qn
     if mask.any():
         return df[mask], True
+    if not co_dau(q):  # gõ không dấu: so đúng họ tên / đúng chữ sau khi bỏ dấu -> vẫn là "chính xác"
+        qk = bo_dau(q)
+        for c in cot_ten:
+            if c in df:
+                ten = df[c].map(bo_dau)
+                mask |= (ten == qk) if nhieu_chu else ten.map(lambda t: qk in t.split())
+        if mask.any():
+            return df[mask], True
     gan = pd.Series(False, index=df.index)
     for c in (*cot_ten, *cot_ma):
         if c in df:
             gan |= df[c].map(_chuan_ten).str.contains(qn, regex=False)
+    if not gan.any() and not co_dau(q):
+        for c in cot_ten:
+            if c in df:
+                gan |= khop_tim(df[c], q)
     return df[gan], False
 
 
@@ -156,13 +195,13 @@ def find_duplicates(source, data: dict, exclude_id: str | None = None) -> list[d
 
     `source`: Storage hoặc danh sách bản ghi đã tải sẵn (tránh đọc lại cả list)."""
     phone = normalize_phone(data.get("SDT"))
-    name = str(data.get("HoTenHS", "")).strip().lower()
+    name = _chuan_ten(data.get("HoTenHS"))  # NFC + gộp khoảng trắng: tên dán từ Zalo/Excel vẫn bắt trùng
     items = source.list_items(TUYEN_SINH.name) if hasattr(source, "list_items") else source
     return [
         it for it in items
         if it.get("NamHoc") == data.get("NamHoc") and it["id"] != exclude_id
         and normalize_phone(it.get("SDT")) == phone
-        and str(it.get("HoTenHS", "")).strip().lower() == name
+        and _chuan_ten(it.get("HoTenHS")) == name
     ]
 
 
@@ -220,6 +259,35 @@ def set_trang_thai(storage: Storage, item_id: str, trang_thai: str,
         _luu_tru_an_toan(storage, ts={**rec, "TrangThai": buoc_cu},
                          nh=nh, ly_do=ly_do or "", nguoi=nguoi)
     return rec
+
+
+class LoiGiuaChung(Exception):
+    """Thao tác hàng loạt dừng giữa chừng: `xong` em đã ghi xong trước khi gặp lỗi `loi`."""
+
+    def __init__(self, xong: int, tong: int, loi: Exception):
+        super().__init__(f"Đã xử lý {xong}/{tong} trước khi lỗi: {loi}")
+        self.xong, self.tong, self.loi = xong, tong, loi
+
+
+def chuyen_buoc_nhieu(storage: Storage, ids: list, buoc: str, nguoi: str = "",
+                      buoc_hien_tai: dict | None = None) -> tuple[int, int]:
+    """Chuyển nhiều em sang cùng một bước (không dùng cho Rút hồ sơ — cần lý do từng em).
+
+    Bỏ qua em đã ở đúng bước đó (kết quả như nhau, đỡ gọi SharePoint; bấm lại sau khi lỗi chỉ
+    chuyển nốt các em còn lại). Trả về (số em đã chuyển, số em bỏ qua); lỗi giữa chừng ->
+    LoiGiuaChung cho biết đã xong bao nhiêu em."""
+    if buoc == "Rút hồ sơ":
+        raise ValueError("Rút hồ sơ cần lý do — làm từng em trong hồ sơ.")
+    hien_tai = buoc_hien_tai or {}
+    can = [i for i in ids if (hien_tai.get(i) or "Tư vấn") != buoc]
+    xong = 0
+    for i in can:
+        try:
+            set_trang_thai(storage, i, buoc, nguoi=nguoi)
+        except Exception as e:  # mất kết nối / flow giới hạn tốc độ giữa chừng
+            raise LoiGiuaChung(xong, len(can), e) from e
+        xong += 1
+    return xong, len(ids) - len(can)
 
 
 def nhap_hoc_of(storage: Storage, tuyen_sinh_id: str) -> dict | None:
