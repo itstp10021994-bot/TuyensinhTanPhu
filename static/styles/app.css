@@ -36,7 +36,10 @@
 [class*="st-key-cards_"] [class*="st-key-rut_"] button {color: var(--danger);}
 .tp-card {font-size: .86rem; line-height: 1.55; margin: 0;}
 .tp-pill {display: inline-block; padding: 0 8px; border-radius: 999px; font-size: .8rem;
-  font-weight: 600; line-height: 1.6;}
+  font-weight: 600; line-height: 1.6;
+  color: var(--c); background: rgba(128,128,128,.12);
+  color: color-mix(in srgb, var(--c) 72%, #000);
+  background: color-mix(in srgb, var(--c) 13%, transparent);}
 [class*="st-key-ch_"] [data-testid="stPopover"] button {min-height: 28px; padding: 0 6px;}
 div[data-baseweb="popover"] hr {margin: .3rem 0 !important;}
 div[data-baseweb="popover"] [data-testid="stElementContainer"]:has(hr) {margin: 0 !important;}

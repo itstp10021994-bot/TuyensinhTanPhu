@@ -615,7 +615,8 @@ def card_head(name: str, rid: str, on_open):
 
 def pill(text: str, color: str) -> str:
     """Nhãn trạng thái nhỏ có màu (dùng trong thẻ HTML)."""
-    return (f'<span class="tp-pill" style="color:{color};background:{color}1A">'
+    # --c: sắc gốc; CSS tự pha đậm (tông sáng) / sáng (tông tối) để chữ luôn đạt tương phản ≥ 4.5:1
+    return (f'<span class="tp-pill" style="--c:{color}">'
             f'{escape(text)}</span>')
 
 

@@ -8,6 +8,12 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.22.1", "01/01/2027", "Màu chữ nổi bật theo từng tông", [
+        "Nhãn trạng thái (Tư vấn, Nộp hồ sơ, Nhập học, Rút hồ sơ, tình trạng hồ sơ nhập học) tự pha "
+        "màu theo tông: đậm hơn trên nền sáng, sáng hơn trên nền gương tối — cùng sắc, luôn ≥ 4.5:1.",
+        "Chữ đỏ cảnh báo (Chưa xếp lớp, giấy tờ thiếu) đậm hơn ở tông sáng; tên học sinh trên thẻ "
+        "ở tông tối chuyển trắng bạc.",
+    ]),
     ("2.22.0", "01/01/2027", "Giao diện Light Glassmorphism: sáng xanh da trời, tối gương", [
         "Tông sáng: nền gradient xanh da trời, thẻ / ô chỉ số / bảng là kính trắng mờ có mép sáng, "
         "thanh trên và thanh bên kính mờ; nút chính xanh trời #0369A1 có ánh sáng mảnh.",

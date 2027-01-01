@@ -33,8 +33,10 @@ header[data-testid="stHeader"] {border-bottom-color: var(--glass-edge);}
 [data-testid="stButtonGroup"] button[aria-checked="true"] {color: var(--primary) !important;
   border-color: rgba(169,196,230,.55) !important; background: rgba(169,196,230,.12) !important;}
 [data-testid="stButtonGroup"] button[aria-checked="true"] * {color: var(--primary) !important;}
-/* nhãn trạng thái (màu viết cho nền sáng): làm sáng lên để đọc rõ trên nền tối */
-.tp-pill {filter: brightness(1.75) saturate(1.1);}
+/* nhãn trạng thái: pha sáng cùng sắc để đọc rõ trên nền gương tối */
+.tp-pill {color: color-mix(in srgb, var(--c) 58%, #fff);
+  background: color-mix(in srgb, var(--c) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent);}
 
 /* ===== 2.22.0 — hiệu ứng GƯƠNG ===== */
 /* thẻ, ô chỉ số, bảng chính, ô bản in: mặt gương đen + viền crôm (viền gradient bằng background-clip) */
@@ -81,3 +83,7 @@ div[role="dialog"] {border: 1px solid transparent !important;
 /* thẻ đang chọn trong danh sách: viền trái bạc sáng */
 [class*="st-key-cards_"] [class*="st-key-card_sel"] {box-shadow: inset 3px 0 0 #E6EBF2,
   inset 0 1px 0 rgba(255,255,255,.22), 0 18px 36px -22px rgba(0,0,0,.9) !important;}
+/* tên học sinh trên thẻ: trắng bạc sáng (nổi trên mặt gương), rê chuột sáng hẳn */
+[class*="st-key-cards_"] [class*="st-key-name_"] button, [class*="st-key-cards_"] [class*="st-key-name_"] button p {
+  color: #DCE8F8 !important;}
+[class*="st-key-cards_"] [class*="st-key-name_"] button:hover p {color: #FFFFFF !important;}
