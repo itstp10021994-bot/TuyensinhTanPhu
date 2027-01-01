@@ -1,41 +1,34 @@
-/* Design tokens — giao diện tối "gương": graphite bóng, viền bạc, ánh phản chiếu phía trên.
-   Cùng tên biến với tokens.css. */
+/* Design tokens — giao diện tối "Neon glass" (2.28.0): nền đen xanh, kính tối viền mảnh,
+   điểm nhấn chuyển màu xanh ngọc -> tím, quầng sáng nhẹ. Cùng tên biến với tokens.css. */
 :root {
   --brand: #0B3B8C; --brand-2: #072A66;
-  --primary: #A9C4E6; --primary-hover: #C9DBF2; --primary-light: rgba(169,196,230,.14);
-  --bg: #0C0E13; --surface: #161A22; --surface-2: #1C212B;
-  --app-bg: radial-gradient(1000px 520px at 15% -12%, rgba(196,212,235,.14) 0%, rgba(196,212,235,0) 60%),
-            radial-gradient(800px 480px at 100% 0%, rgba(150,170,200,.08) 0%, rgba(150,170,200,0) 55%),
-            linear-gradient(165deg, #171B24 0%, #0C0E13 48%, #12161D 100%);
-  /* kính gương: tối mờ + vệt sáng phản chiếu mảnh ở mép trên */
-  --glass-bg: linear-gradient(180deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.03) 38%,
-              rgba(255,255,255,.02) 100%), rgba(18, 21, 28, .78);
+  /* điểm nhấn: xanh ngọc (chữ / viền) + dải xanh ngọc -> tím (nút chính, số liệu nổi bật) */
+  --primary: #67E8F9; --primary-hover: #A5F3FC; --primary-light: rgba(34,211,238,.12);
+  --accent: #22D3EE; --accent-2: #8B5CF6;
+  --grad: linear-gradient(90deg, #22D3EE 0%, #6F8BF7 55%, #8B5CF6 100%);
+  --grad-text: linear-gradient(90deg, #5EEAD4 0%, #67E8F9 35%, #A5B4FC 75%, #C4B5FD 100%);
+  --on-grad: #06131C;  /* chữ trên dải màu: xanh đen đậm, ≥ 4.5:1 ở cả hai đầu dải */
+  --bg: #0A0F14; --surface: #111820; --surface-2: #151D26;
+  --app-bg: radial-gradient(760px 460px at 78% 18%, rgba(34,211,238,.10) 0%, rgba(34,211,238,0) 62%),
+            radial-gradient(680px 420px at 96% 70%, rgba(139,92,246,.09) 0%, rgba(139,92,246,0) 60%),
+            radial-gradient(900px 520px at 10% -10%, rgba(56,189,248,.06) 0%, rgba(56,189,248,0) 60%),
+            linear-gradient(180deg, #0B1118 0%, #090E13 100%);
+  /* kính tối: rất trong, viền trắng 9%, vệt sáng mảnh mép trên */
+  --glass-bg: linear-gradient(180deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,.025) 100%),
+              rgba(13, 19, 26, .72);
   --glass-bg-2: rgba(255,255,255,.04);
-  --glass-bar: rgba(14, 17, 23, .7);
-  --glass-edge: rgba(220, 230, 245, .13); --glass-edge-hover: rgba(220, 230, 245, .26);
-  --glass-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 12px 30px -14px rgba(0,0,0,.7);
-  --blur: saturate(140%) blur(18px);
-  --text: #ECEFF4; --text-2: #B3BCC9; --text-3: #959FAE;
-  --border: #2A303B; --border-strong: #3B4350; --divider: #1E232C;
-  --success: #4ADE80; --warning: #FBBF24; --danger: #F87171; --info: #A9C4E6;
+  --glass-bar: rgba(9, 14, 19, .72);
+  --glass-edge: rgba(255, 255, 255, .09); --glass-edge-hover: rgba(34, 211, 238, .38);
+  --glass-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 16px 36px -20px rgba(0,0,0,.85);
+  --glow: 0 0 0 1px rgba(34,211,238,.32), 0 0 28px -6px rgba(34,211,238,.35);
+  --blur: saturate(150%) blur(18px);
+  --text: #F1F5F9; --text-2: #A8B4C4; --text-3: #8795A8;
+  --border: #1F2A36; --border-strong: #2C3A48; --divider: #17202A;
+  --success: #4ADE80; --warning: #FBBF24; --danger: #F87171; --info: #67E8F9;
   --success-bg: rgba(74,222,128,.12); --warning-bg: rgba(251,191,36,.12);
-  --danger-bg: rgba(248,113,113,.12); --info-bg: rgba(169,196,230,.12);
+  --danger-bg: rgba(248,113,113,.12); --info-bg: rgba(34,211,238,.12);
   --shadow-1: 0 1px 2px rgba(0,0,0,.4);
-  --shadow-2: 0 30px 70px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(220,230,245,.12),
-              inset 0 1px 0 rgba(255,255,255,.08);
-  --focus: 0 0 0 3px rgba(169,196,230,.45);
-}
-/* gương: nền đen bóng có dải sáng chéo; viền crôm; vệt phản chiếu chéo trên mặt thẻ */
-:root {
-  --app-bg: linear-gradient(118deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 34%,
-              rgba(214,226,242,.15) 41%, rgba(255,255,255,.06) 45%, rgba(255,255,255,0) 52%),
-            radial-gradient(900px 480px at 12% -14%, rgba(205,218,238,.16) 0%, rgba(205,218,238,0) 62%),
-            linear-gradient(170deg, #1B2029 0%, #090B0F 46%, #10141A 100%);
-  --mirror-face: linear-gradient(135deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 22%,
-                   rgba(255,255,255,0) 46%, rgba(255,255,255,0) 72%, rgba(255,255,255,.06) 100%),
-                 linear-gradient(180deg, #1A1F28 0%, #0E1117 100%);
-  --chrome-edge: linear-gradient(135deg, #F2F5FA 0%, #8993A3 18%, #2A303A 42%, #4B5464 62%,
-                   #D5DCE6 82%, #6C7585 100%);
-  --chrome-text: linear-gradient(180deg, #FFFFFF 0%, #E6EBF2 42%, #A7B2C1 58%, #EEF2F7 100%);
-  --mirror-reflect: linear-gradient(to bottom, rgba(0,0,0,0) 78%, rgba(255,255,255,.32) 100%);
+  --shadow-2: 0 30px 70px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.08),
+              0 0 60px -20px rgba(34,211,238,.25);
+  --focus: 0 0 0 3px rgba(34,211,238,.45);
 }

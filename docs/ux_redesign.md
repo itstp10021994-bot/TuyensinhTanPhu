@@ -26,8 +26,8 @@
 ## Token (2.22.0 — nguồn: `static/styles/tokens.css`, `tokens_dark.css`, `ui.TOKENS`, `.streamlit/config.toml`)
 
 Định hướng: **Modern Enterprise + Apple Minimalist + Light Glassmorphism**. Tông sáng: xanh da trời sang
-trọng — nền gradient trời cố định, bề mặt kính trắng mờ. Tông tối: **gương** — graphite bóng, viền bạc,
-vệt phản chiếu ở mép trên, chân trang kim loại. Thanh chân trang tông sáng giữ navy của trường.
+trọng — nền gradient trời cố định, bề mặt kính trắng mờ. Tông tối (từ 2.28.0): **Neon glass** — nền đen xanh có quầng xanh ngọc / tím, kính tối viền
+mảnh, nút chính dải xanh ngọc → tím (chữ xanh đen đậm), số liệu lớn chữ chuyển màu. Thanh chân trang tông sáng giữ navy của trường.
 
 | Vai trò | Sáng | Tối |
 |---|---|---|

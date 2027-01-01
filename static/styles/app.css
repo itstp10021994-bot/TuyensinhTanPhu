@@ -429,3 +429,14 @@ div[role="dialog"] {border: 1px solid var(--glass-edge);}
   {color: #C9D6E3 !important;}
 .st-key-ts_hoan_tac_bar [data-testid="stMarkdownContainer"] p {margin: 0;}
 @media (max-width: 640px) { .stApp [class*="st-key-cards_"] [class*="st-key-nhanh_"] button {min-height: 44px;} }
+
+/* ===== 2.28.0 — nút chính dải xanh ngọc -> tím (cùng nhận diện với tông tối "Neon glass") =====
+   Tông sáng dùng dải đậm (xanh ngọc 700 -> tím 700) để chữ trắng vẫn ≥ 4.5:1. */
+.stApp [data-testid="stBaseButton-primary"] {border: 0 !important;
+  background: linear-gradient(90deg, #0E7490 0%, #3F51B5 55%, #6D28D9 100%) !important;
+  box-shadow: 0 8px 22px -10px rgba(14,116,144,.55), 0 4px 16px -8px rgba(109,40,217,.45) !important;}
+.stApp [data-testid="stBaseButton-primary"]:hover {filter: brightness(1.08);}
+/* nhãn phím tắt trong nút chính (vd "Alt + N"): ô nhỏ rõ ràng, không mờ */
+.stApp [data-testid="stBaseButton-primary"] kbd {opacity: 1 !important; color: inherit !important;
+  background: rgba(255,255,255,.2) !important; border: 0 !important; border-radius: 4px;
+  padding: 0 .3rem; font-size: .72rem; font-weight: 600;}

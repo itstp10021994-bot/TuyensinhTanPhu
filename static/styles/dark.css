@@ -1,98 +1,97 @@
-/* Giao diện tối "gương": chỉ nạp khi theme tối (bổ sung cho app.css). Màu lấy từ tokens_dark.css. */
-header[data-testid="stHeader"] {border-bottom-color: var(--glass-edge);}
-.tp-seg-ds {color: var(--text-2);} .tp-seg-i b {color: var(--text);}
-.tq-todo {border-bottom-color: var(--divider);}
-.tq-todo .n {background: rgba(217,89,38,.22); color: #ffb08f;}
-.bi-o b {color: var(--text);} .bi-o .do {background: rgba(169,196,230,.16);}
-.bi-o .do i {background: var(--primary);}
-.stApp [data-testid="stBaseButton-secondary"] {background: var(--glass-bg);
-  border-color: var(--glass-edge);}
-.stApp [data-testid="stBaseButton-secondary"]:hover {background: rgba(255,255,255,.08);
-  border-color: var(--glass-edge-hover);}
-.stApp [data-testid="stSidebarNav"] a:hover {background: rgba(255,255,255,.05);}
-[data-testid="stTabs"] [role="tab"] {color: var(--text-2);}
-[data-testid="stTabs"] [role="tab"]:hover {background: rgba(255,255,255,.06); color: var(--text);}
-[data-testid="stTabs"] [role="tab"][aria-selected="true"] {color: #FFFFFF;
-  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px var(--glass-edge);}
-.stApp ::-webkit-scrollbar-thumb {background: rgba(220,230,245,.2);}
-.bc-trong {border-color: var(--border-strong);}
-/* nút chính: mặt kim loại xanh bạc, vệt sáng phản chiếu */
-.stApp [data-testid="stBaseButton-primary"] {
-  background-image: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 55%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 20px -10px rgba(0,0,0,.8);}
-.stApp [data-testid="stBaseButton-primary"]:hover {box-shadow: inset 0 1px 0 rgba(255,255,255,.34),
-  0 10px 24px -10px rgba(0,0,0,.85);}
-.stApp [data-testid="stDataFrame"] {box-shadow: 0 0 0 1px var(--glass-edge);}
-/* chân trang: thanh kim loại graphite bóng như gương */
-.tp-chan {background: linear-gradient(180deg, #4A5261 0%, #2A303B 22%, #171B22 62%, #0E1116 100%);
-  border-top-color: rgba(230, 238, 250, .28);
-  box-shadow: 0 -8px 22px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .32),
-    inset 0 -3px 0 rgba(0, 0, 0, .4), inset 0 10px 14px -10px rgba(255, 255, 255, .22);}
-/* nút phân đoạn / pills đang chọn: chữ bạc sáng (màu chính của theme tối quá đậm để làm chữ) */
-[data-testid="stButtonGroup"] button[aria-checked="true"] {color: var(--primary) !important;
-  border-color: rgba(169,196,230,.55) !important; background: rgba(169,196,230,.12) !important;}
-[data-testid="stButtonGroup"] button[aria-checked="true"] * {color: var(--primary) !important;}
-/* nhãn trạng thái: pha sáng cùng sắc để đọc rõ trên nền gương tối */
-.tp-pill {color: color-mix(in srgb, var(--c) 58%, #fff);
-  background: color-mix(in srgb, var(--c) 22%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent);}
+/* Giao diện tối "Neon glass" (2.28.0): chỉ nạp khi theme tối (bổ sung cho app.css).
+   Màu lấy từ tokens_dark.css. Nền đen xanh + quầng xanh ngọc / tím, kính tối viền mảnh,
+   nút chính dải xanh ngọc -> tím, số liệu lớn chữ chuyển màu. */
 
-/* ===== 2.22.0 — hiệu ứng GƯƠNG ===== */
-/* thẻ, ô chỉ số, bảng chính, ô bản in: mặt gương đen + viền crôm (viền gradient bằng background-clip) */
+/* ---- khung: thanh trên, thanh bên ---- */
+header[data-testid="stHeader"] {background: var(--glass-bar) !important;
+  border-bottom: 1px solid rgba(255,255,255,.06) !important;}
+section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div:first-child {
+  background: rgba(10, 15, 20, .78) !important;}
+section[data-testid="stSidebar"] {border-right: 1px solid rgba(255,255,255,.06);}
+.stApp [data-testid="stSidebarNav"] a:hover {background: rgba(255,255,255,.05);}
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(34,211,238,.16), rgba(139,92,246,.10)) !important;
+  box-shadow: inset 2px 0 0 var(--accent);}
+[data-testid="stSidebarNav"] a[aria-current="page"] span {color: #E6FBFF !important;}
+[data-testid="stSidebarNav"] a[aria-current="page"] [data-testid="stIconMaterial"] {color: var(--accent) !important;}
+
+/* ---- thẻ, ô chỉ số, bảng chính: kính tối; rê chuột viền xanh ngọc phát sáng ---- */
 [class*="st-key-tp_card_"], [data-testid="stMetric"], .bi-o, [class*="st-key-the_noi"],
 [class*="st-key-sk_o_"], [class*="st-key-cards_"] [class*="st-key-card_"] {
-  border: 1px solid transparent !important;
-  background: var(--mirror-face) padding-box, var(--chrome-edge) border-box !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 18px 36px -22px rgba(0,0,0,.9) !important;}
+  background: var(--glass-bg) !important; border: 1px solid var(--glass-edge) !important;
+  box-shadow: var(--glass-shadow) !important;}
 [class*="st-key-tp_card_"]:hover, [data-testid="stMetric"]:hover,
-[class*="st-key-cards_"] [class*="st-key-card_"]:hover {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 1px rgba(230,238,250,.18),
-    0 22px 40px -22px rgba(0,0,0,.95) !important;}
-/* bóng soi ngược như đặt trên mặt gương (Chrome, Edge, Safari; trình duyệt khác bỏ qua) */
-[data-testid="stMetric"], .bi-o {-webkit-box-reflect: below 3px var(--mirror-reflect);}
-/* chữ bạc kim loại cho số liệu lớn và tiêu đề trang */
-[data-testid="stMetricValue"], [data-testid="stMetricValue"] div, .bi-o b, .tp-title {
-  background: var(--chrome-text); -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: #E6EBF2;}
-/* nút chính: mặt gương bạc, chữ tối (tương phản > 10:1) */
-.stApp [data-testid="stBaseButton-primary"] {color: #0B0F14 !important; border: 1px solid #E8EDF4 !important;
-  background: linear-gradient(180deg, #FAFBFD 0%, #D9DFE8 46%, #AEB8C6 52%, #E3E8EF 100%) !important;
-  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0,0,0,.25), 0 10px 24px -12px rgba(0,0,0,.9) !important;}
-.stApp [data-testid="stBaseButton-primary"] * {color: #0B0F14 !important;}
-.stApp [data-testid="stBaseButton-primary"]:hover {
-  background: linear-gradient(180deg, #FFFFFF 0%, #E6EBF1 46%, #BCC5D2 52%, #EEF2F6 100%) !important;}
-/* thanh bên và thanh trên: tấm gương dọc có vệt sáng */
-section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div:first-child {
-  background: linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 30%,
-    rgba(255,255,255,0) 60%), rgba(12,14,19,.82) !important;}
-section[data-testid="stSidebar"] {border-right: 1px solid rgba(220,230,245,.22);
-  box-shadow: inset -1px 0 0 rgba(255,255,255,.06);}
-header[data-testid="stHeader"] {background: linear-gradient(180deg, rgba(255,255,255,.07),
-  rgba(255,255,255,0)), rgba(10,12,16,.7) !important; border-bottom-color: rgba(220,230,245,.18);}
-[data-testid="stSidebarNav"] a[aria-current="page"] {
-  background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.05)) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1px rgba(220,230,245,.18);}
-[data-testid="stSidebarNav"] a[aria-current="page"] span {color: #FFFFFF !important;}
-/* hộp thoại: tấm gương lớn */
-div[role="dialog"] {border: 1px solid transparent !important;
-  background: var(--mirror-face) padding-box, var(--chrome-edge) border-box !important;}
-@media (prefers-reduced-transparency: reduce) {
-  [data-testid="stMetric"], .bi-o {-webkit-box-reflect: unset;}
-}
-/* thẻ đang chọn trong danh sách: viền trái bạc sáng */
-[class*="st-key-cards_"] [class*="st-key-card_sel"] {box-shadow: inset 3px 0 0 #E6EBF2,
-  inset 0 1px 0 rgba(255,255,255,.22), 0 18px 36px -22px rgba(0,0,0,.9) !important;}
-/* tên học sinh trên thẻ: trắng bạc sáng (nổi trên mặt gương), rê chuột sáng hẳn */
+[class*="st-key-cards_"] [class*="st-key-card_"]:hover, [class*="st-key-sk_o_"]:hover {
+  border-color: var(--glass-edge-hover) !important; box-shadow: var(--glow) !important;}
+[class*="st-key-cards_"] [class*="st-key-card_sel"] {border-color: rgba(34,211,238,.45) !important;
+  box-shadow: inset 3px 0 0 var(--accent), var(--glow) !important;}
+/* số liệu lớn: chữ chuyển màu xanh ngọc -> tím (như "Crypto" trong mẫu) */
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] div, .bi-o b, .tp-dang-hoc b {
+  background: var(--grad-text); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--primary);}
+.bi-o .do {background: rgba(255,255,255,.08);} .bi-o .do i {background: var(--grad);}
+.tp-seg-ds {color: var(--text-2);} .tp-seg-i b {color: var(--text);}
+.tq-todo {border-bottom-color: var(--divider);}
+.tq-todo .n {background: rgba(251,146,60,.16); color: #FDBA74;}
+.bc-trong {border-color: var(--border-strong);}
+
+/* ---- nút ---- */
+.stApp [data-testid="stBaseButton-primary"] {background: var(--grad) !important; border: 0 !important;
+  color: var(--on-grad) !important; font-weight: 600;
+  box-shadow: 0 8px 24px -10px rgba(34,211,238,.55), 0 4px 18px -8px rgba(139,92,246,.5) !important;}
+.stApp [data-testid="stBaseButton-primary"] * {color: var(--on-grad) !important;}
+.stApp [data-testid="stBaseButton-primary"]:hover {filter: brightness(1.08) saturate(1.05);
+  box-shadow: 0 10px 30px -8px rgba(34,211,238,.7), 0 6px 22px -8px rgba(139,92,246,.6) !important;}
+.stApp [data-testid="stBaseButton-secondary"] {background: rgba(255,255,255,.03) !important;
+  border-color: rgba(255,255,255,.12) !important;}
+.stApp [data-testid="stBaseButton-secondary"]:hover {background: rgba(255,255,255,.07) !important;
+  border-color: rgba(34,211,238,.45) !important;}
+[class*="st-key-cards_"] [class*="st-key-nhanh_"] button {color: var(--primary) !important;
+  border-color: rgba(34,211,238,.35) !important;}
+
+/* ---- tab, nút phân đoạn: đang chọn viền + chữ xanh ngọc ---- */
+[data-testid="stTabs"] [role="tablist"] {background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.07);}
+[data-testid="stTabs"] [role="tab"] {color: var(--text-2);}
+[data-testid="stTabs"] [role="tab"]:hover {background: rgba(255,255,255,.06); color: var(--text);}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {color: var(--primary);
+  background: rgba(34,211,238,.10); box-shadow: 0 0 0 1px rgba(34,211,238,.4);}
+[data-testid="stButtonGroup"] button[aria-checked="true"] {color: var(--primary) !important;
+  border-color: rgba(34,211,238,.55) !important; background: rgba(34,211,238,.10) !important;}
+[data-testid="stButtonGroup"] button[aria-checked="true"] * {color: var(--primary) !important;}
+
+/* ---- ô nhập, bảng, hộp thoại ---- */
+.stApp [data-baseweb="input"], .stApp [data-baseweb="select"] > div, .stApp [data-baseweb="textarea"] {
+  background-color: rgba(255,255,255,.03) !important;}
+.stApp [data-baseweb="input"]:focus-within, .stApp [data-baseweb="textarea"]:focus-within {
+  border-color: rgba(34,211,238,.6) !important;}
+.stApp [data-testid="stDataFrame"] {box-shadow: 0 0 0 1px var(--glass-edge);}
+div[role="dialog"] {background: #0F161E !important; border: 1px solid rgba(255,255,255,.09) !important;}
+.stApp ::-webkit-scrollbar-thumb {background: rgba(255,255,255,.16);}
+
+/* nhãn trạng thái: pha sáng cùng sắc, viền mảnh (như nhãn "Secure" trong mẫu) */
+.tp-pill {color: color-mix(in srgb, var(--c) 52%, #fff);
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent);}
+
+/* tên học sinh trên thẻ: trắng xanh nhạt, rê chuột chuyển xanh ngọc */
 [class*="st-key-cards_"] [class*="st-key-name_"] button, [class*="st-key-cards_"] [class*="st-key-name_"] button p {
-  color: #DCE8F8 !important;}
-[class*="st-key-cards_"] [class*="st-key-name_"] button:hover p {color: #FFFFFF !important;}
-/* thanh Hoàn tác (tông tối): mặt gương bạc, chữ tối */
-.st-key-ts_hoan_tac_bar {background: linear-gradient(180deg, #F4F7FB, #CBD3DE) !important;
-  box-shadow: inset 0 1px 0 #fff, 0 14px 34px -8px rgba(0,0,0,.8) !important;}
-.st-key-ts_hoan_tac_bar p, .st-key-ts_hoan_tac_bar [data-testid="stIconMaterial"] {color: #0B0F14 !important;}
-.st-key-ts_hoan_tac_bar [data-testid="stBaseButton-secondary"] {background: #0B0F14 !important;
-  border-color: #0B0F14 !important;}
-.st-key-ts_hoan_tac_bar [data-testid="stBaseButton-secondary"] * {color: #FFFFFF !important;}
+  color: #E2F4FF !important;}
+[class*="st-key-cards_"] [class*="st-key-name_"] button:hover p {color: var(--primary) !important;}
+
+/* chân trang: kính tối, vạch sáng dải màu ở mép trên */
+.tp-chan {background: rgba(9, 14, 19, .92); border-top: 0; color: var(--text-2); text-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(34,211,238,.35), 0 -10px 30px -10px rgba(34,211,238,.18);}
+.tp-chan b {background: var(--grad); color: var(--on-grad); box-shadow: none;}
+
+/* thanh Hoàn tác: kính tối viền xanh ngọc, nút dải màu */
+.st-key-ts_hoan_tac_bar {background: rgba(15, 22, 30, .95) !important;
+  border: 1px solid rgba(34,211,238,.35); box-shadow: var(--glow), 0 14px 34px -8px rgba(0,0,0,.8) !important;}
+.st-key-ts_hoan_tac_bar p {color: var(--text) !important;}
+.st-key-ts_hoan_tac_bar [data-testid="stIconMaterial"] {color: var(--success) !important;}
+.st-key-ts_hoan_tac_bar [data-testid="stBaseButton-secondary"] {background: var(--grad) !important;
+  border: 0 !important;}
+.st-key-ts_hoan_tac_bar [data-testid="stBaseButton-secondary"] *,
+.st-key-ts_hoan_tac_bar [data-testid="stBaseButton-secondary"] [data-testid="stIconMaterial"] {color: var(--on-grad) !important;}
 .st-key-ts_hoan_tac_bar [data-testid="stBaseButton-tertiary"], .st-key-ts_hoan_tac_bar [data-testid="stBaseButton-tertiary"] *
-  {color: #3A4350 !important;}
+  {color: var(--text-2) !important;}
+.stApp [data-testid="stBaseButton-primary"] kbd {background: rgba(6,19,28,.14) !important;}

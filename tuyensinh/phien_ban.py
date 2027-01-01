@@ -8,6 +8,14 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.28.0", "01/01/2027", "Giao diện tối \"Neon glass\": xanh ngọc – tím", [
+        "Tông tối mới theo mẫu: nền đen xanh có quầng sáng xanh ngọc / tím, thẻ kính tối viền mảnh "
+        "(rê chuột viền xanh ngọc phát sáng), số liệu lớn chữ chuyển màu xanh ngọc -> tím.",
+        "Nút chính dải màu xanh ngọc -> tím ở cả hai tông (tối: chữ xanh đen đậm 4.7–9:1; sáng: "
+        "dải đậm, chữ trắng 5.7–7.2:1). Thay cho tông \"gương\" của 2.22.",
+        "Menu bên đang chọn có vạch xanh ngọc; tab / nút phân đoạn đang chọn viền xanh ngọc; chân "
+        "trang kính tối có vạch sáng; thanh Hoàn tác và nhãn phím tắt theo cùng tông.",
+    ]),
     ("2.27.0", "01/01/2027", "Nhắc hạn bổ sung, Ctrl+K tìm nhanh, bắt trùng hồ sơ nhập học", [
         "Tổng quan — Cần xử lý: thêm \"Quá hạn bổ sung giấy tờ\" và \"Sắp đến hạn bổ sung (3 ngày "
         "tới)\"; bấm là mở Hồ sơ nhập học đã lọc sẵn đúng các em đó.",
