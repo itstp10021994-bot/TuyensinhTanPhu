@@ -1,0 +1,5 @@
+# Chỉ dùng để kiểm thử (CI / máy nhà phát triển), không cài trên Streamlit Cloud
+-r requirements.txt
+pytest~=9.1.1
+ruff~=0.16.9
+shapely~=2.2.0   # script scripts/build_truong_hoc_osm.py (và bài test của nó)

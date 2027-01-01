@@ -36,11 +36,11 @@ section[data-testid="stSidebar"] {border-right: 1px solid rgba(255,255,255,.06);
 .bc-trong {border-color: var(--border-strong);}
 
 /* ---- nút ---- */
-.stApp [data-testid="stBaseButton-primary"] {background: var(--grad) !important; border: 0 !important;
+.stApp:not(:has(.dk-hero)) [data-testid="stBaseButton-primary"] {background: var(--grad) !important; border: 0 !important;
   color: var(--on-grad) !important; font-weight: 600;
   box-shadow: 0 8px 24px -10px rgba(34,211,238,.55), 0 4px 18px -8px rgba(139,92,246,.5) !important;}
-.stApp [data-testid="stBaseButton-primary"] * {color: var(--on-grad) !important;}
-.stApp [data-testid="stBaseButton-primary"]:hover {filter: brightness(1.08) saturate(1.05);
+.stApp:not(:has(.dk-hero)) [data-testid="stBaseButton-primary"] * {color: var(--on-grad) !important;}
+.stApp:not(:has(.dk-hero)) [data-testid="stBaseButton-primary"]:hover {filter: brightness(1.08) saturate(1.05);
   box-shadow: 0 10px 30px -8px rgba(34,211,238,.7), 0 6px 22px -8px rgba(139,92,246,.6) !important;}
 .stApp [data-testid="stBaseButton-secondary"] {background: rgba(255,255,255,.03) !important;
   border-color: rgba(255,255,255,.12) !important;}
@@ -94,4 +94,4 @@ div[role="dialog"] {background: #0F161E !important; border: 1px solid rgba(255,2
 .st-key-ts_hoan_tac_bar [data-testid="stBaseButton-secondary"] [data-testid="stIconMaterial"] {color: var(--on-grad) !important;}
 .st-key-ts_hoan_tac_bar [data-testid="stBaseButton-tertiary"], .st-key-ts_hoan_tac_bar [data-testid="stBaseButton-tertiary"] *
   {color: var(--text-2) !important;}
-.stApp [data-testid="stBaseButton-primary"] kbd {background: rgba(6,19,28,.14) !important;}
+.stApp:not(:has(.dk-hero)) [data-testid="stBaseButton-primary"] kbd {background: rgba(6,19,28,.14) !important;}

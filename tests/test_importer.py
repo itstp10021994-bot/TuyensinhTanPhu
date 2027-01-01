@@ -192,8 +192,8 @@ def test_doi_chieu_hien_huu_va_xoa(tmp_path):
     nam = "2026-2027"
     mk = lambda **d: st.create_item(NHAP_HOC.name, dict(d, NamHoc=nam))  # noqa: E731
     a = mk(HoTen="Nguyễn An", NgaySinh="2015-01-02", MaVEMIS="0226000001")
-    b = mk(HoTen="Trần Bình", NgaySinh="2014-03-04")
-    c = mk(HoTen="Lê Chi", NgaySinh="2013-05-06")          # file ghi sai ngày sinh: khớp theo tên
+    mk(HoTen="Trần Bình", NgaySinh="2014-03-04")
+    mk(HoTen="Lê Chi", NgaySinh="2013-05-06")          # file ghi sai ngày sinh: khớp theo tên
     d = mk(HoTen="Võ Dũng", NgaySinh="2012-07-08")         # không có trong file
     st.create_item(NHAP_HOC.name, {"HoTen": "Võ Dũng", "NamHoc": "2025-2026"})  # năm khác: bỏ qua
     p = st.create_item(NOI_TRU_PHONG.name, {"NamHoc": nam, "TenPhong": "P1",

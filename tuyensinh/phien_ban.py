@@ -8,6 +8,18 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.30.0", "01/01/2027", "Chắc chắn hơn: khóa phiên bản, kiểm thử tự động, bảo vệ biểu mẫu GVCN", [
+        "Biểu mẫu Email GVCN: đường dẫn RIÊNG từng lớp (chỉ mở đúng lớp mình, kèm QR và danh sách "
+        "tải về); đường dẫn chung phải nhập mã PIN 6 số gửi riêng, sai nhiều lần thì tạm khóa.",
+        "Khóa phiên bản thư viện (Streamlit 1.68.x…) để bản cập nhật tự động không làm vỡ giao diện; "
+        "GitHub tự chạy toàn bộ kiểm thử mỗi lần đẩy code.",
+        "Nút trên thẻ ghi rõ hành động: \"Chuyển sang Nộp hồ sơ\", \"Chuyển sang Nhập học\"; nút Lưu "
+        "trong hộp thoại ghi rõ lưu gì (lớp, đăng ký xe, nhóm môn).",
+        "Biểu đồ theo bảng màu mới (tối: xanh ngọc – tím); biểu đồ không có số liệu hiện \"Chưa có "
+        "số liệu\" thay vì khung trống / đường phẳng. Emoji thay bằng biểu tượng cùng bộ với app.",
+        "Bên trong: tách tìm kiếm và thao tác hàng loạt khỏi services.py, thành phần JavaScript khỏi "
+        "ui.py; lỗi bị bỏ qua nay được ghi nhật ký máy chủ để dễ tra.",
+    ]),
     ("2.29.0", "01/01/2027", "Bố cục mới: menu theo hành trình, Việc cần làm lên đầu", [
         "Menu xếp theo hành trình của học sinh: Tổng quan · Tuyển sinh (Data tuyển sinh, Sự kiện) "
         "· Học sinh (Hồ sơ nhập học, Email phụ huynh, Nội trú) · Phân tích (Báo cáo, Xu hướng) · "

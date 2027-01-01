@@ -8,6 +8,9 @@ from pathlib import Path
 import streamlit as st
 
 from tuyensinh import config, ui
+import logging as _logging
+
+log = _logging.getLogger(__name__)
 
 ROOT = Path(__file__).parent
 st.set_page_config(page_title="Tuyển sinh · Tân Phú", page_icon=str(ROOT / "static/icon.svg"),
@@ -97,6 +100,7 @@ def _dung_lai():
         trang = urlparse(st.context.url or "").path.rstrip("/").rsplit("/", 1)[-1]
         S.setdefault("_trang_dich", (trang, st.query_params.to_dict()))
     except Exception:
+        log.debug("Không nhớ được trang đích", exc_info=True)
         pass
     st.navigation(list(P.values()), position="hidden")
     st.stop()

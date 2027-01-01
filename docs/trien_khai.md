@@ -86,6 +86,16 @@ nên có thể quay lại từng phần:
       (dashboard + Trình chiếu), Cài đặt mở bình thường.
 - [ ] Lưu thử một hồ sơ → Cài đặt → Nhật ký hoạt động có dòng mới.
 - [ ] Tài khoản không phải Quản trị không thấy nút **Xóa liên hệ**.
-- [ ] `pytest` chạy đủ (163 bài) trước khi đẩy mã mới.
+- [ ] `pytest` chạy đủ (167 bài) trước khi đẩy mã mới.
 - [ ] Thêm một mục mới lên đầu `tuyensinh/phien_ban.py` (số phiên bản lớn hơn bản trước); phiên bản
   ở chân trang và tab Cài đặt → Lịch sử phiên bản tự lấy theo mục này.
+
+
+## Phiên bản thư viện & kiểm thử tự động (2.30.0)
+
+- `requirements.txt` khóa phiên bản (`~=`: chỉ nhận bản vá). Giao diện bám cấu trúc bên trong của
+  Streamlit, nên **không nâng Streamlit tùy tiện**: đổi số trong `requirements.txt`, chạy
+  `pip install -r requirements-dev.txt && python -m pytest -q`, xem thử giao diện sáng / tối rồi mới đẩy.
+- `requirements-dev.txt`: thêm pytest, ruff, shapely (chỉ cho kiểm thử / script), không cài trên Cloud.
+- GitHub Actions **Kiểm thử** (`.github/workflows/kiem-thu.yml`) tự chạy lint + toàn bộ pytest mỗi
+  lần đẩy code / mở pull request. Đỏ = không đưa lên bản chạy thật.

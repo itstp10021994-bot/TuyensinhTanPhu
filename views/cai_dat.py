@@ -9,6 +9,9 @@ from tuyensinh import noi_tru as NT
 from tuyensinh.schema import (ALL_LISTS, NHAP_DUOC, NHAT_KY, GIAY_TO, NHAP_HOC, NOI_TRU_DANH_GIA,
                               NOI_TRU_PHONG, QUYEN_MAC_DINH, TAI_KHOAN, TRANG, TUYEN_SINH, VAI_TRO)
 from tuyensinh.ui_noi_tru import nhap_phan_phong
+import logging as _logging
+
+log = _logging.getLogger(__name__)
 
 S = st.session_state
 ui.page_header("Cài đặt & đồng bộ", "Tài khoản · nhập / xuất dữ liệu · danh mục · nhật ký · "
@@ -342,6 +345,7 @@ def render_nhap(up):
     try:
         sheets = pd.ExcelFile(up).sheet_names if up.name.lower().endswith(".xlsx") else []
     except Exception:
+        log.warning("Không đọc được danh sách sheet của file tải lên", exc_info=True)
         sheets = []
     c1, c2, c3 = st.columns(3)
     guess = importer.guess_list(sheets)
@@ -510,6 +514,7 @@ with tab_dl:
                 try:
                     frames[ld.name[:31]] = ui.df(ld)
                 except Exception:
+                    log.warning("Bỏ qua list khi sao lưu", exc_info=True)
                     continue
             return ui.excel_bytes(frames)
         st.download_button("Tải bản sao lưu (Excel)", _sao_luu, icon=":material/backup:",

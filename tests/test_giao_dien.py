@@ -245,3 +245,60 @@ def test_menu_theo_hanh_trinh(app_env):
     nhom = re.search(r"_NHOM = \[(.*?)\]\n", src, re.S).group(1)
     assert [n for n in re.findall(r'\("([^"]*)"', nhom)] == ["", "Tuyển sinh", "Học sinh",
                                                               "Phân tích", "Hệ thống"]
+
+
+# ================================================================== 2.30.0 — biểu mẫu GVCN
+def _ma_gvcn(lop=None):
+    import os
+
+    from tuyensinh import cap_nhat_email as CE
+    return CE.tao_ma(NAM, date.today() + timedelta(days=10), os.environ["COOKIE_SECRET"], lop)
+
+
+def _them_lop(app_env, lop="10A1"):
+    import os
+
+    k = LocalStorage(Path(os.environ["LOCAL_DB"]))
+    nh = sv.nhap_hoc_of(k, app_env["binh"]["id"])
+    k.update_item(NHAP_HOC.name, nh["id"], {"LopHoc": lop})
+
+
+def test_gvcn_duong_dan_rieng_vao_thang_lop(app_env):
+    import streamlit as st
+
+    _them_lop(app_env)
+    st.cache_data.clear()
+    st.cache_resource.clear()  # bản đệm danh sách của app (ui.records) nằm ở cache_resource
+    at = _app()
+    at.query_params["em"] = _ma_gvcn("10A1")
+    at.run()
+    assert not _loi(at), _loi(at)
+    html = " ".join(h.proto.body for h in at.get("html"))
+    assert "lớp <b>10A1</b>" in html and not at.selectbox          # không có ô chọn lớp
+    assert not [t for t in at.text_input if "PIN" in t.label]       # không hỏi PIN
+
+
+def test_gvcn_duong_dan_chung_phai_nhap_pin(app_env):
+    import os
+
+    import streamlit as st
+
+    from tuyensinh import cap_nhat_email as CE
+    _them_lop(app_env)
+    st.cache_data.clear()
+    st.cache_resource.clear()  # bản đệm danh sách của app (ui.records) nằm ở cache_resource
+    ma = _ma_gvcn()
+    at = _app()
+    at.query_params["em"] = ma
+    at.run()
+    assert not _loi(at), _loi(at)
+    assert not at.selectbox                                          # chưa nhập PIN: chưa thấy lớp
+    pin = [t for t in at.text_input if "PIN" in t.label][0]
+    pin.input("000000" if CE.ma_pin(ma, os.environ["COOKIE_SECRET"]) != "000000" else "111111")
+    at.button[0].click().run()
+    assert at.error and not at.selectbox                             # sai PIN
+    pin = [t for t in at.text_input if "PIN" in t.label][0]
+    pin.input(CE.ma_pin(ma, os.environ["COOKIE_SECRET"]))
+    at.button[0].click().run()
+    assert not _loi(at), _loi(at)
+    assert at.selectbox and "10A1" in at.selectbox[0].options        # đúng PIN: chọn lớp

@@ -14,6 +14,9 @@ from .schema import (ALL_LISTS, NHAP_DUOC, BOOL, CHOICE, DATE, GIAY_TO, NHAP_HOC
                      NOI_TRU_PHONG, NOTE, NUMBER, TAI_KHOAN, TUYEN_SINH, VAI_TRO, Field, ListDef)
 from .storage.base import Storage
 from .storage.convert import ColumnMap
+import logging as _logging
+
+log = _logging.getLogger(__name__)
 
 
 # ------------------------------------------------------------------ thiết lập list
@@ -35,6 +38,7 @@ def check_lists(storage: Storage) -> list[dict]:
                     try:
                         row["lists_on_site"] = storage.list_titles()
                     except Exception:
+                        log.debug("Không liệt kê được list trên site", exc_info=True)
                         pass
         except Exception as e:  # lỗi kết nối
             row["loi"] = str(e)
@@ -221,6 +225,7 @@ def _lua_chon(f) -> list[str]:
     try:
         return [str(x) for x in danh_muc.options_for(f)]
     except Exception:
+        log.warning("Không đọc được danh mục lựa chọn", exc_info=True)
         return []
 
 

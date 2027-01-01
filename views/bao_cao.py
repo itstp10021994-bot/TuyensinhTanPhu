@@ -11,6 +11,9 @@ import streamlit as st
 from tuyensinh import bieu_do as BD
 from tuyensinh import dia_ban, reports, ui
 from tuyensinh.schema import CAP_NHAT_EMAIL, KHOI, NHAP_HOC, TUYEN_SINH
+import logging as _logging
+
+log = _logging.getLogger(__name__)
 
 S = st.session_state
 nam_hoc = ui.nam_hoc()
@@ -349,6 +352,7 @@ def _all_reports() -> bytes:
         try:
             items += reports.export_items(r, r.fn(ctx))
         except Exception:
+            log.warning("Bỏ qua một báo cáo khi tải tất cả", exc_info=True)
             continue
     return reports.excel(items, SCHOOL, nam_hoc)
 

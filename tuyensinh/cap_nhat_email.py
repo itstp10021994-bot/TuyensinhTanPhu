@@ -40,23 +40,67 @@ def _ky(phan: str, bi_mat: str) -> str:
                 .digest()[:9])
 
 
-def tao_ma(nam_hoc: str, han: date, bi_mat: str) -> str:
-    phan = _b64(f"{nam_hoc}|{han:%y%m%d}".encode())
+def tao_ma(nam_hoc: str, han: date, bi_mat: str, lop: str | None = None) -> str:
+    """Mã ký cho đường dẫn GVCN. Có `lop` -> đường dẫn RIÊNG của lớp đó (chỉ mở được đúng lớp,
+    không xem được danh sách lớp khác). Không có `lop` -> đường dẫn chung, phải nhập mã PIN."""
+    noi_dung = f"{nam_hoc}|{han:%y%m%d}" + (f"|{lop.strip()}" if lop and lop.strip() else "")
+    phan = _b64(noi_dung.encode())
     return f"{phan}.{_ky(phan, bi_mat)}"
 
 
 def doc_ma(ma: str, bi_mat: str, hom_nay: date | None = None) -> tuple[dict | None, str]:
+    """-> ({"nam_hoc", "han", "lop" (None nếu là đường dẫn chung)}, "") hoặc (None, lý do)."""
     try:
         phan, ky = str(ma or "").strip().split(".", 1)
         if not hmac.compare_digest(ky, _ky(phan, bi_mat)):
-            raise ValueError
-        nam, h = base64.urlsafe_b64decode(phan + "=" * (-len(phan) % 4)).decode().split("|")
+            raise ValueError("sai chữ ký")
+        nam, h, *lop = base64.urlsafe_b64decode(phan + "=" * (-len(phan) % 4)).decode() \
+            .split("|", 2)
         han = date(2000 + int(h[:2]), int(h[2:4]), int(h[4:6]))
-    except Exception:  # noqa: BLE001
+    except (ValueError, UnicodeDecodeError, IndexError, TypeError):  # mã hỏng / bị sửa
         return None, "Đường dẫn cập nhật không hợp lệ."
     if (hom_nay or date.today()) > han:
         return None, "Đợt cập nhật email đã kết thúc."
-    return {"nam_hoc": nam, "han": han}, ""
+    return {"nam_hoc": nam, "han": han, "lop": (lop[0] if lop else None)}, ""
+
+
+def ma_pin(ma: str, bi_mat: str) -> str:
+    """Mã PIN 6 số của một đường dẫn CHUNG (không lưu ở đâu: tính lại từ khóa bí mật). Nhân viên
+    gửi PIN riêng cho GVCN (vd Zalo), không gửi kèm đường dẫn."""
+    phan = str(ma or "").strip().split(".", 1)[0]
+    so = int.from_bytes(hmac.new(f"email-pin:{bi_mat}".encode(), phan.encode(),
+                                 hashlib.sha256).digest()[:8], "big")
+    return f"{so % 1_000_000:06d}"
+
+
+def dung_pin(ma: str, bi_mat: str, pin: str) -> bool:
+    return hmac.compare_digest(ma_pin(ma, bi_mat), "".join(str(pin or "").split()))
+
+
+class GioiHanPin:
+    """Chống dò PIN: mỗi đường dẫn tối đa `toi_da` lần sai trong `cua_so` giây (dùng chung mọi
+    phiên trên máy chủ)."""
+
+    def __init__(self, toi_da: int = 10, cua_so: float = 900):
+        import threading
+
+        self.toi_da, self.cua_so, self._sai, self._khoa = toi_da, cua_so, {}, threading.Lock()
+
+    def _con(self, k: str, bay_gio: float) -> list[float]:
+        return [t for t in self._sai.get(k, []) if bay_gio - t < self.cua_so]
+
+    def bi_khoa(self, k: str, bay_gio: float | None = None) -> bool:
+        import time
+
+        with self._khoa:
+            return len(self._con(k, bay_gio or time.monotonic())) >= self.toi_da
+
+    def ghi_sai(self, k: str, bay_gio: float | None = None) -> None:
+        import time
+
+        t = bay_gio or time.monotonic()
+        with self._khoa:
+            self._sai[k] = self._con(k, t) + [t]
 
 
 def dang_hoc(nh_items: list[dict], nam_hoc: str) -> list[dict]:

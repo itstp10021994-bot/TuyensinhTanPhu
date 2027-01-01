@@ -104,7 +104,7 @@ ul {{ margin: 4px 0 0 0; padding-left: 22px; font-size: 15px; }} li {{ margin: 2
   .page {{ box-shadow: none; margin: 0; width: 210mm; height: 297mm; min-height: 0;
            padding: 14mm 16mm 10mm; overflow: hidden; }} }}
 </style></head><body>
-<div class="bar"><button onclick="window.print()">🖨 In bảng ký nhận</button></div>
+<div class="bar"><button onclick="window.print()">In bảng ký nhận</button></div>
 <div class="page">
  <div class="head">{logo or f'<div class="truong">{escape(t["ten"])}</div>'}</div>
  <h1>BẢNG KÝ NHẬN HỒ SƠ HỌC SINH</h1>

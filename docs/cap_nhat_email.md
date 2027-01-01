@@ -36,6 +36,14 @@ toàn bộ và sheet "Khác email cũ" để kiểm tra lại; Báo cáo → C�
 
 ## An toàn
 
-Đường dẫn có chữ ký (khóa `COOKIE_SECRET`), quá hạn thì tự đóng. **Ai có đường dẫn đều xem được
-họ tên và ngày sinh học sinh của mọi lớp** (không còn mã lớp) — chỉ gửi đường dẫn trong nhóm giáo
-viên, đặt hạn ngắn, hết đợt thì để đường dẫn hết hạn. Nhật ký giữ email cũ để khôi phục.
+Đường dẫn có chữ ký (khóa `COOKIE_SECRET`), quá hạn thì tự đóng. Từ **2.30.0** có hai loại:
+
+- **Riêng từng lớp (khuyên dùng):** tên lớp nằm trong mã đã ký — GVCN mở ra là đúng bảng học sinh
+  lớp mình, không chọn / xem được lớp khác; sửa tên lớp trong đường dẫn làm chữ ký sai. Trang Email
+  phụ huynh có bảng đường dẫn + QR từng lớp và nút tải danh sách đường dẫn (Excel).
+- **Chung + mã PIN:** một đường dẫn cho mọi lớp, người mở phải nhập **mã PIN 6 số** (tính từ khóa
+  bí mật, không lưu ở đâu) mới xem được danh sách lớp. Gửi PIN **riêng** (vd Zalo), không kèm đường
+  dẫn. Sai quá 10 lần / 15 phút thì tạm khóa đường dẫn đó. Đường dẫn chung đã phát trước 2.30.0
+  giờ cũng phải nhập PIN (xem PIN ở trang Email phụ huynh → *Chung + mã PIN*, cùng hạn).
+
+Nhật ký giữ email cũ để khôi phục.

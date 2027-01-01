@@ -18,6 +18,9 @@ from tuyensinh.ui_noi_tru import nhap_phan_phong
 from tuyensinh import noi_tru as NT
 from tuyensinh.schema import (NHAP_HOC, NOI_TRU_DANH_GIA, NOI_TRU_PHONG,
                               TAI_KHOAN, TUYEN_SINH)
+import logging as _logging
+
+log = _logging.getLogger(__name__)
 
 S = st.session_state
 qp = st.query_params
@@ -503,6 +506,7 @@ def _thieu_cot_gv2() -> bool:
     try:
         cm = storage.colmap(NOI_TRU_PHONG.name) if hasattr(storage, "colmap") else None
     except Exception:  # noqa: BLE001 — lỗi đọc cấu trúc list: không chặn trang
+        log.warning("Không đọc được cấu trúc list phòng", exc_info=True)
         return False
     return bool(cm) and any(k in cm.missing for k in ("GiaoVien2ID", "GiaoVien2"))
 

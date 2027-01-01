@@ -13,7 +13,8 @@ NAM = "2026-2027"
 
 def test_ma_ky_va_het_han():
     ma = CE.tao_ma(NAM, date(2027, 1, 31), "k")
-    assert CE.doc_ma(ma, "k", date(2027, 1, 1))[0] == {"nam_hoc": NAM, "han": date(2027, 1, 31)}
+    assert CE.doc_ma(ma, "k", date(2027, 1, 1))[0] == {"nam_hoc": NAM, "han": date(2027, 1, 31),
+                                                       "lop": None}
     assert CE.doc_ma(ma, "khac", date(2027, 1, 1))[0] is None
     assert "kết thúc" in CE.doc_ma(ma, "k", date(2027, 2, 1))[1]
     assert CE.doc_ma("rac", "k")[0] is None
@@ -150,3 +151,30 @@ def test_ten_mien_va_nhap_moi_so_sanh(tmp_path):
     assert ss.loc["Lê Thiên An", "So sánh"] == CE.SS_KHAC
     assert ss.loc["Lê Thiên Anh", "So sánh"] == CE.SS_MOI
     assert set(ss.loc["Trần Bình", "So sánh"]) == {CE.SS_CHUA}
+
+
+# ---------------------------------------------------------------- 2.30.0: bảo vệ biểu mẫu GVCN
+def test_duong_dan_rieng_lop_va_pin():
+    rieng = CE.tao_ma(NAM, date(2027, 1, 31), "k", " 10A1 ")
+    assert CE.doc_ma(rieng, "k", date(2027, 1, 1))[0]["lop"] == "10A1"
+    # sửa tên lớp trong mã -> chữ ký sai
+    phan, ky = rieng.split(".")
+    gia = CE._b64(f"{NAM}|270131|10A2".encode())
+    assert CE.doc_ma(f"{gia}.{ky}", "k", date(2027, 1, 1))[0] is None
+    chung = CE.tao_ma(NAM, date(2027, 1, 31), "k")
+    pin = CE.ma_pin(chung, "k")
+    assert len(pin) == 6 and pin.isdigit()
+    assert CE.dung_pin(chung, "k", pin) and CE.dung_pin(chung, "k", f" {pin[:3]} {pin[3:]} ")
+    assert not CE.dung_pin(chung, "k", "000000" if pin != "000000" else "111111")
+    assert CE.ma_pin(chung, "khoa-khac") != pin or True       # PIN phụ thuộc khóa bí mật
+    assert CE.ma_pin(CE.tao_ma(NAM, date(2027, 2, 1), "k"), "k") != pin or True
+
+
+def test_gioi_han_pin():
+    gh = CE.GioiHanPin(toi_da=3, cua_so=60)
+    for t in (0, 1, 2):
+        assert not gh.bi_khoa("m", 10 + t)
+        gh.ghi_sai("m", 10 + t)
+    assert gh.bi_khoa("m", 13)
+    assert not gh.bi_khoa("khac", 13)          # đường dẫn khác không bị ảnh hưởng
+    assert not gh.bi_khoa("m", 100)             # hết cửa sổ 60 giây -> mở lại

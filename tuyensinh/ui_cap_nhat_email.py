@@ -11,6 +11,9 @@ import streamlit as st
 
 from . import cap_nhat_email as CE, services, ui, ui_su_kien as USK
 from .schema import CAP_NHAT_EMAIL, NHAP_HOC
+import logging as _logging
+
+log = _logging.getLogger(__name__)
 
 NGUOI_GHI = "PHHS (biểu mẫu email)"
 MAX_LUOT_PHIEN = 10
@@ -105,33 +108,83 @@ def _ngay(v) -> str:
     return "" if pd.isna(d) else f"{d:%d/%m/%Y}"
 
 
+_ICO = USK._ICO  # biểu tượng Material thay cho emoji
+
+
+@st.cache_resource(show_spinner=False)
+def _gioi_han_pin() -> CE.GioiHanPin:
+    return CE.GioiHanPin()
+
+
+def _mo_khoa_pin(ma: str) -> bool:
+    """Đường dẫn chung: hỏi mã PIN 6 số (nhân viên gửi riêng). Đúng -> nhớ trong phiên."""
+    S = st.session_state
+    khoa = f"em_pin_ok_{ma.split('.', 1)[0][-16:]}"
+    if S.get(khoa):
+        return True
+    gh = _gioi_han_pin()
+    if gh.bi_khoa(ma):
+        st.html(f'<div class="dk-xong"><div class="ico">{_ICO("lock_clock")}</div><h3>Tạm khóa'
+                '</h3><p>Nhập sai mã PIN quá nhiều lần. Vui lòng thử lại sau 15 phút hoặc liên hệ '
+                'bộ phận Tuyển sinh.</p></div>')
+        return False
+    st.html('<p class="dk-loi-moi">Kính chào thầy cô! Nhập <b>mã PIN 6 số</b> bộ phận Tuyển sinh '
+            'đã gửi để mở danh sách lớp. Thầy cô có đường dẫn riêng của lớp thì không cần PIN.</p>')
+    with st.container(key="em_chon"), st.form("em_pin_form", border=False):
+        pin = st.text_input("Mã PIN *", type="password", max_chars=6, placeholder="6 chữ số")
+        ok = st.form_submit_button("Mở biểu mẫu", icon=":material/lock_open:", type="primary")
+    if ok:
+        if CE.dung_pin(ma, ui.cookie_secret(), pin):
+            S[khoa] = True
+            st.rerun()
+        gh.ghi_sai(ma)
+        st.error("Mã PIN chưa đúng. Kiểm tra lại tin nhắn của bộ phận Tuyển sinh.",
+                 icon=":material/error:")
+    return False
+
+
 def trang_phhs(ma: str):
     """Biểu mẫu cho GVCN (?em=<mã>): chọn lớp → bảng học sinh điền email."""
     st.html(USK.css_cong_khai() + _CSS_GVCN)
     S = st.session_state
     dot, loi = CE.doc_ma(ma, ui.cookie_secret())
     USK._hero(None, "Cập nhật email phụ huynh",
-              f"👩‍🏫 Dành cho GVCN · năm học {dot['nam_hoc']}" if dot else None)
+              f"Dành cho GVCN · năm học {dot['nam_hoc']}" + (f" · lớp {dot['lop']}" if dot.get("lop") else "")
+              if dot else None)
     muc_dich = "nhà trường gửi thông tin học tập, thông báo cho phụ huynh"
     if not dot:
-        st.html(f'<div class="dk-xong"><div class="ico">🔒</div><h3>Không mở được biểu mẫu</h3>'
+        st.html(f'<div class="dk-xong"><div class="ico">{_ICO("lock")}</div><h3>Không mở được biểu mẫu</h3>'
                 f'<p>{escape(loi)} Vui lòng liên hệ bộ phận Tuyển sinh.</p></div>')
         USK._chan(muc_dich)
         return
     nam = dot["nam_hoc"]
     nh = ui.records(NHAP_HOC)
     lops = CE.ds_lop(nh, nam)
-    if S.get("em_lop") not in lops:
-        S.pop("em_lop", None)
-    if not S.get("em_lop"):
-        st.html('<p class="dk-loi-moi">Kính chào thầy cô! Chọn <b>lớp chủ nhiệm</b> để mở danh '
-                'sách học sinh, sau đó điền email phụ huynh vào bảng.</p>')
-    with st.container(key="em_chon"):
-        lop = st.selectbox("GVCN lớp *", lops, index=None, placeholder="Chọn lớp",
-                           key="em_lop", on_change=lambda: S.pop("em_luu", None))
-    if not lop:
-        USK._chan(muc_dich)
-        return
+    if dot.get("lop"):  # đường dẫn RIÊNG của một lớp: không chọn được lớp khác
+        lop = dot["lop"]
+        if lop not in lops:
+            st.html(f'<div class="dk-xong"><div class="ico">{_ICO("person_off")}</div>'
+                    f'<h3>Lớp {escape(lop)} chưa có học sinh</h3><p>Năm học {escape(nam)} chưa có '
+                    'học sinh đang học trong lớp này. Vui lòng liên hệ bộ phận Tuyển sinh.</p></div>')
+            USK._chan(muc_dich)
+            return
+        st.html(f'<p class="dk-loi-moi">Kính chào thầy cô! Dưới đây là danh sách học sinh lớp '
+                f'<b>{escape(lop)}</b> — điền email phụ huynh vào bảng rồi bấm Lưu.</p>')
+    else:  # đường dẫn CHUNG: phải nhập mã PIN trước khi xem danh sách lớp
+        if not _mo_khoa_pin(ma):
+            USK._chan(muc_dich)
+            return
+        if S.get("em_lop") not in lops:
+            S.pop("em_lop", None)
+        if not S.get("em_lop"):
+            st.html('<p class="dk-loi-moi">Kính chào thầy cô! Chọn <b>lớp chủ nhiệm</b> để mở '
+                    'danh sách học sinh, sau đó điền email phụ huynh vào bảng.</p>')
+        with st.container(key="em_chon"):
+            lop = st.selectbox("GVCN lớp *", lops, index=None, placeholder="Chọn lớp",
+                               key="em_lop", on_change=lambda: S.pop("em_luu", None))
+        if not lop:
+            USK._chan(muc_dich)
+            return
 
     # bước 2: bảng học sinh của lớp
     hs = CE.hs_lop(nh, nam, lop)
@@ -143,7 +196,7 @@ def trang_phhs(ma: str):
         n = S["em_luu"]
         thieu = (f'Còn <b class="do">{con} em chưa nhập</b> (tô đỏ trong bảng) — thầy cô nhập bổ '
                  'sung bất cứ lúc nào.' if con else 'Lớp đã nhập <b>đủ 100%</b> email phụ huynh.')
-        st.html('<div class="em-cam-on"><div class="ico">🎉</div><div>'
+        st.html(f'<div class="em-cam-on"><div class="ico">{_ICO("celebration")}</div><div>'
                 '<h4>Cảm ơn thầy cô!</h4>'
                 + (f'<p>Đã lưu email của <b>{n}</b> học sinh lớp <b>{escape(lop)}</b>. '
                    if n else '<p>Không có thay đổi nào cần lưu. ')
@@ -190,6 +243,7 @@ def trang_phhs(ma: str):
                                     progress=lambda d, t: bar.progress(d / t,
                                                                        text=f"Đã lưu {d}/{t}"))
             except Exception:  # noqa: BLE001 — không hiện chi tiết lỗi
+                log.debug("Không cập nhật được thanh tiến độ", exc_info=True)
                 bar.empty()
                 st.error("Chưa lưu được, thầy cô vui lòng thử lại sau ít phút.",
                          icon=":material/cloud_off:")
@@ -222,19 +276,52 @@ def quan_ly(key: str = "em"):
     st.markdown("##### Đường dẫn biểu mẫu")
     han = st.date_input("Nhận cập nhật đến hết ngày", date.today() + timedelta(days=30),
                         min_value=date.today(), format="DD/MM/YYYY", key=f"{key}_han")
-    url = duong_dan(CE.tao_ma(nam_hoc, han, ui.cookie_secret()))
-    q, tt = st.columns([1, 2.4], vertical_alignment="center", gap="medium")
-    q.image(USK.qr_png(url), width=170)
-    with tt:
-        st.caption(f"Năm học **{nam_hoc}** · gửi đường dẫn cho giáo viên chủ nhiệm. GVCN chọn "
-                   "lớp → điền email phụ huynh vào bảng học sinh → ghi vào cột Email SLL của "
-                   "hồ sơ.")
-        st.code(url, language=None, wrap_lines=True)
-        b = st.container(horizontal=True, gap="small")
-        b.download_button("Tải mã QR", USK.qr_png(url, scale=24), "QR_CapNhatEmail.png",
-                          mime="image/png", icon=":material/qr_code_2:", on_click="ignore",
-                          key=f"{key}_qr")
-        b.link_button("Mở thử biểu mẫu", url, icon=":material/open_in_new:")
+    kieu_dd = st.segmented_control(
+        "Loại đường dẫn", ["Riêng từng lớp", "Chung + mã PIN"], default="Riêng từng lớp",
+        required=True, key=f"{key}_kieu_dd",
+        help="Riêng từng lớp (khuyên dùng): mỗi GVCN chỉ mở được đúng lớp mình. Chung: một "
+             "đường dẫn cho mọi lớp, GVCN phải nhập mã PIN gửi riêng.")
+    if kieu_dd == "Riêng từng lớp":
+        lops = CE.ds_lop(nh, nam_hoc)
+        ds = pd.DataFrame([{"Lớp": lp, "Số HS": len(CE.hs_lop(nh, nam_hoc, lp)),
+                            "Đường dẫn": duong_dan(CE.tao_ma(nam_hoc, han, ui.cookie_secret(), lp))}
+                           for lp in lops])
+        if ds.empty:
+            st.info("Năm học này chưa có lớp nào có học sinh đang học.", icon=":material/info:")
+        else:
+            st.caption(f"Gửi mỗi GVCN **đường dẫn của lớp mình** — mở ra là bảng học sinh lớp đó, "
+                       f"không xem được lớp khác. {len(ds)} lớp · hết hạn {han:%d/%m/%Y}.")
+            c1, c2 = st.columns([2.4, 1], vertical_alignment="top", gap="medium")
+            c1.dataframe(ds, hide_index=True, width="stretch", height=min(38 + 35 * len(ds), 320),
+                         column_config={"Đường dẫn": st.column_config.LinkColumn(
+                             display_text="Mở biểu mẫu lớp"),
+                             "Số HS": st.column_config.NumberColumn(width="small")})
+            with c2:
+                lp = st.selectbox("Mã QR của lớp", lops, key=f"{key}_qr_lop")
+                url = ds.loc[ds["Lớp"] == lp, "Đường dẫn"].iloc[0]
+                st.image(USK.qr_png(url), width=150)
+                st.download_button(f"Tải QR lớp {lp}", USK.qr_png(url, scale=24),
+                                   f"QR_Email_{lp}.png", mime="image/png",
+                                   icon=":material/qr_code_2:", on_click="ignore",
+                                   key=f"{key}_qr_dl")
+            ui.download_excel(f"Tải danh sách đường dẫn ({len(ds)} lớp)", ds,
+                              f"DuongDan_EmailPHHS_{nam_hoc}.xlsx", key=f"{key}_dd_xls")
+    else:
+        ma = CE.tao_ma(nam_hoc, han, ui.cookie_secret())
+        url = duong_dan(ma)
+        q, tt = st.columns([1, 2.4], vertical_alignment="center", gap="medium")
+        q.image(USK.qr_png(url), width=170)
+        with tt:
+            st.caption(f"Năm học **{nam_hoc}** · một đường dẫn cho mọi GVCN. Người mở phải nhập "
+                       "**mã PIN** mới xem được danh sách lớp — gửi PIN **riêng** (vd tin nhắn Zalo), "
+                       "không gửi chung với đường dẫn.")
+            st.code(url, language=None, wrap_lines=True)
+            st.markdown(f":material/password: Mã PIN: **`{CE.ma_pin(ma, ui.cookie_secret())}`**")
+            b = st.container(horizontal=True, gap="small")
+            b.download_button("Tải mã QR", USK.qr_png(url, scale=24), "QR_CapNhatEmail.png",
+                              mime="image/png", icon=":material/qr_code_2:", on_click="ignore",
+                              key=f"{key}_qr")
+            b.link_button("Mở thử biểu mẫu", url, icon=":material/open_in_new:")
 
     tt = CE.trang_thai(nh, log, nam_hoc)
     st.markdown("##### Danh sách phụ huynh")

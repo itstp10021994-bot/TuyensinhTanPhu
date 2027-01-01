@@ -21,6 +21,11 @@ LOGO = Path(__file__).resolve().parents[1] / "static" / "logo_truong.png"
 
 
 @st.cache_resource
+
+def _ICO(ten: str) -> str:
+    """Biểu tượng Material (cùng bộ icon với app) thay cho emoji — hiện giống nhau mọi máy."""
+    return f'<span class="ms" aria-hidden="true">{escape(ten)}</span>'
+
 def _gioi_han() -> SK.GioiHan:
     return SK.GioiHan()
 
@@ -30,7 +35,7 @@ def duong_dan(ma: str) -> str:
     try:
         u = urlparse(st.context.url or "")
         goc = f"{u.scheme}://{u.netloc}/" if u.netloc else "/"
-    except Exception:  # noqa: BLE001
+    except (AttributeError, ValueError, TypeError):  # chạy ngoài phiên trình duyệt
         goc = "/"
     return f"{goc}?{urlencode({SK.THAM_SO: ma})}"
 
@@ -228,7 +233,12 @@ _CSS = """<style>
   background: linear-gradient(135deg, #0B3B8C, #1E78E0) !important; color:#fff !important}
 .dk-xong {background:#fff; border-radius:18px; padding:28px 22px; text-align:center;
   border:1px solid #DCE5F3; box-shadow: 0 6px 22px rgba(15,40,90,.07); margin-top:16px}
-.dk-xong .ico {font-size:46px; line-height:1}
+.dk-xong .ico {font-size:46px; line-height:1; color:#0B3B8C}
+.ms {font-family:"Material Symbols Rounded"; font-weight:normal; font-style:normal; line-height:1;
+  letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:"liga";
+  -webkit-font-feature-settings:"liga"; -webkit-font-smoothing:antialiased; display:inline-block;
+  vertical-align:middle}
+.dk-xong .ico .ms, .em-cam-on .ico .ms {font-size:inherit}
 .dk-xong h3 {color:#0B3B8C; margin:10px 0 6px}
 .dk-xong p {color:#3B4A63; margin:0}
 .dk-chan {text-align:center; color:#7A869A; font-size:.78rem; margin-top:18px}
@@ -290,7 +300,7 @@ def may_toi() -> bool:
     """Máy người dùng đang ở chế độ tối."""
     try:
         return st.context.theme.type == "dark"
-    except Exception:  # noqa: BLE001
+    except (AttributeError, RuntimeError):  # chạy ngoài phiên trình duyệt
         return False
 
 
@@ -310,7 +320,7 @@ def _logo_html() -> str:
 def _hero(sk: dict | None, tieu_de: str = "Phiếu đăng ký tham gia sự kiện",
           chip: str | None = None):
     if chip is None and sk:
-        chip = f'📅 {sk["ten"]} · năm học {sk["nam_hoc"]}'
+        chip = f'{sk["ten"]} · năm học {sk["nam_hoc"]}'
     chip = f'<span class="dk-chip">{escape(chip)}</span>' if chip else ""
     st.html(f'<div class="dk-hero">{_logo_html()}<p class="dk-truong">TRƯỜNG TH, THCS &amp; '
             f'THPT TÂN PHÚ</p><p class="dk-tieu-de">{escape(tieu_de)}</p>{chip}</div>')
@@ -328,13 +338,13 @@ def trang_phhs(ma: str):
     sk, loi = SK.doc_ma(ma, ui.cookie_secret())
     _hero(sk)
     if not sk:
-        st.html(f'<div class="dk-xong"><div class="ico">🔒</div><h3>Không mở được biểu mẫu</h3>'
+        st.html(f'<div class="dk-xong"><div class="ico">{_ICO("lock")}</div><h3>Không mở được biểu mẫu</h3>'
                 f'<p>{escape(loi.replace("**", ""))} Vui lòng liên hệ nhà trường để được hỗ trợ.'
                 '</p></div>')
         _chan()
         return
     if S.get("dk_xong"):
-        st.html('<div class="dk-xong"><div class="ico">🎉</div><h3>Cảm ơn quý phụ huynh!</h3>'
+        st.html(f'<div class="dk-xong"><div class="ico">{_ICO("celebration")}</div><h3>Cảm ơn quý phụ huynh!</h3>'
                 '<p>Nhà trường đã nhận thông tin đăng ký và sẽ liên hệ tư vấn trong thời gian '
                 'sớm nhất.</p></div>')
         if S.get("dk_luot", 0) < MAX_LUOT_PHIEN:

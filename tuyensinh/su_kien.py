@@ -64,7 +64,7 @@ def doc_ma(ma: str, bi_mat: str, hom_nay: date | None = None) -> tuple[dict | No
             ten, nam, h = raw.split(_TACH)
             han = date(2000 + int(h[:2]), int(h[2:4]), int(h[4:6]))
         sk = {"ten": str(ten)[:MAX_TEN], "nam_hoc": str(nam), "han": han}
-    except Exception:  # noqa: BLE001 — mã hỏng / bị sửa
+    except (ValueError, KeyError, TypeError, IndexError, UnicodeDecodeError):  # mã hỏng / bị sửa
         return None, "Đường dẫn đăng ký không hợp lệ."
     if (hom_nay or date.today()) > sk["han"]:
         return None, f"Sự kiện **{sk['ten']}** đã hết hạn nhận đăng ký."

@@ -206,11 +206,11 @@ def card(r: dict, selected: bool):
         # bước tiếp theo ngay trên thẻ (không cần mở menu ⋯)
         nxt_nhanh = ui.next_step(step)
         if nxt_nhanh == "Nộp hồ sơ":
-            st.button("Nộp hồ sơ", key=f"nhanh_{rid}", icon=":material/arrow_forward:",
+            st.button("Chuyển sang Nộp hồ sơ", key=f"nhanh_{rid}", icon=":material/arrow_forward:",
                       help="Chuyển sang Nộp hồ sơ — hoàn tác được", on_click=_chuyen_nhanh,
                       args=(r,))
         elif nxt_nhanh == "Nhập học":
-            with st.popover("Nhập học", icon=":material/school:", key=f"nhanh_nh_{rid}",
+            with st.popover("Chuyển sang Nhập học", icon=":material/school:", key=f"nhanh_nh_{rid}",
                             help="Chuyển sang Nhập học"):
                 st.caption(f"Chuyển **{r['HoTenHS'] or 'học sinh'}** sang Nhập học và tạo "
                            "hồ sơ nhập học cho em.")

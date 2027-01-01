@@ -14,18 +14,24 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-# Bảng màu phân loại: [nền sáng, nền tối] — cùng 8 sắc độ, thứ tự cố định
-CAT_SANG = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6",
-            "#e34948"]
-CAT_TOI = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#008300", "#9085e9",
-           "#e66767"]
-# Thang tuần tự (một sắc xanh, nhạt -> đậm) cho bản đồ nhiệt
-TUAN_TU = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
-# Trạng thái tuyển sinh (khớp ui.STATUS)
+# Bảng màu phân loại theo giao diện (2.30.0): tông sáng "xanh da trời", tông tối "Neon glass"
+# (xanh ngọc -> tím). Cùng 8 sắc, thứ tự cố định, phân biệt được cả khi mù màu đỏ-lục (xen kẽ
+# lạnh / ấm, khác độ sáng).
+CAT_SANG = ["#0284C7", "#7C3AED", "#0D9488", "#D97706", "#DB2777", "#16A34A", "#4F46E5",
+            "#DC2626"]
+CAT_TOI = ["#22D3EE", "#A78BFA", "#34D399", "#FBBF24", "#F472B6", "#4ADE80", "#818CF8",
+           "#F87171"]
+# Thang tuần tự cho bản đồ nhiệt: sáng = xanh trời nhạt -> đậm; tối = xanh ngọc -> tím
+TUAN_TU = ["#E0F2FE", "#BAE6FD", "#7DD3FC", "#38BDF8", "#0EA5E9", "#0284C7", "#075985"]
+TUAN_TU_TOI = ["#0E2A33", "#124457", "#155E75", "#0891B2", "#22D3EE", "#818CF8", "#A78BFA"]
+# Trạng thái tuyển sinh (khớp ui.STATUS; tông tối pha sáng hơn cho nổi trên nền đen xanh)
 TRANG_THAI_MAU = {"Tư vấn": "#0284C7", "Nộp hồ sơ": "#D97706", "Nhập học": "#16A34A",
                   "Rút hồ sơ": "#7A8699"}  # = ui.STATUS (màu ngữ nghĩa)
+TRANG_THAI_TOI = {"Tư vấn": "#22D3EE", "Nộp hồ sơ": "#FBBF24", "Nhập học": "#4ADE80",
+                  "Rút hồ sơ": "#94A3B8"}
 # Mức đánh giá nội trú
-MUC_MAU = {"Tốt": "#1baf7a", "Khá": "#2a78d6", "Trung bình": "#eda100", "Chưa tốt": "#e34948"}
+MUC_MAU = {"Tốt": "#16A34A", "Khá": "#0284C7", "Trung bình": "#D97706", "Chưa tốt": "#DC2626"}
+MUC_TOI = {"Tốt": "#4ADE80", "Khá": "#22D3EE", "Trung bình": "#FBBF24", "Chưa tốt": "#F87171"}
 
 MUC_TIEN = ("tiền", "thanh toán", "còn lại", "đã thu", "(đ)")
 
@@ -33,7 +39,7 @@ MUC_TIEN = ("tiền", "thanh toán", "còn lại", "đã thu", "(đ)")
 def toi() -> bool:
     try:
         return st.context.theme.type == "dark"
-    except Exception:
+    except (AttributeError, RuntimeError):  # chạy ngoài Streamlit (kiểm thử, xuất file)
         return False
 
 
@@ -41,13 +47,22 @@ def cat() -> list[str]:
     return CAT_TOI if toi() else CAT_SANG
 
 
+def tuan_tu() -> list[str]:
+    return TUAN_TU_TOI if toi() else TUAN_TU
+
+
+def mau_ten() -> dict:
+    """Màu cố định theo tên nhóm (bước tuyển sinh, mức đánh giá) cho giao diện đang dùng."""
+    return {**TRANG_THAI_TOI, **MUC_TOI} if toi() else {**TRANG_THAI_MAU, **MUC_MAU}
+
+
 def _muc() -> dict:
     """Màu mực / nền của biểu đồ theo giao diện sáng / tối."""
     if toi():
-        return {"nen": "#1C1C1E", "chu": "#f0efec", "phu": "#c3c2b7", "mo": "#898781",
-                "luoi": "#2c2c2a", "truc": "#383835"}
-    return {"nen": "#FFFFFF", "chu": "#1D1D1F", "phu": "#52514e", "mo": "#898781",
-            "luoi": "#ECEBE6", "truc": "#c3c2b7"}
+        return {"nen": "#111820", "chu": "#F1F5F9", "phu": "#A8B4C4", "mo": "#8795A8",
+                "luoi": "#1F2A36", "truc": "#2C3A48"}
+    return {"nen": "#FFFFFF", "chu": "#0B1B2B", "phu": "#3E5568", "mo": "#536B80",
+            "luoi": "#E4EFF7", "truc": "#D3E4F0"}
 
 
 def cau_hinh(c, height: int, gon: bool = False):
@@ -102,12 +117,26 @@ def ve(spec: dict, height: int | None = None, gon: bool = False, key: str | None
     """Vẽ một biểu đồ theo `spec` của reports.Result.chart:
     {kind: bar | hbar | stack | stack_cat | group | line | line_cat | area | heat,
      data, x, y, color?, money?, horizontal?, fmt?, pct?}"""
-    data = spec.get("data")
-    if data is None or len(data) == 0:
+    if khong_co_so_lieu(spec):  # trống / toàn số 0: báo rõ thay vì khung trống hay đường phẳng
+        st.html(f'<div class="bc-trong" style="height:{int(height or 220)}px">'
+                '<span class="ms" aria-hidden="true">query_stats</span>&nbsp;Chưa có số liệu '
+                'trong khoảng này</div>')
         return
     c = bieu_do(spec, height, gon)
     if c is not None:
         st.altair_chart(c, width="stretch", key=key)
+
+
+def khong_co_so_lieu(spec: dict) -> bool:
+    """Biểu đồ không có gì để xem: không có dòng, hoặc mọi giá trị đều 0 / trống."""
+    data = spec.get("data")
+    if data is None or len(data) == 0:
+        return True
+    y = spec.get("y")
+    if y in getattr(data, "columns", []):
+        so = pd.to_numeric(data[y], errors="coerce").fillna(0)
+        return bool((so == 0).all())
+    return False
 
 
 def bieu_do(spec: dict, height: int | None = None, gon: bool = False):
@@ -118,7 +147,7 @@ def bieu_do(spec: dict, height: int | None = None, gon: bool = False):
     money = spec.get("money") or any(w in str(y).lower() for w in MUC_TIEN)
     pct = spec.get("pct") or "(%)" in str(y)
     vfmt = ",.1f" if pct else ",.0f"
-    ten_mau = {**TRANG_THAI_MAU, **MUC_MAU}
+    ten_mau = mau_ten()
 
     # ---------------------------------------------------------------- đường theo thời gian
     if kind in ("line", "area", "line_cat"):
@@ -171,7 +200,7 @@ def bieu_do(spec: dict, height: int | None = None, gon: bool = False):
                                                                  domain=False, ticks=False)),
             y=alt.Y(f"{color}:N", title=None, sort=ys, axis=alt.Axis(domain=False, ticks=False)))
         o = base.mark_rect(cornerRadius=4, stroke=m["nen"], strokeWidth=2).encode(
-            color=alt.Color(f"{y}:Q", legend=None, scale=alt.Scale(range=TUAN_TU,
+            color=alt.Color(f"{y}:Q", legend=None, scale=alt.Scale(range=tuan_tu(),
                                                                    domain=[0, vmax])),
             tooltip=[alt.Tooltip(f"{color}:N"), alt.Tooltip(f"{x}:N"),
                      alt.Tooltip(f"{y}:Q", format=vfmt)])

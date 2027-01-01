@@ -90,7 +90,7 @@ def xep_lop_dialog(rec: dict):
     lop = st.selectbox("Lớp", goi_y + ([cur] if cur and cur not in goi_y else []),
                        index=None if not cur else (goi_y + [cur]).index(cur),
                        accept_new_options=True, placeholder="Chọn hoặc gõ tên lớp (vd 10A1)")
-    if st.button("Lưu", type="primary", icon=":material/check:", width="stretch",
+    if st.button("Lưu lớp", type="primary", icon=":material/check:", width="stretch",
                  disabled=not lop):
         done(ui.mutate(services.cap_nhat_nhap_hoc, storage, rec["id"], {"LopHoc": lop},
                        success=f"Đã xếp {rec.get('HoTen')} vào lớp {lop}"))
@@ -217,7 +217,7 @@ def bien_nhan_dialog(info: dict):
 
     page = bien_nhan.html(info["rec"], info["da_nhan"], info["thieu"], info.get("han"),
                           info.get("nguoi", ""), nam_hoc, info.get("ngay"))
-    st.caption("Bấm **🖨 In bảng ký nhận** trong khung dưới (chọn máy in, hoặc *Lưu dưới dạng "
+    st.caption("Bấm **In bảng ký nhận** trong khung dưới (chọn máy in, hoặc *Lưu dưới dạng "
                "PDF*).")
     components.html(page, height=980, scrolling=True)
     st.download_button("Tải file (HTML) để in sau", page.encode("utf-8"),
@@ -278,7 +278,7 @@ def xe_dialog(rec: dict):
     diem = st.text_input("Điểm đón trả", rec.get("DiemDonTra") or "",
                          placeholder="Vd: Chợ Mới Long Thành")
     c1, c2 = st.columns(2)
-    if c1.button("Lưu", type="primary", icon=":material/directions_bus:", width="stretch",
+    if c1.button("Lưu đăng ký xe", type="primary", icon=":material/directions_bus:", width="stretch",
                  disabled=not xe):
         done(ui.mutate(services.cap_nhat_nhap_hoc, storage, rec["id"],
                        {"DangKyXe": xe, "DiemDonTra": diem},
@@ -443,7 +443,7 @@ def mon_dialog(rec: dict):
     st.markdown(f"**{rec.get('HoTen')}** · Khối {rec.get('KhoiPH') or '—'}")
     vals = ui.record_form([F(k) for k in ("LuaChon1", "LuaChon2", "LuaChon3")], rec,
                           f"mon_{rec['id']}", 1)
-    if st.button("Lưu", type="primary", icon=":material/check:", width="stretch"):
+    if st.button("Lưu nhóm môn", type="primary", icon=":material/check:", width="stretch"):
         done(ui.mutate(services.cap_nhat_nhap_hoc, storage, rec["id"], vals,
                        success=f"Đã lưu nhóm môn của {rec.get('HoTen')}"))
 
@@ -505,7 +505,8 @@ def card(r: dict, selected: bool):
         else:
             gt = f' · Giấy tờ <b class="red">{sum(g in da for g in can)}/{len(can)}</b>'
 
-        xe = f' · 🚌 {escape(r["DangKyXe"])}' if noi_tru(r) and r["DangKyXe"] else ""
+        xe = (f' · <span class="ms" aria-label="Xe đưa đón">directions_bus</span> '
+              f'{escape(r["DangKyXe"])}' if noi_tru(r) and r["DangKyXe"] else "")
         st.html(
             f'<p class="tp-card">Khối <b>{escape(r["KhoiPH"] or "—")}</b> · '
             f'{escape(r["NoiTruBanTru"] or "—")} · {lop}<br>'
@@ -934,7 +935,7 @@ def render_cap_nhat(bang_kq: pd.DataFrame, ds: pd.DataFrame, file_id: str):
         "Thay đổi": " · ".join(f"{importer.COT_CAP_NHAT[k]}: {hien(cu)} → {hien(moi)}"
                                for k, (cu, moi) in t["thay"].items()),
         "Khớp theo": t["Kết quả"].removeprefix("Có (").rstrip(")")
-        + (" ⚠ khối lệch, kiểm tra" if lech(t) else "")} for t in thay])
+        + (" — khối lệch, kiểm tra" if lech(t) else "")} for t in thay])
     sua = st.data_editor(bang, hide_index=True, width="stretch",
                          height=min(38 + 35 * len(bang), 380),
                          disabled=[c for c in bang.columns if c != "Chọn"],
