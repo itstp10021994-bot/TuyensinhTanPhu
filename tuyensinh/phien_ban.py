@@ -8,6 +8,18 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.21.0", "01/01/2027", "Làm mới giao diện theo nhận diện trường", [
+        "Màu: thống nhất theo nhận diện Trường Tân Phú — navy #0B3B8C và một màu xanh tương tác "
+        "#1856C9 (thay xanh Apple); nền, chữ, viền chuyển sang tông slate lạnh; chữ phụ đậm hơn "
+        "để đạt độ tương phản WCAG AA.",
+        "Chữ: tiêu đề dùng Be Vietnam Pro (vẽ riêng cho dấu tiếng Việt), nội dung dùng Inter.",
+        "Phẳng hơn: thẻ, ô chỉ số, bảng chính dùng viền mảnh thay cho đổ bóng; bỏ khung lồng quanh "
+        "danh sách thẻ; ô số liệu báo cáo dùng chấm màu thay sọc trái.",
+        "Chuyển động: nút, menu, tab, ô nhập đổi màu mượt (120–260ms), nút nhấn lún nhẹ, hộp thoại "
+        "và menu hiện dần; tự tắt khi máy bật giảm chuyển động.",
+        "Giao diện tối dùng chung bộ màu; nút chính tối đủ tương phản với chữ trắng; điện thoại: "
+        "vùng chạm nút ≥ 40px, lề 16px. Không đổi chức năng hay dữ liệu.",
+    ]),
     ("2.20.0", "30/12/2026", "Phiếu đăng ký tham gia sự kiện", [
         "Biểu mẫu sự kiện đổi tên \"Phiếu đăng ký tham gia sự kiện\"; Khối → Khối lớp đang học.",
         "Thêm Trường đang theo học (bắt buộc), Tên Facebook, Link Facebook (không bắt buộc, "

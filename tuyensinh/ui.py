@@ -1,7 +1,7 @@
 """Hệ thống thiết kế + thành phần giao diện dùng chung.
 
 Nguyên tắc:
-- Phong cách macOS: một màu chính (xanh Apple #007AFF), nền xám nhạt #F5F5F7, thẻ trắng; màu chỉ dùng để truyền đạt trạng thái.
+- Nhận diện Trường Tân Phú: navy #0B3B8C + một màu tương tác #1856C9, nền slate #F6F7F9, thẻ trắng; màu chỉ dùng để truyền đạt trạng thái.
 - Trạng thái luôn có chữ đi kèm (không dựa vào màu), nhất quán giữa bảng, badge và biểu đồ.
 - Mỗi trang: tiêu đề + mô tả ngắn + vùng hành động bên phải; nội dung chia thành các khối.
 - Danh sách → chọn dòng → trang chi tiết (drill-in) cho bản ghi dài; biểu mẫu ngắn mở dạng hộp thoại.
@@ -40,11 +40,12 @@ except Exception:  # altair cũ: bỏ qua
 # ---------------------------------------------------------------- tokens
 # Cùng giá trị với static/styles/tokens.css (CSS) — dùng cho biểu đồ, HTML sinh từ Python.
 TOKENS = {
-    "primary": "#007AFF", "primary_hover": "#0066D6", "primary_light": "#EAF3FF",
-    "bg": "#F5F5F7", "surface": "#FFFFFF", "surface_2": "#FAFAFC",
-    "text": "#1D1D1F", "text_2": "#6E6E73", "text_3": "#86868B",
-    "border": "#E5E5EA", "divider": "#F0F0F2",
-    "success": "#34C759", "warning": "#FF9F0A", "danger": "#FF3B30", "info": "#007AFF",
+    "brand": "#0B3B8C",
+    "primary": "#1856C9", "primary_hover": "#1248AD", "primary_light": "#EBF1FC",
+    "bg": "#F6F7F9", "surface": "#FFFFFF", "surface_2": "#F9FAFB",
+    "text": "#0F172A", "text_2": "#475569", "text_3": "#64748B",
+    "border": "#E2E8F0", "divider": "#EEF2F6",
+    "success": "#16A34A", "warning": "#D97706", "danger": "#DC2626", "info": "#1856C9",
 }
 # Màu trạng thái: tên màu theme của Streamlit (tự đổi theo sáng/tối) + mã hex ngữ nghĩa.
 # Luôn đi kèm biểu tượng + chữ — không truyền đạt trạng thái chỉ bằng màu.
@@ -52,7 +53,7 @@ STATUS = {
     "Tư vấn": {"color": "blue", "hex": TOKENS["info"], "icon": ":material/forum:"},
     "Nộp hồ sơ": {"color": "orange", "hex": TOKENS["warning"], "icon": ":material/description:"},
     "Nhập học": {"color": "green", "hex": TOKENS["success"], "icon": ":material/school:"},
-    "Rút hồ sơ": {"color": "gray", "hex": "#8E8E93", "icon": ":material/block:"},
+    "Rút hồ sơ": {"color": "gray", "hex": "#7A8699", "icon": ":material/block:"},
 }
 STEPS = ("Tư vấn", "Nộp hồ sơ", "Nhập học")  # luồng chính; "Rút hồ sơ" là nhánh thoát
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"

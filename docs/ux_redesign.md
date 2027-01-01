@@ -23,17 +23,31 @@
 | Accessibility | Màu là tín hiệu duy nhất | Trạng thái luôn có chữ + biểu tượng; nhãn hiển thị cho mọi ô nhập; tương phản AA (kể cả chế độ tối); `aria-current` cho stepper; tôn trọng *reduced motion* |
 | Performance | File VEMIS (3.321 xã) dựng lại mỗi lần tương tác; mỗi phiên có bộ đệm riêng nên dễ thấy dữ liệu cũ | Tải file lazy; bộ đếm phiên bản dữ liệu dùng chung cho mọi người dùng, ghi xong là mọi phiên đọc lại |
 
-## Token
+## Token (2.21.0 — nguồn: `static/styles/tokens.css`, `tokens_dark.css`, `ui.TOKENS`, `.streamlit/config.toml`)
+
+Định hướng: công cụ nội bộ làm việc hằng ngày, nhiều dữ liệu → **phẳng, dày đặc vừa phải, một màu
+tương tác**, nhận diện theo Trường Tân Phú (navy trên logo, chân trang, QR, biểu mẫu công khai).
 
 | Vai trò | Sáng | Tối |
 |---|---|---|
-| Màu chính | `#1D4ED8` | `#2563EB` |
-| Nền / nền phụ | `#FFFFFF` / `#F3F5F8` | `#0F141B` / `#1A212B` |
-| Viền | `#E3E7ED` | `#2A3340` |
-| Chữ | `#111827` | `#E6EAF0` |
+| Thương hiệu (dải chân trang, tiêu đề khung chi tiết, banner) | `#0B3B8C` | `#0B3B8C` |
+| Màu tương tác (nút chính, liên kết, tab đang chọn) | `#1856C9` | nút `#2F6FE4`, chữ `#5B95FF` |
+| Nền / bề mặt / bề mặt phụ | `#F6F7F9` / `#FFFFFF` / `#F9FAFB` | `#0F1115` / `#171A20` / `#1C2027` |
+| Viền / viền đậm (rê chuột) | `#E2E8F0` / `#CBD5E1` | `#272C35` / `#363C47` |
+| Chữ / phụ / mờ | `#0F172A` / `#475569` / `#64748B` (đều ≥ 4.5:1) | `#E7E9EE` / `#A9B1BF` / `#8A94A6` |
 
-Trạng thái (dùng chung bảng, badge, biểu đồ): **Tư vấn** xanh dương `#2563EB` · **Nộp hồ sơ** cam `#D97706` ·
-**Nhập học** xanh lá `#059669` · **Rút hồ sơ** xám `#6B7280` (không còn hoạt động).
-Giữ chỗ: Chưa giữ chỗ xám · Đã giữ chỗ xanh lá · Hủy giữ chỗ đỏ · Đã hoàn phí tím.
+Trạng thái (dùng chung bảng, badge, biểu đồ): **Tư vấn** `#1856C9` · **Nộp hồ sơ** `#D97706` ·
+**Nhập học** `#16A34A` · **Rút hồ sơ** `#7A8699`; luôn kèm chữ / biểu tượng.
 
-Bo góc 8px, khoảng cách theo bội số 4px, tối đa 1 nút *primary* mỗi màn hình.
+Chữ: tiêu đề **Be Vietnam Pro** (thiết kế cho dấu tiếng Việt), nội dung **Inter**; số liệu `tabular-nums`.
+
+Bề mặt: thẻ và ô chỉ số **viền 1px, không đổ bóng**; bóng chỉ cho lớp nổi (hộp thoại, menu). Không lồng
+khung trong khung. Bo góc 8 (nút) / 10 (ô nhập) / 12 (thẻ) / 16 (hộp thoại).
+
+Chuyển động: `--dur-1/2/3` = 120/180/260ms, `--ease-out: cubic-bezier(.22,1,.36,1)`; chỉ đổi màu,
+opacity, transform; nút nhấn `scale(.98)`; hộp thoại / menu hiện dần + trượt 4px; tắt hết khi
+`prefers-reduced-motion`.
+
+Khả năng tiếp cận: vòng focus `--focus` cho bàn phím, outline khi bật tương phản cao, liên kết gạch chân
+khi rê chuột, vùng chạm ≥ 40px và lề 16px trên điện thoại. Khoảng cách theo bội số 4px, tối đa 1 nút
+*primary* mỗi màn hình.

@@ -13,7 +13,7 @@ gatherUsageStats = false
 
 [theme]
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Be Vietnam Pro:https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&display=swap"
 baseFontSize = 15
 baseRadius = "0.625rem"
 buttonRadius = "0.5rem"
@@ -24,33 +24,33 @@ headingFontWeights = [700, 600, 600, 600, 600, 600]
 metricValueFontSize = "1.625rem"
 metricValueFontWeight = 600
 linkUnderline = false
-chartCategoricalColors = ["#007AFF", "#FF9F0A", "#34C759", "#8E8E93", "#AF52DE", "#FF2D55"]
+chartCategoricalColors = ["#1856C9", "#E08A00", "#1F9D55", "#7A8699", "#7C4DDB", "#D6336C"]
 
 [theme.light]
-# Bảng màu macOS (Apple system colors)
-primaryColor = "#007AFF"
-backgroundColor = "#F5F5F7"
+# Nhận diện Trường Tân Phú: xanh tương tác #1856C9, nền slate lạnh (tokens.css)
+primaryColor = "#1856C9"
+backgroundColor = "#F6F7F9"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1D1D1F"
-borderColor = "#E5E5EA"
-dataframeHeaderBackgroundColor = "#FAFAFC"
-linkColor = "#0066CC"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+dataframeHeaderBackgroundColor = "#F9FAFB"
+linkColor = "#1856C9"
 
 [theme.light.sidebar]
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F5F5F7"
-borderColor = "#E5E5EA"
+secondaryBackgroundColor = "#F6F7F9"
+borderColor = "#E2E8F0"
 
 [theme.dark]
-primaryColor = "#0A84FF"
-backgroundColor = "#1C1C1E"
-secondaryBackgroundColor = "#2C2C2E"
-textColor = "#F5F5F7"
-borderColor = "#3A3A3C"
-dataframeHeaderBackgroundColor = "#2C2C2E"
-linkColor = "#409CFF"
+primaryColor = "#2F6FE4"
+backgroundColor = "#0F1115"
+secondaryBackgroundColor = "#171A20"
+textColor = "#E7E9EE"
+borderColor = "#272C35"
+dataframeHeaderBackgroundColor = "#1C2027"
+linkColor = "#7FADFF"
 
 [theme.dark.sidebar]
-backgroundColor = "#232325"
-secondaryBackgroundColor = "#2C2C2E"
-borderColor = "#3A3A3C"
+backgroundColor = "#13161B"
+secondaryBackgroundColor = "#1C2027"
+borderColor = "#272C35"

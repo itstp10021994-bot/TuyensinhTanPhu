@@ -18,7 +18,7 @@ Phạm vi: đọc mã nguồn, cấu hình, kiểm thử tự động. **Không 
 | Kho dữ liệu | `tuyensinh/storage/`: **Power Automate** (đang dùng — flow chuyển yêu cầu REST tới SharePoint), **Microsoft Graph** (tùy chọn), **SQLite cục bộ** (thử nghiệm) |
 | Danh sách SharePoint | 6 list: `Data_TuyenSinh`, `Data_NhapHoc`, `DanhMuc_GiayTo`, `DanhMuc_TaiKhoan`, `NoiTru_Phong`, `NoiTru_DanhGia` (định nghĩa ở `schema.py`) |
 | Tích hợp | SharePoint (qua Power Automate), Microsoft 365 đăng nhập (tùy chọn `[auth]`), Gemini (trợ lý AI — chỉ gửi câu hỏi), GitHub Action tự cập nhật `truong_hoc.csv` |
-| Cấu hình | `.streamlit/config.toml` (theme Apple: `#007AFF`, nền `#F5F5F7`, font Inter, có theme tối), `secrets.toml.example` (không commit secrets — đã kiểm tra) |
+| Cấu hình | `.streamlit/config.toml` (theme nhận diện trường: `#1856C9`, nền `#F6F7F9`, Be Vietnam Pro + Inter, có theme tối — từ 2.21.0), `secrets.toml.example` (không commit secrets — đã kiểm tra) |
 | Kiểm thử | 13 file `tests/`, **105 bài — tất cả đạt** |
 | Triển khai | Streamlit Community Cloud (đang dùng); bản Hugging Face Spaces ở `deploy/huggingface/` |
 
