@@ -175,6 +175,10 @@ def test_tim_khong_dau_va_chuyen_nhanh_hoan_tac(app_env):
     assert not _loi(at), _loi(at)
     assert LocalStorage_get(rid)["TrangThai"] == "Tư vấn"
     assert "ts_hoan_tac" not in at.session_state
+    # 2.32.0: hồ sơ nhập học vừa tạo khi Nộp hồ sơ (chưa ghi gì) bị xóa theo khi hoàn tác
+    import os
+
+    assert sv.nhap_hoc_of(LocalStorage(Path(os.environ["LOCAL_DB"])), rid) is None
 
 
 def LocalStorage_get(rid):
@@ -302,3 +306,31 @@ def test_gvcn_duong_dan_chung_phai_nhap_pin(app_env):
     at.button[0].click().run()
     assert not _loi(at), _loi(at)
     assert at.selectbox and "10A1" in at.selectbox[0].options        # đúng PIN: chọn lớp
+
+
+def test_hoan_tat_thu_tuc_roi_nhap_hoc(app_env):
+    """Nộp hồ sơ -> em ở Hoàn tất thủ tục -> bấm Nhập học trên thẻ -> sang Chính thức nhập học."""
+    import os
+
+    k = LocalStorage(Path(os.environ["LOCAL_DB"]))
+    cuong = sv.save_tuyen_sinh(k, {**HS, "HoTenHS": "Lê Văn Cường", "SDT": "0903333333"})
+    sv.set_trang_thai(k, cuong["id"], "Nộp hồ sơ")
+    nh = sv.nhap_hoc_of(k, cuong["id"])
+    import streamlit as st
+
+    st.cache_resource.clear()  # ghi thẳng vào kho: bỏ bản nhớ đệm danh sách của app
+    at = _app().run()
+    at.switch_page("views/ho_so_nhap_hoc.py").run()
+    assert not _loi(at), _loi(at)
+    assert at.session_state["nh_nhom"] == sv.NHOM_THU_TUC
+    ten = [b.label for b in at.button]
+    assert "Lê Văn Cường" in ten and "Trần Thị Bình" not in ten   # Bình đã Nhập học trước đó
+    at.button(key=f"nhanh_nhap_{nh['id']}").click().run()         # Nhập học trên thẻ -> hỏi lại
+    assert not _loi(at), _loi(at)
+    at.button(key=f"nh_ok_{nh['id']}").click().run()              # Vẫn nhập học (chưa đóng phí)
+    assert not _loi(at), _loi(at)
+    assert k.get_item(NHAP_HOC.name, nh["id"])["TinhTrangHS"] == sv.DA_NHAP_HOC
+    assert k.get_item(TUYEN_SINH.name, cuong["id"])["TrangThai"] == "Nhập học"
+    at.segmented_control(key="nh_nhom").set_value(sv.NHOM_CHINH_THUC).run()
+    ten = [b.label for b in at.button]
+    assert "Lê Văn Cường" in ten and "Trần Thị Bình" in ten

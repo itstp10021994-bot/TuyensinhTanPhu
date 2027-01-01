@@ -28,9 +28,13 @@ storage = ui.storage()
 F = NHAP_HOC.get
 
 TT_COLOR = {"Đang nhập hồ sơ": "blue", "Đang đóng phí": "orange", "Đã đóng phí": "green",
-            "Học tiếp": "violet", "Không học tiếp": "gray", "Rút hồ sơ": "red"}
+            "Đã nhập học": "violet", "Học tiếp": "violet", "Không học tiếp": "gray",
+            "Rút hồ sơ": "red"}
 TT_HEX = {"Đang nhập hồ sơ": "#0284C7", "Đang đóng phí": "#D97706", "Đã đóng phí": "#16A34A",
-          "Học tiếp": "#7C4DDB", "Không học tiếp": "#7A8699", "Rút hồ sơ": "#DC2626"}
+          "Đã nhập học": "#0D9488", "Học tiếp": "#7C4DDB", "Không học tiếp": "#7A8699",
+          "Rút hồ sơ": "#DC2626"}
+TAT_CA = "Tất cả"
+NHOM = (services.NHOM_THU_TUC, services.NHOM_CHINH_THUC, TAT_CA)  # 3 danh sách của trang
 DANG_HOC = "Đang theo học"  # bộ lọc mặc định: bỏ HS đã rút / không học tiếp
 
 ts = ui.df(TUYEN_SINH, nam_hoc)
@@ -49,6 +53,10 @@ def _nh_frame() -> pd.DataFrame:
 
 
 nh = ui.memo(NHAP_HOC, ("nh_view", nam_hoc), _nh_frame).copy()
+# bước Data tuyển sinh của từng hồ sơ (hồ sơ tạo trước 2.32.0 chỉ có khi đã bấm Nhập học)
+ts_buoc = dict(zip(ui.df(TUYEN_SINH)["id"].astype(str), ui.df(TUYEN_SINH)["TrangThai"]))
+nh["Nhom"] = [services.nhom(r, ts_buoc.get(str(r["TuyenSinhID"] or ""), ""))
+              for r in nh[["TinhTrangHS", "TuyenSinhID"]].to_dict("records")] if len(nh) else []
 
 
 def open_record(item_id: str):
@@ -258,13 +266,48 @@ def hoc_phi_dialog(rec: dict):
     ngay = c2.date_input("Ngày đóng", ui._to_date(rec.get("NgayDongPhi")) or date.today(),
                          format="DD/MM/YYYY")
     nguoi = st.text_input("Kế toán xác nhận", rec.get("KeToanXacNhan") or ui.current_user())
-    de_xuat = "Đã đóng phí" if con == 0 and phai else "Đang đóng phí"
-    tt = st.selectbox("Tình trạng hồ sơ", TINH_TRANG_HS, index=TINH_TRANG_HS.index(de_xuat))
+    de_xuat = services.tinh_trang_sau_hoc_phi(rec, con, phai)
+    ds_tt = list(TINH_TRANG_HS) + ([de_xuat] if de_xuat not in TINH_TRANG_HS else [])
+    tt = st.selectbox("Tình trạng hồ sơ", ds_tt, index=ds_tt.index(de_xuat),
+                      help="Tự đề xuất theo số tiền còn lại. Em đã chính thức nhập học giữ "
+                           "nguyên tình trạng (đóng nốt học phí không đưa em về Hoàn tất thủ tục).")
     if st.button("Lưu thanh toán", type="primary", icon=":material/payments:", width="stretch"):
         done(ui.mutate(services.cap_nhat_nhap_hoc, storage, rec["id"],
                        {"SoTienThanhToan": phai, "TongDaThu": thu, "SoTienConLai": con,
                         "NgayDongPhi": ngay, "KeToanXacNhan": nguoi, "TinhTrangHS": tt},
                        success=f"Đã lưu học phí của {rec.get('HoTen')}"))
+
+
+def _xac_nhan(rec: dict):
+    done(ui.mutate(services.xac_nhan_nhap_hoc, storage, rec["id"], ui.current_user(),
+                   success=f"{rec.get('HoTen') or 'Học sinh'} đã chính thức nhập học"))
+
+
+@ui.dialog("Xác nhận nhập học")
+def nhap_hoc_dialog(rec: dict):
+    """Bước cuối của Hoàn tất thủ tục: kiểm lại học phí + giấy tờ rồi chuyển em sang danh sách
+    Chính thức nhập học. Còn thiếu vẫn cho nhập học (vd bổ sung giấy tờ sau) nhưng nói rõ."""
+    st.markdown(f"**{rec.get('HoTen')}** · Khối {rec.get('KhoiPH') or rec.get('Khoi') or '—'}")
+    thieu = services.con_thieu(rec)
+    tt_hp, _ = services.hoc_phi(rec)
+    can, da, con = services.tien_do_giay_to(rec)
+    st.html('<ul class="tp-kiem">'
+            + f'<li class="{"ok" if tt_hp == "du" else "no"}">Học phí: '
+            + {"du": "đã đóng đủ", "con": "đang đóng", "chua": "chưa thanh toán"}[tt_hp]
+            + '</li>'
+            + f'<li class="{"no" if con else "ok"}">Giấy tờ: '
+            + (f"còn thiếu {len(con)}" if con else "đã thu đủ" if can else "không phải nộp")
+            + '</li></ul>')
+    if thieu:
+        st.warning("Chưa hoàn tất thủ tục: " + "; ".join(thieu) + ". Vẫn nhập học được (vd phụ "
+                   "huynh bổ sung sau) — em sẽ sang **Chính thức nhập học**, phần còn thiếu vẫn "
+                   "theo dõi ở bộ lọc Giấy tờ / Thanh toán học phí.", icon=":material/warning:")
+    else:
+        st.success("Đã hoàn tất thủ tục.", icon=":material/check_circle:")
+    st.caption("Tình trạng hồ sơ → **Đã nhập học**; Data tuyển sinh của em → bước **Nhập học**.")
+    if st.button("Vẫn nhập học" if thieu else "Xác nhận nhập học", type="primary",
+                 icon=":material/how_to_reg:", width="stretch", key=f"nh_ok_{rec['id']}"):
+        _xac_nhan(rec)
 
 
 @ui.dialog("Đăng ký xe đưa đón")
@@ -507,12 +550,37 @@ def card(r: dict, selected: bool):
 
         xe = (f' · <span class="ms" aria-label="Xe đưa đón">directions_bus</span> '
               f'{escape(r["DangKyXe"])}' if noi_tru(r) and r["DangKyXe"] else "")
+        thu_tuc = r.get("Nhom") == services.NHOM_THU_TUC and tt not in services.NGHI
+        # em đã chính thức (bấm Nhập học ở Data tuyển sinh trước 2.32.0) mà tình trạng còn ghi
+        # bước thủ tục: nhãn hiện "Đã nhập học" cho khỏi rối (dữ liệu giữ nguyên)
+        nhan = services.DA_NHAP_HOC if not thu_tuc and tt in services.THU_TUC else tt
+        tt_hp, con = services.hoc_phi(r)
+        hp = {"du": " · Học phí <b>đã đủ</b>",
+              "con": ' · Học phí <b class="red">còn '
+                     + (f"{con:,.0f} đ".replace(",", ".") if con else "thiếu") + "</b>",
+              "chua": ' · Học phí <b class="red">chưa đóng</b>' if thu_tuc else ""}[tt_hp]
         st.html(
             f'<p class="tp-card">Khối <b>{escape(r["KhoiPH"] or "—")}</b> · '
             f'{escape(r["NoiTruBanTru"] or "—")} · {lop}<br>'
-            + (ui.pill(tt, TT_HEX.get(tt, ui.TOKENS["text_3"])) + " &nbsp;" if tt else "")
-            + f'<span class="k">{escape(r["DienThoaiSLL"] or "—")}{gt}{xe}</span></p>')
-        if not r["LopHoc"] and tt not in ("Rút hồ sơ", "Không học tiếp") and st.button(
+            + (ui.pill(nhan, TT_HEX.get(nhan, ui.TOKENS["text_3"])) + " &nbsp;" if nhan else "")
+            + f'<span class="k">{escape(r["DienThoaiSLL"] or "—")}{gt}{hp}{xe}</span></p>')
+        if thu_tuc:  # Hoàn tất thủ tục: học phí · thu hồ sơ · nhập học ngay trên thẻ
+            xong = not services.con_thieu(r)
+            with st.container(horizontal=True, gap="small", key=f"nh_tt_{rid}"):
+                if tt_hp != "du" and st.button("Học phí", key=f"nhanh_hp_{rid}",
+                                               icon=":material/payments:",
+                                               help="Thanh toán học phí"):
+                    hoc_phi_dialog(r)
+                if services.tien_do_giay_to(r)[2] and st.button(
+                        "Thu hồ sơ", key=f"nhanh_hs_{rid}", icon=":material/folder_open:",
+                        help="Ghi nhận giấy tờ đã nhận"):
+                    thu_ho_so_dialog(r)
+                if st.button("Nhập học", key=f"nhanh_nhap_{rid}", icon=":material/how_to_reg:",
+                             type="primary" if xong else "secondary",
+                             help="Chuyển em sang Chính thức nhập học" + (
+                                 "" if xong else " (còn thiếu thủ tục — sẽ hỏi lại)")):
+                    nhap_hoc_dialog(r)
+        elif not r["LopHoc"] and tt not in ("Rút hồ sơ", "Không học tiếp") and st.button(
                 "Xếp lớp", key=f"nhanh_lop_{rid}", icon=":material/school:",
                 help="Chọn lớp cho em — không cần mở menu ⋯"):
             xep_lop_dialog(r)
@@ -546,12 +614,26 @@ def filters() -> pd.DataFrame:
     for k, v in (("nh_khoi", "Tất cả"), ("nh_lop", "Tất cả"), ("nh_tt", DANG_HOC),
                  ("nh_gt", "Tất cả")):
         S.setdefault(k, v)
-    if qp.get("gt") in GT_LOC:  # mở từ "Việc cần làm" ở Tổng quan: lọc sẵn
+    S.setdefault("nh_nhom", services.NHOM_THU_TUC)
+    if qp.get("gt") in GT_LOC:  # mở từ "Việc cần làm" ở Tổng quan: lọc sẵn (cả hai danh sách)
         S["nh_gt"] = qp["gt"]
+        S["nh_nhom"] = TAT_CA
         del qp["gt"]
     if qp.get("loc") == "thieu_tin":
         S["nh_thieu_tin"] = True
+        S["nh_nhom"] = TAT_CA
         del qp["loc"]
+    if qp.get("ds") in ("thu_tuc", "chinh_thuc"):
+        S["nh_nhom"] = NHOM[0] if qp["ds"] == "thu_tuc" else NHOM[1]
+        del qp["ds"]
+    con_hoc = nh[~nh["TinhTrangHS"].isin(services.NGHI)]
+    dem = {g: int((con_hoc["Nhom"] == g).sum()) for g in NHOM[:2]}
+    dem[TAT_CA] = len(con_hoc)
+    nhom = st.segmented_control(
+        "Danh sách", NHOM, key="nh_nhom", required=True, label_visibility="collapsed",
+        format_func=lambda g: f"{g} · {dem[g]}",
+        help="Hoàn tất thủ tục: đã nộp hồ sơ, đang thanh toán học phí / thu giấy tờ, chưa bấm "
+             "Nhập học · Chính thức nhập học: đã bấm Nhập học (và học sinh cũ lên lớp)")
     top = st.container(horizontal=True, vertical_alignment="center", gap="small", key="nh_loc")
     q = top.text_input("Tìm kiếm", icon=":material/search:", key="nh_q", width="stretch",
                        label_visibility="collapsed",
@@ -575,8 +657,9 @@ def filters() -> pd.DataFrame:
     top.segmented_control("Hiển thị", ["Thẻ", "Bảng"], key="nh_kieu", required=True,
                           default="Thẻ", label_visibility="collapsed",
                           help="Thẻ: xem nhanh từng em · Bảng: sắp xếp theo cột, chọn nhiều dòng")
-    dang_hoc = nh[~nh["TinhTrangHS"].isin(["Rút hồ sơ", "Không học tiếp"])]
-    view = dang_hoc if tt == DANG_HOC else nh if tt == "Tất cả" else nh[nh["TinhTrangHS"] == tt]
+    goc = nh if nhom == TAT_CA else nh[nh["Nhom"] == nhom]
+    dang_hoc = goc[~goc["TinhTrangHS"].isin(["Rút hồ sơ", "Không học tiếp"])]
+    view = dang_hoc if tt == DANG_HOC else goc if tt == "Tất cả" else goc[goc["TinhTrangHS"] == tt]
     if khoi != "Tất cả":
         view = view[view["KhoiPH"] == khoi]
     if gt_loc != "Tất cả":
@@ -599,13 +682,21 @@ def filters() -> pd.DataFrame:
         view = view[services.ho_so_thieu_tin(view)]
         ui.chip_loc("Hồ sơ còn thiếu thông tin (mức hoàn thiện dưới 100%)", "nh_thieu_tin",
                     lambda: S.update(nh_thieu_tin=False), len(view))
-    S["_nh_filter"] = (khoi, lop, tt, gt_loc, q, bool(S.get("nh_thieu_tin")))
+    S["_nh_filter"] = (nhom, khoi, lop, tt, gt_loc, q, bool(S.get("nh_thieu_tin")))
+    S["_nh_goc_rong"] = nhom if goc.empty else ""
     return view.sort_values(["LopHoc", "HoTen"]).reset_index(drop=True)
 
 
 
 
 def render_left(view: pd.DataFrame, selected: str | None):
+    rong = S.get("_nh_goc_rong")
+    if rong:  # danh sách này chưa có em nào (không phải do bộ lọc)
+        ui.empty_state("how_to_reg" if rong == NHOM[0] else "school", f"Chưa có học sinh ở {rong}",
+                       "Học sinh vào đây khi chuyển sang Nộp hồ sơ ở Data tuyển sinh."
+                       if rong == NHOM[0] else
+                       "Bấm Nhập học ở Hoàn tất thủ tục để chuyển em sang đây.")
+        return
     if S.get("nh_kieu") == "Bảng":
         bang(view)
     else:
@@ -621,6 +712,13 @@ def bang(view: pd.DataFrame):
         "Khối": view["KhoiPH"], "Lớp": view["LopHoc"], "Chế độ": view["NoiTruBanTru"],
         "Tình trạng": ui.tag_col(view["TinhTrangHS"]), "Hoàn thiện": view["HoanThien"],
         "SĐT": view["DienThoaiSLL"]})
+    if S.get("nh_nhom") == services.NHOM_THU_TUC:  # thủ tục còn thiếu: học phí · giấy tờ
+        rs = view.to_dict("records")
+        hp = [services.hoc_phi(r) for r in rs]
+        hien.insert(6, "Học phí", ["Đã đủ" if t == "du" else "Chưa đóng" if t == "chua" else
+                                   "Còn " + (f"{c:,.0f}".replace(",", ".") if c else "thiếu")
+                                   for t, c in hp])
+        hien.insert(7, "Giấy tờ thiếu", [len(services.tien_do_giay_to(r)[2]) for r in rs])
     chon = ui.bang_chon(hien, "nh_bang", {
         "Họ tên": st.column_config.TextColumn(width="medium", pinned=True),
         "Ngày sinh": st.column_config.TextColumn(width="small"),
@@ -633,7 +731,7 @@ def bang(view: pd.DataFrame):
     loi = S.pop("nh_bang_loi", None)
     if loi:  # lần xếp trước dừng giữa chừng: giữ thông báo sau khi tải lại
         xong, tong, lop_loi, e = loi
-        viec = lop_loi if str(lop_loi).startswith("giấy tờ") else f"lớp {lop_loi}"
+        viec = lop_loi if str(lop_loi).startswith(("giấy tờ", "nhập học")) else f"lớp {lop_loi}"
         st.warning(f"Đã ghi **{xong}/{tong}** em ({viec}) thì bị lỗi kết nối. Bấm lại lần nữa "
                    "(chọn lại nếu cần) — em đã ghi xong sẽ được bỏ qua.",
                    icon=":material/sync_problem:")
@@ -647,7 +745,7 @@ def bang(view: pd.DataFrame):
     if len(chon) == 1:
         thanh.button("Mở hồ sơ", icon=":material/open_in_full:", type="primary",
                      on_click=open_record, args=(chon[0],), key="nh_bang_mo")
-    xuat = view[view["id"].isin(chon)].drop(columns=["HoanThien", "KhoiPH"], errors="ignore")
+    xuat = view[view["id"].isin(chon)].drop(columns=["HoanThien", "KhoiPH", "Nhom"], errors="ignore")
     thanh.download_button(f"Xuất VEMIS ({len(chon)})", lambda: export_vemis.to_bytes(xuat),
                           file_name=f"VEMIS_chon_{nam_hoc}.xlsx", mime=ui.XLSX,
                           icon=":material/download:", on_click="ignore", key="nh_bang_vemis")
@@ -673,8 +771,25 @@ def bang(view: pd.DataFrame):
                      disabled=not gt or bo_qua == len(chon), width="stretch",
                      icon=":material/check:"):
             _thu_giay_to_nhieu(recs, them, ngay)
+    chon_df = view[view["id"].isin(chon)]
+    cho = chon_df[(chon_df["Nhom"] == services.NHOM_THU_TUC)
+                  & ~chon_df["TinhTrangHS"].isin(services.NGHI)]
+    if len(cho):
+        with thanh.popover(f"Nhập học ({len(cho)})", icon=":material/how_to_reg:"):
+            recs = cho.to_dict("records")
+            chua_xong = sum(bool(services.con_thieu(r)) for r in recs)
+            bo_qua = len(chon) - len(cho)
+            st.caption(f"Chuyển **{len(cho)} em** sang **Chính thức nhập học** (tình trạng hồ sơ → "
+                       "Đã nhập học; Data tuyển sinh → bước Nhập học)."
+                       + (f" {bo_qua} em đã chính thức / đã nghỉ — bỏ qua." if bo_qua else ""))
+            if chua_xong:
+                st.warning(f"{chua_xong} em chưa hoàn tất thủ tục (học phí / giấy tờ) — vẫn "
+                           "nhập học được, phần còn thiếu tiếp tục theo dõi.",
+                           icon=":material/warning:")
+            if st.button(f"Xác nhận nhập học {len(cho)} em", type="primary", key="nh_bang_nh_go",
+                         width="stretch", icon=":material/check:"):
+                _nhap_hoc_nhieu(recs)
     with thanh.popover("Xếp lớp", icon=":material/school:"):
-        chon_df = view[view["id"].isin(chon)]
         khois = {str(k) for k in chon_df["Khoi"] if str(k)}
         lops = sorted({x for x in ui.df(NHAP_HOC, nam_hoc)["LopHoc"] if x})
         goi_y = services.lop_cua_khoi(lops, khois)
@@ -710,6 +825,26 @@ def _thu_giay_to_nhieu(recs: list[dict], them: dict, ngay):
                                                           if bo_qua else ""))
     st.toast(f"Đã ghi nhận {ten} cho {xong} em" + (f" · {bo_qua} em đã có" if bo_qua else ""),
              icon=":material/check_circle:")
+    st.rerun()
+
+
+def _nhap_hoc_nhieu(recs: list[dict]):
+    """Nhập học hàng loạt (vd chuyển cả lớp đã học sang Chính thức nhập học)."""
+    try:
+        with st.spinner(f"Đang xác nhận nhập học {len(recs)} em…"):
+            xong, bo_qua = services.xac_nhan_nhap_hoc_nhieu(storage, recs, ui.current_user(),
+                                                            ts_buoc)
+    except services.LoiGiuaChung as e:
+        ui.invalidate()
+        ui.ghi_nhat_ky(f"Nhập học {e.xong}/{e.tong} em (dừng vì lỗi)")
+        S["nh_bang_loi"] = (e.xong, e.tong, "nhập học", e.loi)
+        st.rerun()
+    except ValueError as e:
+        st.error(str(e), icon=":material/error:")
+        return
+    ui.invalidate()
+    ui.ghi_nhat_ky(f"Nhập học {xong} em" + (f" (bỏ qua {bo_qua})" if bo_qua else ""))
+    st.toast(f"{xong} em đã chính thức nhập học", icon=":material/how_to_reg:")
     st.rerun()
 
 
@@ -805,7 +940,14 @@ def render_right(item_id: str | None):
         with tab, st.container(border=True, height=560):
             values.update(render_tab(name, groups, rec, prefix))
 
-    bar = st.columns(4, gap="small")
+    thu_tuc = not new and not services.la_chinh_thuc(
+        rec, ts_buoc.get(str(rec.get("TuyenSinhID") or ""), "")) \
+        and rec.get("TinhTrangHS") not in services.NGHI
+    bar = st.columns(5 if thu_tuc else 4, gap="small")
+    if thu_tuc and bar[4].button("Nhập học", icon=":material/how_to_reg:", width="stretch",
+                                 type="primary", key="nh_nhap_bot",
+                                 help="Hoàn tất thủ tục: chuyển em sang Chính thức nhập học"):
+        mo_sau(nhap_hoc_dialog, rec)
     if not new:
         if bar[0].button("Thu hồ sơ", icon=":material/folder_open:", width="stretch"):
             mo_sau(thu_ho_so_dialog, rec)
@@ -817,8 +959,8 @@ def render_right(item_id: str | None):
                          key="rut_bot", help="Học sinh nghỉ / không nhập học nữa: hồ sơ được giữ "
                                              "lại với tình trạng Rút hồ sơ"):
             mo_sau(rut_dialog, rec)
-    save_bottom = bar[3].button("Lưu hồ sơ", type="primary", icon=":material/save:",
-                                key="save_bot", width="stretch")
+    save_bottom = bar[3].button("Lưu hồ sơ", type="secondary" if thu_tuc else "primary",
+                                icon=":material/save:", key="save_bot", width="stretch")
 
     confirmed = S.pop("_nh_dup_ok", False)
     if save_top or save_bottom or confirmed:
@@ -1123,11 +1265,13 @@ def render_page():
                    shortcut="Alt+N",
                    type="primary", help="Thêm học sinh nhập học không qua Data tuyển sinh · phím tắt Alt+N")
 
-    chua_co = ts[(ts["TrangThai"] == "Nhập học") & ~ts["id"].isin(nh["TuyenSinhID"])]
+    chua_co = ts[ts["TrangThai"].isin(["Nộp hồ sơ", "Nhập học"])
+                 & ~ts["id"].isin(nh["TuyenSinhID"])]
     if len(chua_co):
         c1, c2 = st.columns([4, 1], vertical_alignment="center")
-        c1.info(f"**{len(chua_co)} học sinh** đã xác nhận nhập học nhưng chưa có hồ sơ.",
-                icon=":material/info:")
+        c1.info(f"**{len(chua_co)} học sinh** đã nộp hồ sơ / nhập học ở Data tuyển sinh nhưng chưa "
+                "có hồ sơ nhập học (em nộp hồ sơ vào Hoàn tất thủ tục, em đã nhập học vào Chính "
+                "thức nhập học).", icon=":material/info:")
         if c2.button("Tạo hồ sơ", icon=":material/sync:", width="stretch"):
             bar = st.progress(0.0, text="Đang tạo hồ sơ…")
             n = ui.mutate(services.tao_ho_so_hang_loat, storage,
@@ -1154,7 +1298,7 @@ def render_page():
         view = filters()
         render_left(view, qp.get("id"))
 
-    export = view.drop(columns=["HoanThien", "KhoiPH"], errors="ignore")
+    export = view.drop(columns=["HoanThien", "KhoiPH", "Nhom"], errors="ignore")
     export_slot.download_button(
         f"Xuất VEMIS ({len(view)})", lambda: export_vemis.to_bytes(export),
         file_name=f"DanhSachHocSinh_{nam_hoc}.xlsx", mime=ui.XLSX,

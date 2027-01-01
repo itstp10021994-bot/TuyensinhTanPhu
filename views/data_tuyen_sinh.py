@@ -142,9 +142,11 @@ STEP_COLOR = {s: ui.STATUS[s]["hex"] for s in TRANG_THAI if "hex" in ui.STATUS.g
 def set_step(item_id: str, step: str):
     if ui.mutate(services.set_trang_thai, storage, item_id, step, nguoi=ui.current_user(),
                  success=f"Đã chuyển sang {step}") is not None:
-        if step == "Nhập học":
-            st.toast("Đã tạo hồ sơ nhập học. Bổ sung thông tin ở mục Hồ sơ nhập học.",
-                     icon=":material/school:")
+        if step == "Nộp hồ sơ":
+            st.toast("Đã tạo hồ sơ nhập học — thu học phí, giấy tờ ở Hồ sơ nhập học → Hoàn tất "
+                     "thủ tục.", icon=":material/assignment_ind:")
+        elif step == "Nhập học":
+            st.toast("Em đã sang Hồ sơ nhập học → Chính thức nhập học.", icon=":material/school:")
         S.ts_v += 1
         st.rerun()
 
@@ -152,10 +154,11 @@ def set_step(item_id: str, step: str):
 def _chuyen_nhanh(r: dict):
     """Nút trên thẻ: Tư vấn -> Nộp hồ sơ, một lần bấm; nhớ trạng thái cũ để Hoàn tác."""
     ten = r["HoTenHS"] or "học sinh"
+    co_nh = str(r["id"]) in set(ui.df(NHAP_HOC)["TuyenSinhID"].astype(str))
     if ui.mutate(services.set_trang_thai, storage, r["id"], "Nộp hồ sơ", nguoi=ui.current_user(),
                  success=f"Đã chuyển {ten} sang Nộp hồ sơ") is not None:
         S["ts_hoan_tac"] = {"id": r["id"], "ten": ten, "cu": r["TrangThai"] or "Tư vấn",
-                            "nguoi": r.get("NguoiNhanHoSo") or ""}
+                            "nguoi": r.get("NguoiNhanHoSo") or "", "nh_moi": not co_nh}
         S.ts_v += 1
 
 
@@ -163,8 +166,7 @@ def _nhap_hoc_nhanh(r: dict):
     """Nút trên thẻ: Nộp hồ sơ -> Nhập học (đã bấm xác nhận) — tạo hồ sơ nhập học, không hoàn tác."""
     if ui.mutate(services.set_trang_thai, storage, r["id"], "Nhập học", nguoi=ui.current_user(),
                  success=f"Đã chuyển {r['HoTenHS'] or 'học sinh'} sang Nhập học") is not None:
-        st.toast("Đã tạo hồ sơ nhập học. Bổ sung thông tin ở mục Hồ sơ nhập học.",
-                 icon=":material/school:")
+        st.toast("Em đã sang Hồ sơ nhập học → Chính thức nhập học.", icon=":material/school:")
         S.pop("ts_hoan_tac", None)
         S.ts_v += 1
 
@@ -172,7 +174,7 @@ def _nhap_hoc_nhanh(r: dict):
 def _hoan_tac():
     h = S.pop("ts_hoan_tac", None)
     if h and ui.mutate(services.hoan_tac_buoc, storage, h["id"], "Nộp hồ sơ", h["cu"], h["nguoi"],
-                       success=f"Đã hoàn tác: {h['ten']} về {h['cu']}") is not None:
+                       xoa_ho_so_moi=h.get("nh_moi", False), success=f"Đã hoàn tác: {h['ten']} về {h['cu']}") is not None:
         S.ts_v += 1
 
 
@@ -188,6 +190,13 @@ def _thanh_hoan_tac():
         st.button("Hoàn tác", icon=":material/undo:", on_click=_hoan_tac, key="ts_undo")
         st.button("Đóng", type="tertiary", key="ts_undo_x",
                   on_click=lambda: S.pop("ts_hoan_tac", None))
+
+
+def _ho_so_cua(ts_id) -> dict | None:
+    """Hồ sơ nhập học của một liên hệ (đọc từ bộ nhớ đệm, không gọi SharePoint)."""
+    df = ui.df(NHAP_HOC)
+    hit = df[df["TuyenSinhID"].astype(str) == str(ts_id)]
+    return None if hit.empty else hit.iloc[0].to_dict()
 
 
 def card(r: dict, selected: bool):
@@ -212,8 +221,16 @@ def card(r: dict, selected: bool):
         elif nxt_nhanh == "Nhập học":
             with st.popover("Chuyển sang Nhập học", icon=":material/school:", key=f"nhanh_nh_{rid}",
                             help="Chuyển sang Nhập học"):
-                st.caption(f"Chuyển **{r['HoTenHS'] or 'học sinh'}** sang Nhập học và tạo "
-                           "hồ sơ nhập học cho em.")
+                st.caption(f"**{r['HoTenHS'] or 'Học sinh'}** chính thức nhập học: hồ sơ nhập "
+                           "học của em sang danh sách **Chính thức nhập học**.")
+                hs = _ho_so_cua(rid)
+                if hs is not None:
+                    thieu = services.con_thieu(hs)
+                    if thieu:
+                        st.warning("Chưa hoàn tất thủ tục: " + "; ".join(thieu),
+                                   icon=":material/warning:")
+                    ui.page_link("views/ho_so_nhap_hoc.py", label="Mở hồ sơ (học phí, giấy tờ)",
+                                 icon=":material/assignment_ind:", query_params={"id": hs["id"]})
                 st.button("Xác nhận nhập học", type="primary", key=f"nhanh_nh_ok_{rid}",
                           icon=":material/check:", on_click=_nhap_hoc_nhanh, args=(r,),
                           width="stretch")
@@ -315,6 +332,10 @@ def render_right(item_id: str | None):
         nxt = ui.next_step(step)
         if nxt:
             label = "Xác nhận nhập học" if nxt == "Nhập học" else f"Chuyển sang {nxt}"
+            hs = _ho_so_cua(item_id) if nxt == "Nhập học" else None
+            if hs is not None and services.con_thieu(hs):
+                st.caption(":material/warning: Chưa hoàn tất thủ tục: "
+                           + "; ".join(services.con_thieu(hs)))
             if st.button(label, type="primary", icon=ui.STATUS[nxt]["icon"], key="ts_buoc_tiep"):
                 set_step(item_id, nxt)
         elif step == "Rút hồ sơ":
@@ -354,7 +375,7 @@ def render_right(item_id: str | None):
             nh = ui.df(NHAP_HOC)
             mine = nh[nh["TuyenSinhID"] == item_id]
             if mine.empty:
-                st.caption("Được tạo tự động khi xác nhận **Nhập học**.")
+                st.caption("Được tạo tự động khi chuyển sang **Nộp hồ sơ**.")
             else:
                 pct = float(services.completeness(mine).iloc[0])
                 st.progress(pct, text=f"Hoàn thiện {pct:.0%}")

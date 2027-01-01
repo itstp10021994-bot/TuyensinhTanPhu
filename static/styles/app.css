@@ -474,3 +474,10 @@ div[role="dialog"] {border: 1px solid var(--glass-edge);}
   font-size: 1.05em; letter-spacing: normal; text-transform: none; white-space: nowrap;
   font-feature-settings: "liga"; -webkit-font-feature-settings: "liga"; display: inline-block;
   vertical-align: -0.15em;}
+
+/* Xác nhận nhập học: danh sách kiểm thủ tục (học phí, giấy tờ) — 2.32.0 */
+.tp-kiem {list-style: none; margin: .25rem 0 .5rem; padding: 0; display: grid; gap: .35rem;}
+.tp-kiem li {display: flex; align-items: center; gap: .5rem; font-size: .95rem;}
+.tp-kiem li::before {font-family: "Material Symbols Rounded"; font-size: 1.25rem; line-height: 1;}
+.tp-kiem li.ok::before {content: "check_circle"; color: var(--success);}
+.tp-kiem li.no::before {content: "error"; color: var(--warning);}

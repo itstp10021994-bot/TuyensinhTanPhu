@@ -58,7 +58,8 @@ KHOI = tuple(str(i) for i in range(1, 13))
 CHE_DO = ("Nội trú", "Bán trú", "Ngoại trú")
 GIOI_TINH = ("Nam", "Nữ")
 # Tình trạng của hồ sơ nhập học (theo list cũ)
-TINH_TRANG_HS = ("Đang nhập hồ sơ", "Đang đóng phí", "Đã đóng phí", "Học tiếp",
+# "Đã nhập học" (2.32.0): đã bấm Nhập học sau khi hoàn tất thủ tục — Chính thức nhập học
+TINH_TRANG_HS = ("Đang nhập hồ sơ", "Đang đóng phí", "Đã đóng phí", "Đã nhập học", "Học tiếp",
                  "Không học tiếp", "Rút hồ sơ")
 NGUON = ("Ban TS đến trường tư vấn", "Bạn bè - Người thân", "Quảng cáo tự động", "Mạng xã hội",
          "Hotline", "Trực tiếp", "Gần nhà", "Tự tìm hiểu", "PHHS trường giới thiệu",

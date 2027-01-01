@@ -387,7 +387,8 @@ def nh_tinhtrang(c: Ctx) -> Result:
     t.columns.name = None
     t = _total_row(t, "Khối")
     return Result(t, [(k, int((df["TT"] == k).sum())) for k in
-                      ("Đang nhập hồ sơ", "Đang đóng phí", "Đã đóng phí", "Rút hồ sơ")],
+                      ("Đang nhập hồ sơ", "Đang đóng phí", "Đã đóng phí", "Đã nhập học",
+                       "Rút hồ sơ")],
                   {"kind": "stack_cat", "data": df.groupby(["Khoi", "TT"]).size().reset_index(
                       name="Số HS").rename(columns={"Khoi": "Khối", "TT": "Tình trạng"}),
                    "x": "Khối", "y": "Số HS", "color": "Tình trạng"})

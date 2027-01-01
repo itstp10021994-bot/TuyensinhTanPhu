@@ -1,4 +1,4 @@
-# Quy trình thao tác & quy tắc nghiệp vụ (2.29.0)
+# Quy trình thao tác & quy tắc nghiệp vụ (2.32.0)
 
 Tài liệu cho nhân viên tuyển sinh / giáo vụ và người bảo trì app: luồng thao tác thường ngày,
 số lần bấm, quy tắc xử lý khi ghi hàng loạt, trạng thái màn hình và kiểm thử.
@@ -6,17 +6,42 @@ số lần bấm, quy tắc xử lý khi ghi hàng loạt, trạng thái màn h�
 ## 1. Luồng chính
 
 ```
-Liên hệ (Data tuyển sinh) ─► Tư vấn ─► Nộp hồ sơ ─► Nhập học ─► Hồ sơ nhập học
-                                  │           │            │        (xếp lớp, thu giấy tờ,
-                                  └───────────┴────────────┴─► Rút hồ sơ (cần lý do)   học phí, xe, nội trú)
+Data tuyển sinh: Tư vấn ─► Nộp hồ sơ ─────────────────────────────────► Nhập học
+                              │  (app tạo hồ sơ nhập học)                     ▲
+                              ▼                                               │ bấm Nhập học
+Hồ sơ nhập học:   [Hoàn tất thủ tục]  Thanh toán học phí · Thu hồ sơ ─────────┘
+                                                                       ─► [Chính thức nhập học]
+                  (xếp lớp, xe, nội trú, VEMIS làm được ở cả hai danh sách)
+Mọi bước ─► Rút hồ sơ (cần lý do)
 ```
+
+**Hoàn tất thủ tục / Chính thức nhập học (2.32.0)** — hai danh sách đầu trang Hồ sơ nhập học (kèm
+*Tất cả*), số em ghi ngay trên nút:
+- Chuyển sang **Nộp hồ sơ** ở Data tuyển sinh → app tạo hồ sơ nhập học ("Đang nhập hồ sơ") → em vào
+  **Hoàn tất thủ tục**. Thẻ có sẵn nút *Học phí* · *Thu hồ sơ* (chỉ hiện khi còn thiếu) · *Nhập học*.
+- Bấm **Nhập học** (trên thẻ, trong hồ sơ, hoặc Bảng → tick nhiều em → Nhập học) → hộp xác nhận
+  liệt kê học phí / giấy tờ; còn thiếu vẫn cho *Vẫn nhập học* (vd bổ sung sau) nhưng nói rõ thiếu gì.
+  Kết quả: tình trạng hồ sơ **Đã nhập học**, liên hệ Data tuyển sinh sang bước **Nhập học**.
+- Chưa bấm Nhập học thì em ở lại Hoàn tất thủ tục, kể cả khi đã đóng đủ phí / thu đủ giấy tờ.
+- Bấm *Nhập học* ở Data tuyển sinh cũng đưa em sang Chính thức (có nhắc nếu thủ tục chưa xong).
+
+**Quy tắc "chính thức"** (`services.la_chinh_thuc`): tình trạng hồ sơ *Đã nhập học* hoặc *Học tiếp*
+(học sinh cũ lên lớp), **hoặc** liên hệ Data tuyển sinh đã ở bước *Nhập học* (hồ sơ tạo trước
+2.32.0 — khi đó hồ sơ chỉ được tạo lúc bấm Nhập học). Không thêm cột SharePoint; chỉ thêm giá trị
+*Đã nhập học* cho cột Tình trạng hồ sơ (cột cho phép điền giá trị mới).
+
+**Học phí** (`hoc_phi`): *đủ* = tình trạng Đã đóng phí, hoặc phải thanh toán > 0 và còn lại = 0;
+*đang đóng* = đã nhập số tiền, còn lại > 0; *chưa* = chưa nhập gì. Lưu học phí của em đã chính thức
+giữ nguyên tình trạng (đóng nốt phí không đưa em về Hoàn tất thủ tục).
 
 | Việc thường ngày | Cách làm nhanh nhất | Số lần bấm |
 |---|---|---|
 | Thêm liên hệ | **Alt+N** (hoặc nút Thêm liên hệ) → nhập → *Lưu và thêm tiếp* | 1 + nhập |
 | Tìm học sinh | **Ctrl/⌘+K** hoặc **/** → gõ (có dấu / không dấu) | 0 chuột |
 | Tư vấn → Nộp hồ sơ | nút **Nộp hồ sơ** trên thẻ (có **Hoàn tác**) | 1 |
-| Nộp hồ sơ → Nhập học | nút **Nhập học** trên thẻ → Xác nhận | 2 |
+| Thu học phí / giấy tờ em đang làm thủ tục | Hồ sơ nhập học → *Hoàn tất thủ tục* → nút **Học phí** / **Thu hồ sơ** trên thẻ | 1 + nhập |
+| Nhập học chính thức | nút **Nhập học** trên thẻ (Hoàn tất thủ tục) → Xác nhận | 2 |
+| Nhập học cả nhóm | Bảng → tick → **Nhập học (n)** → Xác nhận | 2 + tick |
 | Chuyển bước nhiều em | Bảng → tick → Chuyển bước | 3 + tick |
 | Xếp lớp một em | nút **Xếp lớp** trên thẻ chưa có lớp → chọn → Lưu | 3 |
 | Xếp lớp cả nhóm | Bảng → tick → Xếp lớp → chọn / gõ lớp → Xếp | 3 + tick |
@@ -57,9 +82,10 @@ thứ tự ("nguy va" ra Nguyễn Văn; "an" không ra Trần); dãy số (SĐT,
 nhận được bỏ khỏi *Cần bổ sung*; *Đã thu đủ* vẫn do nhân viên xác nhận; ngày nộp, người nhận hồ sơ chỉ
 điền khi đang trống.
 
-**Hoàn tác chuyển bước nhanh**: chỉ cho Tư vấn → Nộp hồ sơ (không tạo bản ghi khác); trả lại bước và
-người nhận hồ sơ cũ; từ chối nếu em đó đã được chuyển sang bước khác. Nhập học không hoàn tác (đã tạo
-hồ sơ nhập học) nên luôn có bước xác nhận.
+**Hoàn tác chuyển bước nhanh**: chỉ cho Tư vấn → Nộp hồ sơ; trả lại bước và người nhận hồ sơ cũ;
+từ chối nếu em đó đã được chuyển sang bước khác. Hồ sơ nhập học vừa được tạo bởi chính lần chuyển đó
+bị xóa theo **chỉ khi chưa ai ghi gì** (chưa thu giấy tờ, chưa nhập học phí); có dữ liệu thì giữ.
+Nhập học không hoàn tác nên luôn có bước xác nhận.
 
 **Hạn bổ sung giấy tờ**: còn thiếu và đã qua hạn → *Quá hạn*; hạn trong 3 ngày tới → *Sắp đến hạn*;
 còn thiếu mà chưa có hạn / hạn còn xa → *Còn thiếu*. Bộ lọc **Giấy tờ** ở Hồ sơ nhập học dùng đúng

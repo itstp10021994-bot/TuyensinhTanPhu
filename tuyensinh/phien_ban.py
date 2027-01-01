@@ -8,6 +8,18 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.32.0", "01/01/2027", "Quy trình mới: Hoàn tất thủ tục → Chính thức nhập học", [
+        "Hồ sơ nhập học chia hai danh sách: Hoàn tất thủ tục (đã nộp hồ sơ, đang đóng học phí / "
+        "thu giấy tờ) và Chính thức nhập học (đã bấm Nhập học), kèm Tất cả; số em ghi trên nút.",
+        "Chuyển sang Nộp hồ sơ ở Data tuyển sinh là app tạo hồ sơ nhập học ngay, em vào Hoàn tất "
+        "thủ tục. Thẻ có nút Học phí, Thu hồ sơ, Nhập học — không phải mở hồ sơ.",
+        "Bấm Nhập học: hộp xác nhận cho biết học phí / giấy tờ còn thiếu (vẫn nhập học được nếu bổ "
+        "sung sau); em sang Chính thức nhập học, Data tuyển sinh tự sang bước Nhập học.",
+        "Chế độ Bảng: tick nhiều em → Nhập học cả nhóm; cột Học phí, Giấy tờ thiếu ở Hoàn tất thủ tục.",
+        "Học sinh đã bấm Nhập học từ trước vẫn nằm ở Chính thức nhập học. Đóng nốt học phí sau khi "
+        "nhập học không đưa em về Hoàn tất thủ tục. Hoàn tác Nộp hồ sơ xóa luôn hồ sơ vừa tạo nếu "
+        "chưa ghi gì.",
+    ]),
     ("2.31.0", "01/01/2027", "Phiếu sự kiện: chọn trường từ danh mục", [
         "Phiếu đăng ký sự kiện của phụ huynh: trường đang theo học chọn theo Tỉnh/Thành phố → "
         "Phường/Xã → Tên trường giống form Thêm liên hệ trong app (địa giới mới sau sáp nhập, tỉnh "

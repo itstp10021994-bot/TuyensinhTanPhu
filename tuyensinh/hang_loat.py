@@ -11,15 +11,19 @@ import re
 from datetime import date
 
 from . import services as sv
-from .schema import TUYEN_SINH
+from .schema import NHAP_HOC, TUYEN_SINH
 from .storage.base import Storage
 
 
 def hoan_tac_buoc(storage: Storage, item_id: str, buoc_moi: str, buoc_cu: str,
-                  nguoi_nhan_cu: str = "") -> dict:
-    """Hoàn tác một lần chuyển bước nhanh trên thẻ (chỉ Tư vấn -> Nộp hồ sơ: không tạo / đổi bản
-    ghi nào khác). Trả lại bước cũ và người nhận hồ sơ cũ (set_trang_thai điền khi chuyển sang
-    Nộp hồ sơ). Chỉ hoàn tác được khi em đó vẫn đang ở đúng bước vừa chuyển."""
+                  nguoi_nhan_cu: str = "", xoa_ho_so_moi: bool = False) -> dict:
+    """Hoàn tác một lần chuyển bước nhanh trên thẻ (chỉ Tư vấn -> Nộp hồ sơ). Trả lại bước cũ và
+    người nhận hồ sơ cũ (set_trang_thai điền khi chuyển sang Nộp hồ sơ). Chỉ hoàn tác được khi em
+    đó vẫn đang ở đúng bước vừa chuyển.
+
+    Từ 2.32.0 chuyển sang Nộp hồ sơ tạo hồ sơ nhập học: `xoa_ho_so_moi` (hồ sơ vừa được tạo bởi
+    chính lần chuyển đó) -> xóa luôn hồ sơ ấy, nhưng CHỈ khi chưa ai ghi gì vào (chưa thu giấy tờ,
+    chưa nhập học phí, vẫn "Đang nhập hồ sơ") — có dữ liệu thì giữ nguyên."""
     if buoc_moi != "Nộp hồ sơ":
         raise ValueError("Chỉ hoàn tác được lần chuyển sang Nộp hồ sơ.")
     rec = storage.get_item(TUYEN_SINH.name, item_id)
@@ -28,8 +32,15 @@ def hoan_tac_buoc(storage: Storage, item_id: str, buoc_moi: str, buoc_cu: str,
     if (rec.get("TrangThai") or "Tư vấn") != buoc_moi:
         raise ValueError(f"Không hoàn tác: {rec.get('HoTenHS') or 'học sinh'} đã được chuyển sang "
                          f"bước khác ({rec.get('TrangThai')}).")
-    return storage.update_item(TUYEN_SINH.name, item_id,
-                               {"TrangThai": buoc_cu, "NguoiNhanHoSo": nguoi_nhan_cu or ""})
+    rec = storage.update_item(TUYEN_SINH.name, item_id,
+                              {"TrangThai": buoc_cu, "NguoiNhanHoSo": nguoi_nhan_cu or ""})
+    nh = sv.nhap_hoc_of(storage, item_id) if xoa_ho_so_moi else None
+    if nh is not None and str(nh.get("TinhTrangHS") or "") == "Đang nhập hồ sơ" and not any(
+            not sv._empty(nh.get(k)) and str(nh.get(k)).strip()
+            for k in ("HoSoDaNop", "SoTienThanhToan", "TongDaThu", "SoTienConLai", "LopHoc")
+            if k != "LopHoc" or str(nh.get(k) or "") != str(rec.get("Khoi") or "")):
+        storage.delete_item(NHAP_HOC.name, nh["id"])
+    return rec
 
 
 class NhoDanhSach:

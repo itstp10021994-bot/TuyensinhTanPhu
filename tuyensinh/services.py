@@ -135,7 +135,7 @@ def save_tuyen_sinh(storage: Storage, data: dict, item_id: str | None = None) ->
             _che_do_tu_tuyen_sinh(storage, rec)
         if old.get("TrangThai") != rec.get("TrangThai"):
             rec = set_trang_thai(storage, item_id, rec["TrangThai"])
-        elif rec.get("TrangThai") == "Nhập học":
+        elif rec.get("TrangThai") in ("Nộp hồ sơ", "Nhập học"):
             sync_nhap_hoc(storage, rec)
         return rec
     rec = storage.create_item(TUYEN_SINH.name, clean)
@@ -148,7 +148,7 @@ def set_trang_thai(storage: Storage, item_id: str, trang_thai: str,
                    ly_do: str | None = None, nguoi: str = "", luu_tru: bool = True) -> dict:
     """Chuyển "Bước": Tư vấn → Nộp hồ sơ → Nhập học, hoặc Rút hồ sơ.
 
-    Khi chuyển sang "Nhập học" sẽ tạo hồ sơ trong Data_NhapHoc (nếu chưa có).
+    Khi chuyển sang "Nộp hồ sơ" / "Nhập học" sẽ tạo hồ sơ trong Data_NhapHoc (nếu chưa có).
     Lý do rút hồ sơ được ghi thêm vào "Nội dung đã trao đổi".
     """
     rec = storage.get_item(TUYEN_SINH.name, item_id)
@@ -162,8 +162,12 @@ def set_trang_thai(storage: Storage, item_id: str, trang_thai: str,
         upd["GhiChu"] = f"{rec.get('GhiChu') or ''}\n{note}".strip()
     buoc_cu = rec.get("TrangThai")
     rec = storage.update_item(TUYEN_SINH.name, item_id, upd)
-    if trang_thai == "Nhập học":
-        sync_nhap_hoc(storage, rec)
+    if trang_thai in ("Nộp hồ sơ", "Nhập học"):
+        # 2.32.0: hồ sơ nhập học có từ lúc Nộp hồ sơ (để thu học phí, giấy tờ — Hoàn tất thủ tục);
+        # bấm Nhập học -> hồ sơ thành "Đã nhập học" (Chính thức nhập học)
+        nh = sync_nhap_hoc(storage, rec)
+        if trang_thai == "Nhập học" and str(nh.get("TinhTrangHS") or "") in ("", *THU_TUC):
+            storage.update_item(NHAP_HOC.name, nh["id"], {"TinhTrangHS": DA_NHAP_HOC})
     if trang_thai == "Rút hồ sơ" and luu_tru and buoc_cu != "Rút hồ sơ":
         nh = nhap_hoc_of(storage, item_id)
         if nh is not None and nh.get("TinhTrangHS") != "Rút hồ sơ":
@@ -194,7 +198,7 @@ def nhap_hoc_prefill(ts: dict) -> dict:
         "LopHoc": ts.get("Khoi", ""),
         "Khoi": ts.get("Khoi", ""),
         "PhanHe": ts.get("PhanHe", ""),
-        "TinhTrangHS": "Đang nhập hồ sơ",
+        "TinhTrangHS": DA_NHAP_HOC if ts.get("TrangThai") == "Nhập học" else "Đang nhập hồ sơ",
         "HoTen": ts.get("HoTenHS", ""),
         "NgaySinh": ts.get("NgaySinh", ""),
         "GioiTinh": ts.get("GioiTinh", ""),
@@ -920,3 +924,8 @@ def completeness(df: pd.DataFrame) -> pd.Series:
 # Thao tác hàng loạt tách sang hang_loat.py (2.30.0) — xuất lại để services.<tên> dùng như cũ.
 from .hang_loat import (LoiGiuaChung, NhoDanhSach, chuyen_buoc_nhieu, hoan_tac_buoc,  # noqa: E402,F401
                         lop_cua_khoi, thu_giay_to_nhieu, xep_lop_nhieu)
+
+# Hoàn tất thủ tục -> Chính thức nhập học (2.32.0)
+from .thu_tuc import (CHINH_THUC, DA_NHAP_HOC, NGHI, NHOM_CHINH_THUC, NHOM_THU_TUC,  # noqa: E402,F401
+                      THU_TUC, con_thieu, hoc_phi, la_chinh_thuc, nhom, tinh_trang_sau_hoc_phi,
+                      xac_nhan_nhap_hoc, xac_nhan_nhap_hoc_nhieu)
