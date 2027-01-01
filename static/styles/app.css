@@ -528,3 +528,9 @@ div[role="dialog"] {border: 1px solid var(--glass-edge);}
 [class*="st-key-nh_ttbtn_"] {flex-wrap: wrap !important;}
 [class*="st-key-nh_ttbtn_"] > * {flex: 1 1 auto !important; min-width: max-content;}
 :is([class*="st-key-nhanh_hp_"], [class*="st-key-nhanh_hs_"]) button p {white-space: nowrap;}
+/* 2.32.3: nút chính trên thẻ (Xác nhận chính thức nhập học): chữ trắng trên dải màu, cao hơn */
+[class*="st-key-cards_"] [class*="st-key-nhanh_"] [data-testid="stBaseButton-primary"],
+[class*="st-key-cards_"] [class*="st-key-nhanh_"] [data-testid="stBaseButton-primary"] * {
+  color: #FFFFFF !important; border-color: transparent;}
+[class*="st-key-cards_"] [class*="st-key-nhanh_nhap_"] button {min-height: 36px; font-size: .86rem;
+  font-weight: 600;}

@@ -95,3 +95,7 @@ div[role="dialog"] {background: #0F161E !important; border: 1px solid rgba(255,2
 .st-key-ts_hoan_tac_bar [data-testid="stBaseButton-tertiary"], .st-key-ts_hoan_tac_bar [data-testid="stBaseButton-tertiary"] *
   {color: var(--text-2) !important;}
 .stApp:not(:has(.dk-hero)) [data-testid="stBaseButton-primary"] kbd {background: rgba(6,19,28,.14) !important;}
+/* 2.32.3: nút chính trên thẻ — chữ xanh đen trên dải sáng (tông tối) */
+[class*="st-key-cards_"] [class*="st-key-nhanh_"] [data-testid="stBaseButton-primary"],
+[class*="st-key-cards_"] [class*="st-key-nhanh_"] [data-testid="stBaseButton-primary"] * {
+  color: var(--on-grad) !important;}

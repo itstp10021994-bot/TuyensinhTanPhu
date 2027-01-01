@@ -16,6 +16,7 @@ LICH_SU: list[tuple[str, str, str, list[str]]] = [
         "Cửa sổ hồ sơ nhập học vừa màn hình laptop 1366×768 và màn 1920×1080: phần thông tin co "
         "theo chiều cao, thanh nút Thu hồ sơ · Thanh toán học phí · Lưu hồ sơ luôn thấy ở đáy.",
         "Nút Lưu hồ sơ trên thanh tiêu đề xanh: chữ trắng trên nền kính mờ, rõ ở cả tông sáng và tối.",
+        "Nút Xác nhận chính thức nhập học trên thẻ: chữ rõ trên dải màu ở tông sáng (trước bị chữ tối).",
     ]),
     ("2.32.2", "01/01/2027", "Tổng quan gọn hơn", [
         "Bỏ ô \"Tư vấn chậm\" khỏi Việc cần làm ở Tổng quan.",
