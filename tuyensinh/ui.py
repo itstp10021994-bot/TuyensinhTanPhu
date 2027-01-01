@@ -514,6 +514,51 @@ def phim_tat_tim() -> None:
         pass
 
 
+_TOI_MAC_DINH_JS = """
+export default function(component) {
+  // Giao diện TỐI là mặc định: trình duyệt chưa từng chọn giao diện -> ghi "Dark" cho mọi trang
+  // của app rồi tải lại MỘT lần. Ai đã bấm đổi sáng / tối thì giữ nguyên lựa chọn của họ.
+  const { data } = component;
+  const p = window.location.pathname;
+  try {
+    // Streamlit tự ghi "System" (theo máy) trước khi đoạn này chạy -> coi như CHƯA chọn
+    const chua = (v) => v === null || v === JSON.stringify("System");
+    if (!chua(localStorage.getItem("stActiveTheme-" + p + "-v2"))) return;
+    if (sessionStorage.getItem("tp_toi_md")) return;   // chống tải lại lặp
+    sessionStorage.setItem("tp_toi_md", "1");
+    let base = p.replace(/\\/$/, "");
+    for (const s of data.slugs) {
+      if (s && base.endsWith("/" + s)) { base = base.slice(0, base.length - s.length - 1); break; }
+    }
+    const paths = new Set([p, base + "/", base || "/"]);
+    for (const s of data.slugs) if (s) paths.add(base + "/" + s);
+    for (const x of paths) {
+      if (chua(localStorage.getItem("stActiveTheme-" + x + "-v2")))
+        localStorage.setItem("stActiveTheme-" + x + "-v2", JSON.stringify("Dark"));
+    }
+  } catch (e) { return; }   // trình duyệt chặn bộ nhớ: theo cài đặt máy như cũ
+  if (!data.dang_toi) window.location.reload();
+}
+"""
+_toi_mac_dinh = None
+
+
+def toi_mac_dinh(slugs: list[str]) -> None:
+    """Đặt giao diện tối làm mặc định cho trình duyệt chưa từng chọn (chạy một lần mỗi phiên)."""
+    global _toi_mac_dinh
+    if st.session_state.get("_toi_md_xong"):
+        return
+    st.session_state["_toi_md_xong"] = True
+    try:
+        if _toi_mac_dinh is None:
+            from streamlit.components.v2 import component
+            _toi_mac_dinh = component("ts_toi_mac_dinh", js=_TOI_MAC_DINH_JS)
+        _toi_mac_dinh(key="ts_toi_mac_dinh", height=0,
+                      data={"slugs": slugs, "dang_toi": st.context.theme.type == "dark"})
+    except Exception:  # noqa: BLE001 — chỉ là mặc định giao diện, không được làm hỏng trang
+        pass
+
+
 XOA_TS = ("Quản trị",)                  # được xóa liên hệ Data tuyển sinh
 XOA_NH = ("Quản trị", "Giáo vụ")       # được xóa hồ sơ nhập học
 

@@ -8,6 +8,12 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.28.1", "01/01/2027", "Giao diện tối là mặc định", [
+        "Lần đầu mở app (trình duyệt chưa từng chọn giao diện) tự chuyển sang giao diện tối "
+        "\"Neon glass\" — tải lại một lần, không lặp.",
+        "Ai đã bấm nút đổi sáng / tối thì giữ nguyên lựa chọn của người đó trên mọi trang. Biểu "
+        "mẫu gửi phụ huynh / GVCN vẫn luôn nền sáng.",
+    ]),
     ("2.28.0", "01/01/2027", "Giao diện tối \"Neon glass\": xanh ngọc – tím", [
         "Tông tối mới theo mẫu: nền đen xanh có quầng sáng xanh ngọc / tím, thẻ kính tối viền mảnh "
         "(rê chuột viền xanh ngọc phát sáng), số liệu lớn chữ chuyển màu xanh ngọc -> tím.",

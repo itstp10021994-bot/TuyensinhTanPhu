@@ -25,6 +25,8 @@ if "em" in st.query_params:  # phụ huynh cập nhật email (không cần đă
 
     ui_cap_nhat_email.trang_phhs(st.query_params["em"])
     st.stop()
+ui.toi_mac_dinh(["data-tuyen-sinh", "su-kien", "email-phu-huynh", "ho-so-nhap-hoc", "giay-to",
+                 "xu-huong", "noi-tru", "bao-cao", "cai-dat"])  # giao diện tối mặc định
 ui.lam_nong()  # dựng sẵn danh mục ở nền (lần mở hồ sơ đầu không phải chờ)
 _logo = ROOT / "static/logo_truong.png"
 _logo = str(_logo if _logo.exists() else ROOT / "static/logo.svg")
