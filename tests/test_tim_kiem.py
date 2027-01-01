@@ -180,3 +180,46 @@ def test_xep_lop_nhieu(kho, monkeypatch):
     with pytest.raises(sv.LoiGiuaChung) as e:
         sv.xep_lop_nhieu(k, nh, "10A2")
     assert (e.value.xong, e.value.tong) == (1, 4)
+
+
+# ---------------------------------------------------------------- thu giấy tờ hàng loạt
+from datetime import date  # noqa: E402
+
+
+def test_gop_giay_to_chi_them_khong_xoa():
+    cu = sv.ghi_ho_so(date(2026, 6, 23), {"Giấy khai sinh": "Bản sao"},
+                      ["Ảnh thẻ 3x4", "Học bạ"], date(2026, 7, 10))
+    moi = sv.gop_giay_to(cu, {"Ảnh thẻ 3x4": "Bản gốc", "Giấy khai sinh": "Bản gốc"},
+                         date(2027, 1, 1))
+    ngay, docs = sv.doc_ho_so(moi)
+    tt, bs, han = sv.doc_bo_sung(moi)
+    assert ngay == date(2026, 6, 23)                         # ngày nộp cũ giữ nguyên
+    assert docs["Giấy khai sinh"] == "Bản sao"               # giấy tờ cũ không bị đổi bản
+    assert docs["Ảnh thẻ 3x4"] == "Bản gốc"
+    assert (tt, bs, han) == ("bo_sung", ["Học bạ"], date(2026, 7, 10))  # chỉ bỏ cái vừa nhận
+    assert sv.gop_giay_to(moi, {"Ảnh thẻ 3x4": "Bản sao"}) is None       # đã có -> bỏ qua
+    # "Đã thu đủ" giữ nguyên; ô trống / NaN -> bắt đầu mới, không có giấy tờ "nan"
+    du = sv.ghi_ho_so(None, {"Học bạ": "Bản gốc"}, du=True)
+    assert sv.doc_bo_sung(sv.gop_giay_to(du, {"Ảnh thẻ 3x4": "Bản sao"}))[0] == "du"
+    t = sv.gop_giay_to(float("nan"), {"Ảnh thẻ 3x4": "Bản sao"}, date(2027, 1, 1))
+    assert sv.doc_ho_so(t) == (date(2027, 1, 1), {"Ảnh thẻ 3x4": "Bản sao"})
+
+
+def test_thu_giay_to_nhieu(kho):
+    k, ids = kho
+    for i in ids:
+        sv.set_trang_thai(k, i, "Nhập học")
+    recs = k.list_items(NHAP_HOC.name)
+    k.update_item(NHAP_HOC.name, recs[0]["id"], {"NguoiNhanHoSo": "Cô Hoa",
+                                                 "HoSoDaNop": "Ảnh thẻ 3x4 - Bản gốc"})
+    recs = k.list_items(NHAP_HOC.name)
+    assert sv.thu_giay_to_nhieu(k, recs, {"Ảnh thẻ 3x4": "Bản gốc"}, date(2027, 1, 1),
+                                "Thầy Nam") == (3, 1)
+    sau = {r["id"]: r for r in k.list_items(NHAP_HOC.name)}
+    assert sau[recs[0]["id"]]["NguoiNhanHoSo"] == "Cô Hoa"            # em đã có: không đụng
+    for r in recs[1:]:
+        s_ = sau[r["id"]]
+        assert "Ảnh thẻ 3x4" in sv.doc_ho_so(s_["HoSoDaNop"])[1]
+        assert s_["NguoiNhanHoSo"] in ("Thầy Nam", r.get("NguoiNhanHoSo"))
+    with pytest.raises(ValueError, match="Chưa chọn giấy tờ"):
+        sv.thu_giay_to_nhieu(k, recs, {})

@@ -8,6 +8,14 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.26.0", "01/01/2027", "Thu giấy tờ hàng loạt", [
+        "Hồ sơ nhập học — chế độ Bảng: tick chọn nhiều em → Thu giấy tờ → chọn giấy tờ (vd Giấy "
+        "khai sinh, bản gốc / bản sao) → ghi nhận cho cả nhóm một lần.",
+        "Chỉ THÊM: giấy tờ đã có của từng em giữ nguyên (kể cả bản gốc / sao); giấy tờ vừa nhận "
+        "được bỏ khỏi mục cần bổ sung; \"Đã thu đủ\" vẫn do nhân viên xác nhận. Ngày nộp, người "
+        "nhận hồ sơ chỉ điền khi đang trống. Em đã có đủ các giấy tờ đó được bỏ qua.",
+        "Mất kết nối giữa chừng: báo đã ghi x/y em, bấm lại chỉ ghi nốt các em còn lại.",
+    ]),
     ("2.25.0", "01/01/2027", "Xếp lớp nhanh và xếp lớp hàng loạt", [
         "Hồ sơ nhập học — chế độ Bảng: tick chọn nhiều em → Xếp lớp → chọn hoặc gõ lớp mới → xếp "
         "cả nhóm một lần (trước đây từng em, 4 lần bấm mỗi em). Báo trước em đã ở lớp đó (bỏ qua) "

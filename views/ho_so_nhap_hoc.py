@@ -611,8 +611,9 @@ def bang(view: pd.DataFrame):
     loi = S.pop("nh_bang_loi", None)
     if loi:  # lần xếp trước dừng giữa chừng: giữ thông báo sau khi tải lại
         xong, tong, lop_loi, e = loi
-        st.warning(f"Đã xếp **{xong}/{tong}** em vào lớp **{lop_loi}** thì bị lỗi kết nối. Bấm xếp "
-                   "lần nữa (chọn lại nếu cần) — em đã ở lớp đó sẽ được bỏ qua.",
+        viec = lop_loi if str(lop_loi).startswith("giấy tờ") else f"lớp {lop_loi}"
+        st.warning(f"Đã ghi **{xong}/{tong}** em ({viec}) thì bị lỗi kết nối. Bấm lại lần nữa "
+                   "(chọn lại nếu cần) — em đã ghi xong sẽ được bỏ qua.",
                    icon=":material/sync_problem:")
         ui.error_state(e, compact=True)
     thanh = st.container(horizontal=True, vertical_alignment="center", gap="small")
@@ -628,6 +629,28 @@ def bang(view: pd.DataFrame):
     thanh.download_button(f"Xuất VEMIS ({len(chon)})", lambda: export_vemis.to_bytes(xuat),
                           file_name=f"VEMIS_chon_{nam_hoc}.xlsx", mime=ui.XLSX,
                           icon=":material/download:", on_click="ignore", key="nh_bang_vemis")
+    with thanh.popover("Thu giấy tờ", icon=":material/fact_check:"):
+        chon_df = view[view["id"].isin(chon)]
+        recs = chon_df.to_dict("records")
+        can = list(dict.fromkeys(g for r in recs for g in services.giay_to_cua_hs(r)))
+        gt = st.multiselect("Giấy tờ đã nhận (cho tất cả em đang chọn)",
+                            can + [g for g in GIAY_TO_NHAP_HOC if g not in can],
+                            key="nh_bang_gt", placeholder="Chọn giấy tờ, vd Ảnh thẻ 3x4")
+        c1, c2 = st.columns(2, vertical_alignment="bottom")
+        ban = c1.segmented_control("Bản", ["Bản gốc", "Bản sao"], default="Bản gốc",
+                                   required=True, key="nh_bang_gt_ban")
+        ngay = c2.date_input("Ngày nộp", date.today(), format="DD/MM/YYYY", key="nh_bang_gt_ngay",
+                             help="Chỉ điền cho em chưa có ngày nộp")
+        them = {g: ban for g in gt}
+        bo_qua = sum(services.gop_giay_to(r.get("HoSoDaNop"), them) is None
+                     for r in recs) if them else 0
+        st.caption("Chỉ THÊM giấy tờ: giấy tờ đã có của từng em giữ nguyên; giấy tờ vừa nhận "
+                   "được bỏ khỏi mục cần bổ sung."
+                   + (f" {bo_qua} em đã có đủ các giấy tờ này — sẽ bỏ qua." if bo_qua else ""))
+        if st.button(f"Ghi nhận cho {len(chon) - bo_qua} em", type="primary", key="nh_bang_gt_go",
+                     disabled=not gt or bo_qua == len(chon), width="stretch",
+                     icon=":material/check:"):
+            _thu_giay_to_nhieu(recs, them, ngay)
     with thanh.popover("Xếp lớp", icon=":material/school:"):
         chon_df = view[view["id"].isin(chon)]
         khois = {str(k) for k in chon_df["Khoi"] if str(k)}
@@ -646,6 +669,28 @@ def bang(view: pd.DataFrame):
         if st.button(f"Xếp {len(chon) - da_o} em vào lớp {lop or '…'}", type="primary",
                      key="nh_bang_lop_go", disabled=not lop or da_o == len(chon), width="stretch"):
             _xep_lop_nhieu(view, chon, lop)
+
+
+def _thu_giay_to_nhieu(recs: list[dict], them: dict, ngay):
+    """Thu giấy tờ hàng loạt: chỉ thêm; lỗi giữa chừng báo rõ đã ghi bao nhiêu em."""
+    ten = ", ".join(them)
+    try:
+        with st.spinner(f"Đang ghi nhận giấy tờ cho {len(recs)} em…"):
+            xong, bo_qua = services.thu_giay_to_nhieu(storage, recs, them, ngay, nguoi_ky_nhan())
+    except services.LoiGiuaChung as e:
+        ui.invalidate()
+        ui.ghi_nhat_ky(f"Thu giấy tờ ({ten}) cho {e.xong}/{e.tong} em (dừng vì lỗi)")
+        S["nh_bang_loi"] = (e.xong, e.tong, f"giấy tờ: {ten}", e.loi)
+        st.rerun()
+    except ValueError as e:
+        st.error(str(e), icon=":material/error:")
+        return
+    ui.invalidate()
+    ui.ghi_nhat_ky(f"Thu giấy tờ ({ten}) cho {xong} em" + (f" (bỏ qua {bo_qua} em đã có)"
+                                                          if bo_qua else ""))
+    st.toast(f"Đã ghi nhận {ten} cho {xong} em" + (f" · {bo_qua} em đã có" if bo_qua else ""),
+             icon=":material/check_circle:")
+    st.rerun()
 
 
 def _xep_lop_nhieu(view: pd.DataFrame, ids: list, lop: str):

@@ -780,6 +780,52 @@ def ghi_ho_so(ngay: date | None, docs: dict[str, str], bo_sung: list[str] | None
     return "\n".join(lines)
 
 
+def gop_giay_to(text: str, them: dict[str, str], ngay: date | None = None) -> str | None:
+    """Thêm giấy tờ vừa nhận vào ô "Hồ sơ đã nộp" của một em — CHỈ THÊM, không xóa / không đổi
+    giấy tờ đã có (kể cả bản gốc / bản sao). Giấy tờ vừa nhận được bỏ khỏi "Cần bổ sung"; cờ
+    "Đã thu đủ" giữ nguyên (nhân viên tự xác nhận như khi thu lẻ). Ngày nộp cũ giữ nguyên, chưa
+    có thì lấy `ngay`. Em đã có đủ các giấy tờ này -> None (bỏ qua)."""
+    text = "" if _empty(text) else str(text)  # ô trống / NaN không thành giấy tờ "nan"
+    ngay0, docs = doc_ho_so(text)
+    moi = {g: (b or "Bản gốc") for g, b in them.items() if g and g not in docs}
+    if not moi:
+        return None
+    tt, bo_sung, han = doc_bo_sung(text)
+    docs = {**docs, **moi}
+    return ghi_ho_so(ngay0 or ngay, docs, [g for g in bo_sung if g not in docs], han, tt == "du")
+
+
+def thu_giay_to_nhieu(storage: Storage, recs: list[dict], them: dict[str, str],
+                      ngay: date | None = None, nguoi: str = "") -> tuple[int, int]:
+    """Thu cùng (các) giấy tờ cho nhiều em một lần (vd cả lớp nộp ảnh thẻ). Mỗi em ghi qua
+    cap_nhat_nhap_hoc như thu lẻ; ngày / người nhận hồ sơ chỉ điền khi đang trống; chưa có tình
+    trạng -> "Đang nhập hồ sơ". Trả về (số em đã ghi, số em bỏ qua vì đã có đủ); lỗi giữa chừng
+    -> LoiGiuaChung."""
+    if not them:
+        raise ValueError("Chưa chọn giấy tờ.")
+    viec = []
+    for r in recs:
+        text = gop_giay_to(r.get("HoSoDaNop"), them, ngay)
+        if text is None:
+            continue
+        upd = {"HoSoDaNop": text}
+        if _empty(r.get("NgayNhanHoSo")) and ngay:  # NaT là "trống" (bool(NaT) == True)
+            upd["NgayNhanHoSo"] = ngay
+        if _empty(r.get("NguoiNhanHoSo")) and nguoi:
+            upd["NguoiNhanHoSo"] = nguoi
+        if _empty(r.get("TinhTrangHS")):
+            upd["TinhTrangHS"] = "Đang nhập hồ sơ"
+        viec.append((r["id"], upd))
+    xong = 0
+    for i, upd in viec:
+        try:
+            cap_nhat_nhap_hoc(storage, i, upd)
+        except Exception as e:  # mất kết nối / flow giới hạn tốc độ giữa chừng
+            raise LoiGiuaChung(xong, len(viec), e) from e
+        xong += 1
+    return xong, len(recs) - len(viec)
+
+
 def rut_ho_so_nhap_hoc(storage: Storage, rec: dict, ly_do: str, nguoi: str = "",
                        luu_tru: bool = True) -> dict:
     """Rút hồ sơ sau khi đã nhập học: đánh dấu hồ sơ và chuyển Data tuyển sinh sang Rút hồ sơ."""
