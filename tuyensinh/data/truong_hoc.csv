@@ -302,7 +302,6 @@ Thành phố Bắc Ninh,Phường Đào Viên,Trường Trung học phổ thông
 Thành phố Bắc Ninh,Phường Đào Viên,Trường Trung học phổ thông Trần Hưng Đạo,THPT
 Thành phố Bắc Ninh,Phường Đồng Nguyên,Edison Schools Hanaka,
 Thành phố Bắc Ninh,Phường Đồng Nguyên,Trường Mầm non Thanh Hiền,Mầm non
-Thành phố Bắc Ninh,Phường Đồng Nguyên,Trường Mầm non Đồng Kỵ 2,Mầm non
 Thành phố Bắc Ninh,Phường Đồng Nguyên,Trường Mầm non Đồng Nguyên,Mầm non
 Thành phố Bắc Ninh,Phường Đồng Nguyên,Trường Mầm non Đồng Quang,Mầm non
 Thành phố Bắc Ninh,Phường Đồng Nguyên,Trường THPT Từ Sơn,THPT
@@ -364,11 +363,14 @@ Thành phố Bắc Ninh,Xã Tam Đa,Trường Trung học cơ sở Thụy Hòa,T
 Thành phố Bắc Ninh,Xã Tam Đa,Trường Trung học cơ sở Đông Phong,THCS
 Thành phố Bắc Ninh,Xã Trung Chính,Trường Mầm non Minh Tân,Mầm non
 Thành phố Bắc Ninh,Xã Trung Chính,Trường Mầm non Phú Lương,Mầm non
+Thành phố Bắc Ninh,Xã Trung Chính,Trường Mầm non Trừng Xá,Mầm non
 Thành phố Bắc Ninh,Xã Trung Chính,Trường THCS Phú Lương,THCS
 Thành phố Bắc Ninh,Xã Trung Chính,Trường THCS Quang Minh,THCS
 Thành phố Bắc Ninh,Xã Trung Chính,Trường Tiểu học Phú Lương,Tiểu học
 Thành phố Bắc Ninh,Xã Trung Chính,Trường Tiểu học Quang Minh,Tiểu học
+Thành phố Bắc Ninh,Xã Trung Chính,Trường Tiểu học Trừng Xá,Tiểu học
 Thành phố Bắc Ninh,Xã Trung Chính,Trường Tiểu học và Trung học cơ sở Trung Chính,Liên cấp
+Thành phố Bắc Ninh,Xã Trung Chính,Trường Trung học cơ sở Trừng Xá,THCS
 Thành phố Bắc Ninh,Xã Trung Kênh,Trường Mầm non An Thịnh,Mầm non
 Thành phố Bắc Ninh,Xã Trung Kênh,Trường Mầm non An Tập,Mầm non
 Thành phố Bắc Ninh,Xã Trung Kênh,Trường THCS Trung Kênh,THCS
@@ -384,7 +386,7 @@ Thành phố Bắc Ninh,Xã Tân Chi,Trường Mầm non Tân Chi,Mầm non
 Thành phố Bắc Ninh,Xã Tân Chi,Trường Tiểu học Lạc Vệ 1,Tiểu học
 Thành phố Bắc Ninh,Xã Tân Chi,Trường Tiểu học Lạc Vệ 2,Tiểu học
 Thành phố Bắc Ninh,Xã Tân Chi,Trường Tiểu học Tân Chi,Tiểu học
-Thành phố Bắc Ninh,Xã Tân Chi,Trường Trung học cơ sở Lạc Vệ,THCS
+Thành phố Bắc Ninh,Xã Tân Chi,Trường Trung học cơ sở Nguyễn Đình Xô,THCS
 Thành phố Bắc Ninh,Xã Tân Chi,Trường Trung học cơ sở Tân Chi,THCS
 Thành phố Bắc Ninh,Xã Vân Sơn,Van Son Junior Secondary School - Trường học cơ sổ xã Vân Son,THCS
 Thành phố Bắc Ninh,Xã Vân Sơn,Van Son primary school - Trường Tiểu Học xã Vân Sơn,Tiểu học
@@ -804,7 +806,10 @@ Thành phố Huế,Phường Mỹ Thượng,Trường Mầm non Phú Mỹ 1,Mầ
 Thành phố Huế,Phường Mỹ Thượng,Trường THCS Mỹ Thượng (Trụ sở chính),THCS
 Thành phố Huế,Phường Mỹ Thượng,Trường THCS Phú An,THCS
 Thành phố Huế,Phường Mỹ Thượng,Trường Tiểu học Phú Mỹ 1,Tiểu học
+Thành phố Huế,Phường Phong Dinh,Trường Mầm non Phong Bình 2,Mầm non
+Thành phố Huế,Phường Phong Dinh,Trường THCS Phong Bình,THCS
 Thành phố Huế,Phường Phong Dinh,Trường THCS Phong Hòa,THCS
+Thành phố Huế,Phường Phong Dinh,Trường Tiểu học Phong Bình,Tiểu học
 Thành phố Huế,Phường Phong Dinh,Trường Tiểu học Phước Mỹ,Tiểu học
 Thành phố Huế,Phường Phong Phú,Trường Trung học cơ sở Phú Thạnh,THCS
 Thành phố Huế,Phường Phong Điền,Trường Mầm Non Hoa Sen,Mầm non
@@ -869,11 +874,21 @@ Thành phố Huế,Xã Phú Vang,Trường Trung học phổ thông Nguyễn Sin
 Thành phố Huế,Xã Phú Vinh,Trường THCS Vinh Thanh,THCS
 Thành phố Huế,Xã Phú Vinh,Trường Tiểu Học Số 2 Vinh Thanh,Tiểu học
 Thành phố Huế,Xã Phú Vinh,Trường Tiểu Học số 1 Vinh Thanh,Tiểu học
+Thành phố Huế,Xã Quảng Điền,Trường Mầm Non Bình Minh,Mầm non
+Thành phố Huế,Xã Quảng Điền,Trường THCS Ngô Thế Lân,THCS
+Thành phố Huế,Xã Quảng Điền,Trường THCS Đặng Dung,THCS
+Thành phố Huế,Xã Quảng Điền,Trường THPT Nguyễn Chí Thanh,THPT
+Thành phố Huế,Xã Quảng Điền,Trường Tiểu học Số 1 Quảng Phước,Tiểu học
+Thành phố Huế,Xã Quảng Điền,Trường Tiểu học số 1 Thị Trấn Sịa,Tiểu học
+Thành phố Huế,Xã Quảng Điền,Trường Tiểu học số 2 Thị Trấn Sịa,Tiểu học
 Thành phố Huế,Xã Vinh Lộc,Trường THCS Vinh Hiền,THCS
 Thành phố Huế,Xã Vinh Lộc,Trường THCS Vinh Hưng,THCS
 Thành phố Huế,Xã Vinh Lộc,Trường THPT Vinh Lộc,THPT
 Thành phố Huế,Xã Vinh Lộc,Trường Tiểu học Vinh Hiền,Tiểu học
 Thành phố Huế,Xã Vinh Lộc,Trường Tiểu học Vĩnh Hưng 1,Tiểu học
+Thành phố Huế,Xã Đan Điền,Trường Mầm non Hoạ Mi 1,Mầm non
+Thành phố Huế,Xã Đan Điền,Trường THCS Nguyễn Hữu Đà,THCS
+Thành phố Huế,Xã Đan Điền,Trường Tiểu học số 1 Quảng Vinh,Tiểu học
 Thành phố Hà Nội,Phường Ba Đình,Mầm non Hoa Đào,Mầm non
 Thành phố Hà Nội,Phường Ba Đình,Mầm non cây nấm nhỏ,Mầm non
 Thành phố Hà Nội,Phường Ba Đình,Trường Mầm non 59,Mầm non
@@ -1163,6 +1178,8 @@ Thành phố Hà Nội,Phường Hà Đông,Trường Quốc tế Nhật Bản,
 Thành phố Hà Nội,Phường Hà Đông,Trường Quốc tế True North,
 Thành phố Hà Nội,Phường Hà Đông,Trường THPT Ngô Gia Tự,THPT
 Thành phố Hà Nội,Phường Hà Đông,Trường Tiểu học & Trung học cơ sở Hà Nội - Thăng Long,Liên cấp
+Thành phố Hà Nội,Phường Hà Đông,Trường Tiểu học Chu Văn An,Tiểu học
+Thành phố Hà Nội,Phường Hà Đông,Trường Tiểu học La Khê,Tiểu học
 Thành phố Hà Nội,Phường Hà Đông,Trường Tiểu học Lê Hồng Phong,Tiểu học
 Thành phố Hà Nội,Phường Hà Đông,Trường Tiểu học Lê Lợi,Tiểu học
 Thành phố Hà Nội,Phường Hà Đông,Trường Tiểu học Nguyễn Du,Tiểu học
@@ -1356,8 +1373,8 @@ Thành phố Hà Nội,Phường Phú Diễn,Trường Mầm non Phú Diễn A,M
 Thành phố Hà Nội,Phường Phú Diễn,Trường Mầm non Phúc Diễn,Mầm non
 Thành phố Hà Nội,Phường Phú Diễn,Trường Mầm non Sasuke Bắc Từ Liêm,Mầm non
 Thành phố Hà Nội,Phường Phú Diễn,Trường Phổ thông Hermann Gmeiner Hà Nội,THPT
-Thành phố Hà Nội,Phường Phú Diễn,Trường Tiểu học Hồ Tùng Mậu,Tiểu học
 Thành phố Hà Nội,Phường Phú Diễn,Trường Tiểu học Nguyễn Khả Trạc,Tiểu học
+Thành phố Hà Nội,Phường Phú Diễn,Trường Tiểu học Nguyễn Khả Trạc - Phân hiệu,Tiểu học
 Thành phố Hà Nội,Phường Phú Diễn,Trường Tiểu học Phú Diễn,Tiểu học
 Thành phố Hà Nội,Phường Phú Diễn,Trường Tiểu học Phúc Diễn,Tiểu học
 Thành phố Hà Nội,Phường Phú Diễn,Trường Trung học cơ sở Phú Diễn,THCS
@@ -1374,7 +1391,6 @@ Thành phố Hà Nội,Phường Phú Lương,Trường Trung học cơ sở Ph�
 Thành phố Hà Nội,Phường Phú Lương,Trường Trung học cơ sở Phú Lãm,THCS
 Thành phố Hà Nội,Phường Phú Lương,Trường Trung học cơ sở Phú Lương,THCS
 Thành phố Hà Nội,Phường Phú Lương,Trường Trung học phổ thông Trần Hưng Đạo - Hà Đông,THPT
-Thành phố Hà Nội,Phường Phú Thượng,Lớp Mầm non Cuộc sống xanh (Green Life Preschool),Mầm non
 Thành phố Hà Nội,Phường Phú Thượng,Rugby School Hanoi,
 Thành phố Hà Nội,Phường Phú Thượng,Singapore International School,
 Thành phố Hà Nội,Phường Phú Thượng,Trưòng Mầm non Phú Thượng,Mầm non
@@ -1456,6 +1472,7 @@ Thành phố Hà Nội,Phường Thanh Liệt,Trường Mầm non Yên Xá,Mầm
 Thành phố Hà Nội,Phường Thanh Liệt,Trường Mầm non xã Tân Triều,Mầm non
 Thành phố Hà Nội,Phường Thanh Liệt,Trường Tiểu học Chu Văn An,Tiểu học
 Thành phố Hà Nội,Phường Thanh Liệt,Trường Tiểu học Phạm Tu,Tiểu học
+Thành phố Hà Nội,Phường Thanh Liệt,Trường Tiểu học Tesla,Tiểu học
 Thành phố Hà Nội,Phường Thanh Liệt,Trường Tiểu học Thanh Xuân Nam,Tiểu học
 Thành phố Hà Nội,Phường Thanh Liệt,Trường Tiểu học Triều Khúc,Tiểu học
 Thành phố Hà Nội,Phường Thanh Liệt,Trường Tiểu học Tân Triều,Tiểu học
@@ -1540,7 +1557,8 @@ Thành phố Hà Nội,Phường Tây Mỗ,Trường Mầm non Lômônôxốp An
 Thành phố Hà Nội,Phường Tây Mỗ,Trường Mầm non Nhật Bản Haruki,Mầm non
 Thành phố Hà Nội,Phường Tây Mỗ,Trường Mầm non Những Cánh Diều Bay,Mầm non
 Thành phố Hà Nội,Phường Tây Mỗ,Trường Mầm non Nắng Xuân,Mầm non
-Thành phố Hà Nội,Phường Tây Mỗ,Trường Mầm non Tây Mỗ 3,Mầm non
+Thành phố Hà Nội,Phường Tây Mỗ,Trường Mầm non Tây Mỗ,Mầm non
+Thành phố Hà Nội,Phường Tây Mỗ,Trường Mầm non Tây Mỗ - Phân hiệu,Mầm non
 Thành phố Hà Nội,Phường Tây Mỗ,Trường Mầm non Tây Mỗ A,Mầm non
 Thành phố Hà Nội,Phường Tây Mỗ,Trường Mầm non Vinschool,Mầm non
 Thành phố Hà Nội,Phường Tây Mỗ,Trường Mầm non Đại Mỗ A,Mầm non
@@ -1764,8 +1782,8 @@ Thành phố Hà Nội,Phường Yên Hòa,Trường Tiểu học Yên Hòa,Ti�
 Thành phố Hà Nội,Phường Yên Hòa,Trường Trung học cơ sở & Trung học phổ thông Lý Thái Tổ,Liên cấp
 Thành phố Hà Nội,Phường Yên Hòa,Trường Trung học cơ sở & Trung học phổ thông Lương Thế Vinh (Cơ sở Cầu Giấy),Liên cấp
 Thành phố Hà Nội,Phường Yên Hòa,Trường Trung học cơ sở Cầu Giấy,THCS
-Thành phố Hà Nội,Phường Yên Hòa,Trường Trung học cơ sở Nam Trung Yên,THCS
 Thành phố Hà Nội,Phường Yên Hòa,Trường Trung học cơ sở Trung Hòa,THCS
+Thành phố Hà Nội,Phường Yên Hòa,Trường Trung học cơ sở Trung Hòa - Phân hiệu,THCS
 Thành phố Hà Nội,Phường Yên Hòa,Trường Trung học cơ sở Trần Duy Hưng,THCS
 Thành phố Hà Nội,Phường Yên Hòa,Trường Trung học cơ sở Yên Hòa,THCS
 Thành phố Hà Nội,Phường Yên Hòa,Trường Trung học cơ sở Yên Hòa - Phân hiệu,THCS
@@ -1873,11 +1891,9 @@ Thành phố Hà Nội,Phường Đống Đa,Trường Mầm non Đống Đa - P
 Thành phố Hà Nội,Phường Đống Đa,Trường Phổ thông cơ sở Xã Đàn,THPT
 Thành phố Hà Nội,Phường Đống Đa,Trường Tiểu học Bế Văn Đàn,Tiểu học
 Thành phố Hà Nội,Phường Đống Đa,Trường Tiểu học Bế Văn Đàn (phân hiệu),Tiểu học
-Thành phố Hà Nội,Phường Đống Đa,Trường Tiểu học Vietkids,Tiểu học
 Thành phố Hà Nội,Phường Đống Đa,Trường Tiểu học Đống Đa,Tiểu học
 Thành phố Hà Nội,Phường Đống Đa,Trường Tiểu học Đống Đa (cơ sở 2),Tiểu học
 Thành phố Hà Nội,Phường Đống Đa,Trường Trung học cơ sở Thái Thịnh (phân hiệu),THCS
-Thành phố Hà Nội,Phường Đống Đa,Trường Trung học cơ sở Tô Hiến Thành,THCS
 Thành phố Hà Nội,Phường Đống Đa,Trường Trung học cơ sở Đống Đa,THCS
 Thành phố Hà Nội,Phường Đống Đa,Trường Trung học cơ sở Đống Đa (phân hiệu),THCS
 Thành phố Hà Nội,Phường Đống Đa,Trường Trung học phổ thông Anhxtanh Hà Nội,THPT
@@ -2033,6 +2049,7 @@ Thành phố Hà Nội,Xã Gia Lâm,Trường Trung học phổ thông Cao Bá Q
 Thành phố Hà Nội,Xã Gia Lâm,Trường Trung học phổ thông Dương Xá,THPT
 Thành phố Hà Nội,Xã Gia Lâm,Trường Trung học phổ thông Tô Hiệu - Gia Lâm,THPT
 Thành phố Hà Nội,Xã Gia Lâm,Trường Trung học phổ thông Vinschool Ocean Park,THPT
+Thành phố Hà Nội,Xã Gia Lâm,Wellington School,
 Thành phố Hà Nội,Xã Hoài Đức,Trường Mầm non Di Trạch,Mầm non
 Thành phố Hà Nội,Xã Hoài Đức,Trường Mầm non Hoa Sen,Mầm non
 Thành phố Hà Nội,Xã Hoài Đức,Trường Mầm non Kim Chung A,Mầm non
@@ -2558,6 +2575,7 @@ Thành phố Hà Nội,Xã Thuận An,Trường Trung học cơ sở Kim Sơn,TH
 Thành phố Hà Nội,Xã Thuận An,Trường Trung học cơ sở Lệ Chi,THCS
 Thành phố Hà Nội,Xã Thuận An,Trường Trung học cơ sở Phú Thị,THCS
 Thành phố Hà Nội,Xã Thuận An,Trường Trung học cơ sở Đặng Xá,THCS
+Thành phố Hà Nội,Xã Thuận An,Trường liên cấp Vietschool East Hanoi,Liên cấp
 Thành phố Hà Nội,Xã Thư Lâm,Trường Mầm non Hoa Mai,Mầm non
 Thành phố Hà Nội,Xã Thư Lâm,Trường Mầm non Hoa Sữa,Mầm non
 Thành phố Hà Nội,Xã Thư Lâm,Trường Mầm non Liên Hà,Mầm non
@@ -3043,10 +3061,10 @@ Thành phố Hải Phòng,Phường Nguyễn Trãi,Trường Trung học cơ s�
 Thành phố Hải Phòng,Phường Nguyễn Trãi,Trường Trung học phổ thông Bến Tắm,THPT
 Thành phố Hải Phòng,Phường Ngô Quyền,Mầm non 8-3,Mầm non
 Thành phố Hải Phòng,Phường Ngô Quyền,Mầm non Bầu Trời Xanh,Mầm non
-Thành phố Hải Phòng,Phường Ngô Quyền,Mẫu giáo Sao Sáng 3,Mầm non
 Thành phố Hải Phòng,Phường Ngô Quyền,Nhà trẻ Bình Hải,Mầm non
 Thành phố Hải Phòng,Phường Ngô Quyền,Nhà trẻ Hạ Long,Mầm non
 Thành phố Hải Phòng,Phường Ngô Quyền,Truường tiểu học Trần Quốc Toản,Tiểu học
+Thành phố Hải Phòng,Phường Ngô Quyền,Trường Mầm non Sao Sáng 3,Mầm non
 Thành phố Hải Phòng,Phường Ngô Quyền,Trường Tiểu học Nguyễn Thượng Hiền,Tiểu học
 Thành phố Hải Phòng,Phường Ngô Quyền,Trường Tiểu học Thái Phiên,Tiểu học
 Thành phố Hải Phòng,Phường Ngô Quyền,Trường Trung học cơ sở Lạc Viên,THCS
@@ -3219,6 +3237,7 @@ Thành phố Hồ Chí Minh,Phường An Khánh,Trường Tiểu học An Khánh
 Thành phố Hồ Chí Minh,Phường An Khánh,Trường Trung học cơ sở An Phú,THCS
 Thành phố Hồ Chí Minh,Phường An Khánh,Trường Trung học phổ thông chuyên Trần Đại Nghĩa,THPT
 Thành phố Hồ Chí Minh,Phường An Khánh,Trường mầm non Hoạ Mi,Mầm non
+Thành phố Hồ Chí Minh,Phường An Lạc,Hoa Hướng Dương,Mầm non
 Thành phố Hồ Chí Minh,Phường An Lạc,Trường Mầm Non 19/5,Mầm non
 Thành phố Hồ Chí Minh,Phường An Lạc,Trường Mầm Non Dạ Lý Hương,Mầm non
 Thành phố Hồ Chí Minh,Phường An Lạc,Trường Mầm Non Tuổi Thơ Việt,Mầm non
@@ -3260,7 +3279,9 @@ Thành phố Hồ Chí Minh,Phường An Phú Đông,Trường Trung học cơ s
 Thành phố Hồ Chí Minh,Phường An Phú Đông,Trường Trung học phổ thông Thạnh Lộc,THPT
 Thành phố Hồ Chí Minh,Phường An Phú Đông,Trường Trung học phổ thông Đông Dương,THPT
 Thành phố Hồ Chí Minh,Phường An Đông,Lớp Mầm non Ngôi Nhà Sao Sáng,Mầm non
+Thành phố Hồ Chí Minh,Phường An Đông,Trường Mầm non Hoàng Yến,Mầm non
 Thành phố Hồ Chí Minh,Phường An Đông,Trường Mầm non Sơn Ca,Mầm non
+Thành phố Hồ Chí Minh,Phường An Đông,Trường Tiểu học Chương Dương (Cơ sở 2),Tiểu học
 Thành phố Hồ Chí Minh,Phường An Đông,Trường Tiểu học Huỳnh Kiến Hoa,Tiểu học
 Thành phố Hồ Chí Minh,Phường An Đông,Trường Tiểu học Huỳnh Mẫn Đạt,Tiểu học
 Thành phố Hồ Chí Minh,Phường An Đông,Trường Trung học Cơ sở Lý Phong,THCS
@@ -4193,11 +4214,11 @@ Thành phố Hồ Chí Minh,Phường Tân Sơn Nhì,Trường Trung học phổ
 Thành phố Hồ Chí Minh,Phường Tân Sơn Nhì,Trường tiểu học Đoàn Thị Điểm,Tiểu học
 Thành phố Hồ Chí Minh,Phường Tân Sơn Nhất,Trường Mầm Non Tuổi Xanh,Mầm non
 Thành phố Hồ Chí Minh,Phường Tân Sơn Nhất,Trường Mầm non Tân Sơn Nhất,Mầm non
-Thành phố Hồ Chí Minh,Phường Tân Sơn Nhất,Trường Tiểu Học Bình Giã,Tiểu học
 Thành phố Hồ Chí Minh,Phường Tân Sơn Nhất,Trường Tiểu học Bành Văn Trân,Tiểu học
 Thành phố Hồ Chí Minh,Phường Tân Sơn Nhất,Trường Tiểu học Hoàng Văn Thụ,Tiểu học
 Thành phố Hồ Chí Minh,Phường Tân Sơn Nhất,Trường Tiểu học Phạm Văn Hai,Tiểu học
 Thành phố Hồ Chí Minh,Phường Tân Sơn Nhất,Trường Tiểu học Tân Sơn Nhất,Tiểu học
+Thành phố Hồ Chí Minh,Phường Tân Sơn Nhất,Trường Trung học cơ sở Ngô Sĩ Liên (Phân hiệu 2),THCS
 Thành phố Hồ Chí Minh,Phường Tân Sơn Nhất,Trường Trung học cơ sở Tân Bình,THCS
 Thành phố Hồ Chí Minh,Phường Tân Sơn Nhất,Trường Trung học cơ sở Âu Lạc,THCS
 Thành phố Hồ Chí Minh,Phường Tân Sơn Nhất,Trường Trung học phổ thông Nguyễn Thượng Hiền,THPT
@@ -4278,10 +4299,12 @@ Thành phố Hồ Chí Minh,Phường Tây Thạnh,Trường Trung học phổ t
 Thành phố Hồ Chí Minh,Phường Tây Thạnh,Trường Trung học phổ thông Tư Thục Đinh Tiên Hoàng,THPT
 Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Mầm Non Tuổi Ngọc,Mầm non
 Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Mầm non Hiệp Phú,Mầm non
+Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,THCS Khai Nguyên - CS Man Thiện,THCS
 Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Tiểu học Hiệp Phú,Tiểu học
 Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Trường Mầm non Tân Phú,Mầm non
 Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Trường Tiểu học Hiệp Phú - Cơ Sở 2,Tiểu học
 Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Trường Tiểu học Inspire - Khai Nguyên - Cơ sở Tú Xương - Thành phố Thủ Đức,Tiểu học
+Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Trường Tiểu học Khai Nguyên - Cơ sở Tú Xương - Thành phố Thủ Đức,Tiểu học
 Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Trường Tiểu học Lê Văn Việt,Tiểu học
 Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Trường Tiểu học Phong Phú,Tiểu học
 Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Trường Tiểu học Tân Phú,Tiểu học
@@ -4294,6 +4317,7 @@ Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Trường Trung học cơ
 Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Trường Trung học cơ sở Tân Phú,THCS
 Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Trường Trung học cơ sở-Trung học phổ thông Hoa Sen,Liên cấp
 Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Trường Trung học phổ thông Dương Văn Thì,THPT
+Thành phố Hồ Chí Minh,Phường Tăng Nhơn Phú,Tuổi Hồng,Mầm non
 Thành phố Hồ Chí Minh,Phường Vĩnh Hội,Trường Mầm non Nguyễn Tất Thành,Mầm non
 Thành phố Hồ Chí Minh,Phường Vĩnh Hội,Trường Mầm non Việt Mỹ Quận 4,Mầm non
 Thành phố Hồ Chí Minh,Phường Vĩnh Hội,Trường Tiểu học Nguyễn Huệ 1,Tiểu học
@@ -4356,6 +4380,7 @@ Thành phố Hồ Chí Minh,Phường Xuân Hòa,Trường Mầm non Hoa Mai,M�
 Thành phố Hồ Chí Minh,Phường Xuân Hòa,"Trường Mầm non Pathway Tuệ Đức - Cơ sở Nguyễn Đình Chiểu, Quận 3",Mầm non
 Thành phố Hồ Chí Minh,Phường Xuân Hòa,Trường Mầm non Thành phố,Mầm non
 Thành phố Hồ Chí Minh,Phường Xuân Hòa,Trường Mầm non Tuổi Thơ 8,Mầm non
+Thành phố Hồ Chí Minh,Phường Xuân Hòa,Trường Mầm non Tuổi thơ 7,Mầm non
 Thành phố Hồ Chí Minh,Phường Xuân Hòa,Trường Mầm non Xuân Hòa,Mầm non
 Thành phố Hồ Chí Minh,Phường Xuân Hòa,Trường Tiểu học Nguyễn Thanh Tuyền,Tiểu học
 Thành phố Hồ Chí Minh,Phường Xuân Hòa,Trường Tiểu học Nguyễn Thái Sơn,Tiểu học
@@ -4574,7 +4599,6 @@ Thành phố Hồ Chí Minh,Xã Củ Chi,Trường Trung học cơ sở Tân Ti�
 Thành phố Hồ Chí Minh,Xã Củ Chi,Trường Trung học phổ thông Tân Thông Hội,THPT
 Thành phố Hồ Chí Minh,Xã Dầu Tiếng,KVC-Chuột Mickey- Đường 13 Tháng 3-KP2-TT.Dầu Tiếng-Bình Dương,Mầm non
 Thành phố Hồ Chí Minh,Xã Dầu Tiếng,THọc-Tiểu Học Dầu Tiếng- D6 -KP2-TT.Dầu Tiếng-Bình Dương,Tiểu học
-Thành phố Hồ Chí Minh,Xã Dầu Tiếng,THọc-Tiểu Học Ngô Quyền-Độc Lập-KP1-TT.Dầu Tiếng-Bình Dương,Tiểu học
 Thành phố Hồ Chí Minh,Xã Dầu Tiếng,THọc-Tiểu Học Định An-Ấp Bình Thới-Định An-Dầu Tiếng,Tiểu học
 Thành phố Hồ Chí Minh,Xã Dầu Tiếng,Trường Tiểu học Ngô Quyền,Tiểu học
 Thành phố Hồ Chí Minh,Xã Dầu Tiếng,Trường Trung học cơ sở Nguyễn Bỉnh Khiêm,THCS
@@ -5165,6 +5189,7 @@ Thành phố Đà Nẵng,Phường Hải Vân,Trường Trung học cơ sở Đ�
 Thành phố Đà Nẵng,Phường Hải Vân,Trường Trung học cơ sở Đàm Quang Trung (phân hiệu),THCS
 Thành phố Đà Nẵng,Phường Hải Vân,Trường Trung học phổ thông Liên Chiểu,THPT
 Thành phố Đà Nẵng,Phường Hội An,Trường Mẫu giáo Măng Non,Mầm non
+Thành phố Đà Nẵng,Phường Hội An,Trường Nội Trú Dân Tộc,
 Thành phố Đà Nẵng,Phường Hội An,Trường Trung học cơ sở Kim Đồng,THCS
 Thành phố Đà Nẵng,Phường Hội An,Trường Trung học phổ thông Trần Quý Cáp,THPT
 Thành phố Đà Nẵng,Phường Hội An,trường TH Trần Quốc Toản,Tiểu học
@@ -5255,8 +5280,14 @@ Thành phố Đà Nẵng,Xã Avương,Trường Tiểu học A Vương,Tiểu h�
 Thành phố Đà Nẵng,Xã Bà Nà,Trường Tiểu học Hòa Ninh,Tiểu học
 Thành phố Đà Nẵng,Xã Bà Nà,Trường Trung học cơ sở Nguyễn Viết Xuân,THCS
 Thành phố Đà Nẵng,Xã Bến Giằng,truong tieu hoc va Trung học cơ sở ta po,THCS
+Thành phố Đà Nẵng,Xã Chiên Đàn,Trường THCS Nguyễn Hiền,THCS
+Thành phố Đà Nẵng,Xã Chiên Đàn,Trường THPT Võ Nguyên Giáp,THPT
+Thành phố Đà Nẵng,Xã Chiên Đàn,Trường Tiểu học Lê Văn Tám,Tiểu học
+Thành phố Đà Nẵng,Xã Chiên Đàn,Trường Tiểu học Tam Vinh,Tiểu học
+Thành phố Đà Nẵng,Xã Chiên Đàn,Trưởng mẫu giáo Hướng Dương,Mầm non
 Thành phố Đà Nẵng,Xã Duy Nghĩa,Trường THCS Ngô Quyền,THCS
 Thành phố Đà Nẵng,Xã Duy Nghĩa,Trường Tiểu học Số 1 Duy Nghĩa,Tiểu học
+Thành phố Đà Nẵng,Xã Duy Xuyên,Trường Tiểu học Duy Trinh,Tiểu học
 Thành phố Đà Nẵng,Xã Hiệp Đức,Trường THPT Hiệp Đức,THPT
 Thành phố Đà Nẵng,Xã Hòa Tiến,Trường Trung học cơ sở Đỗ Thúc Tịnh,THCS
 Thành phố Đà Nẵng,Xã Hòa Vang,Trường Tiểu học An Phước,Tiểu học
@@ -5266,6 +5297,9 @@ Thành phố Đà Nẵng,Xã Hòa Vang,Trường giáo dưỡng số 3,
 Thành phố Đà Nẵng,Xã Hùng Sơn,Trường PTDT Bán trú Trung học cơ sở Lý Tự Trọng,THCS
 Thành phố Đà Nẵng,Xã Hùng Sơn,Trường Tiểu học xã A Xan,Tiểu học
 Thành phố Đà Nẵng,Xã Hùng Sơn,Trường Trung học phổ thông Võ Chí Công,THPT
+Thành phố Đà Nẵng,Xã Khâm Đức,Trường PTDTNT Phước Sơn,
+Thành phố Đà Nẵng,Xã Khâm Đức,Trường THPT Khâm Đức,THPT
+Thành phố Đà Nẵng,Xã Khâm Đức,Trường Tiểu học Lê Văn Tám,Tiểu học
 Thành phố Đà Nẵng,Xã Lãnh Ngọc,Trường Mầm non Tiên Hiệp,Mầm non
 Thành phố Đà Nẵng,Xã Lãnh Ngọc,Trường TH-THCS Trần Quốc Toản,Liên cấp
 Thành phố Đà Nẵng,Xã Lãnh Ngọc,Trường THCS Quang Trung,THCS
@@ -5308,8 +5342,11 @@ Thành phố Đà Nẵng,Xã Thạnh Mỹ,Trường Tiểu học Zơ Nông,Tiể
 Thành phố Đà Nẵng,Xã Thạnh Mỹ,Trường Trung học cơ sở Thạnh Mỹ,THCS
 Thành phố Đà Nẵng,Xã Thạnh Mỹ,Trường Trung học phổ thông Nam Giang,THPT
 Thành phố Đà Nẵng,Xã Tiên Phước,Trương Tiểu Học Kim Đồng,Tiểu học
+Thành phố Đà Nẵng,Xã Tiên Phước,Trường Mầm Non Tiên Phong,Mầm non
+Thành phố Đà Nẵng,Xã Tiên Phước,Trường THCS Lê Văn Tám,THCS
 Thành phố Đà Nẵng,Xã Tiên Phước,Trường THCS Lý Tự Trọng,THCS
 Thành phố Đà Nẵng,Xã Tiên Phước,Trường THPT Huỳnh Thúc Kháng,THPT
+Thành phố Đà Nẵng,Xã Tiên Phước,Trường Tiểu học Tiên Phong,Tiểu học
 Thành phố Đà Nẵng,Xã Trà Leng,Trường PTDTBT Tiểu học Trà Leng,Tiểu học
 Thành phố Đà Nẵng,Xã Trà Leng,Trường PTDTBT Trung học cơ sở Trà Leng,THCS
 Thành phố Đà Nẵng,Xã Trà My,Trường Mầm Non Phong Lan,Mầm non
@@ -5697,6 +5734,15 @@ Thành phố Đồng Nai,Xã Bình Minh,Trường Tiểu học Trần Quốc To�
 Thành phố Đồng Nai,Xã Bình Minh,Trường Tiểu học-Trung học cơ sở Bắc Sơn,Liên cấp
 Thành phố Đồng Nai,Xã Bình Minh,Trường Trung học cơ sở Huỳnh Văn Nghệ,THCS
 Thành phố Đồng Nai,Xã Bình Tân,Trường Tiểu học Lê Văn Tám,Tiểu học
+Thành phố Đồng Nai,Xã Bù Gia Mập,Trường TH Bù Gia Mập,Tiểu học
+Thành phố Đồng Nai,Xã Bù Gia Mập,Trường THCS-THPT Đắk Mai,Liên cấp
+Thành phố Đồng Nai,Xã Bù Gia Mập,Trường Tiểu học Đắk Á,Tiểu học
+Thành phố Đồng Nai,Xã Bù Đăng,Trường Mầm non Minh Hưng,Mầm non
+Thành phố Đồng Nai,Xã Bù Đăng,Trường THCS Phan Bội Châu,THCS
+Thành phố Đồng Nai,Xã Bù Đăng,Trường THPT Bù Đăng,THPT
+Thành phố Đồng Nai,Xã Bù Đăng,Trường Tiểu học Lê Lợi,Tiểu học
+Thành phố Đồng Nai,Xã Bù Đăng,Trường Tiểu học Minh Hưng,Tiểu học
+Thành phố Đồng Nai,Xã Bù Đăng,Trường Tiểu học Nguyễn Bá Ngọc,Tiểu học
 Thành phố Đồng Nai,Xã Cẩm Mỹ,Trường Tiểu học Long Giao,Tiểu học
 Thành phố Đồng Nai,Xã Cẩm Mỹ,Trường Tiểu học Nhân Nghĩa,Tiểu học
 Thành phố Đồng Nai,Xã Cẩm Mỹ,Trường Tiểu học Trần Quốc Toản,Tiểu học
@@ -5711,8 +5757,9 @@ Thành phố Đồng Nai,Xã Long Hà,Trường Tiểu học Log Hà B,Tiểu h�
 Thành phố Đồng Nai,Xã Long Phước,Trường Trung học phổ thông Long Phuoc,THPT
 Thành phố Đồng Nai,Xã Long Phước,Trường mầm non Đa Minh,Mầm non
 Thành phố Đồng Nai,Xã Lộc Hưng,THọc Tiểu Học Lộc Điền A-Ấp 1 Lộc Điền- Lộc Ninh- Bình Phước,Tiểu học
-Thành phố Đồng Nai,Xã Nghĩa Trung,Trường Trung học cơ sở Nguyễn Trường Tộ,THCS
-Thành phố Đồng Nai,Xã Nghĩa Trung,Trường Trung học phổ thông Lê Quý Đôn,THPT
+Thành phố Đồng Nai,Xã Nghĩa Trung,Trường Mẫu giáo Tuổi Thơ,Mầm non
+Thành phố Đồng Nai,Xã Nghĩa Trung,Trường THCS Nguyễn Trường Tộ,THCS
+Thành phố Đồng Nai,Xã Nghĩa Trung,Trường THPT Lê Quý Đôn,THPT
 Thành phố Đồng Nai,Xã Phú Hòa,Trường THCS - THPT Lạc Long Quân,Liên cấp
 Thành phố Đồng Nai,Xã Phú Hòa,Trường THCS Phú Lợi,THCS
 Thành phố Đồng Nai,Xã Phú Nghĩa,Trường Phổ thông Dân tộc Nội trú Trung học Cơ sở và Trung học Phổ thông Huyện Bù Gia Mập,Liên cấp
@@ -5728,6 +5775,10 @@ Thành phố Đồng Nai,Xã Phú Riềng,Trường Trung học cơ sở Nguyễ
 Thành phố Đồng Nai,Xã Phú Riềng,Trường Trung học phổ thông Nguyễn Khuyến,THPT
 Thành phố Đồng Nai,Xã Phú Riềng,Trường Trung học phổ thông Phú Riềng,THPT
 Thành phố Đồng Nai,Xã Phước An,Trường Tiểu Học Vĩnh Thanh,Tiểu học
+Thành phố Đồng Nai,Xã Phước Sơn,Trường Mẫu Giáo Sơn Ca,Mầm non
+Thành phố Đồng Nai,Xã Phước Sơn,Trường THCS Thống Nhất,THCS
+Thành phố Đồng Nai,Xã Phước Sơn,Trường THPT Thống Nhất,THPT
+Thành phố Đồng Nai,Xã Phước Sơn,Trường Tiểu học Nguyễn Thái Bình,Tiểu học
 Thành phố Đồng Nai,Xã Phước Thái,Trường Tiểu học Long Phú,Tiểu học
 Thành phố Đồng Nai,Xã Phước Thái,Trường Tiểu học Phước Thái,Tiểu học
 Thành phố Đồng Nai,Xã Phước Thái,Trường Tiểu học Phước Thái 2,Tiểu học
@@ -5763,10 +5814,10 @@ Thành phố Đồng Nai,Xã Xuân Quế,Trường Trung học cơ sở Lý Tự
 Thành phố Đồng Nai,Xã Xuân Đông,Trường Tiểu học Võ Thị Sáu,Tiểu học
 Thành phố Đồng Nai,Xã Xuân Đông,Trường Trung học phổ thông Sông Ray,THPT
 Thành phố Đồng Nai,Xã Xuân Đông,Trường Trung học phổ thông Võ Trường Toản,THPT
+Thành phố Đồng Nai,Xã Đại Phước,Phân hiệu Trường Tiểu học Đại Phước,Tiểu học
 Thành phố Đồng Nai,Xã Đại Phước,THọc-Tiểu Học Phú Đông -Võ Thị Sáu-Ấp Bến Ngự- Phú Đông-,Tiểu học
 Thành phố Đồng Nai,Xã Đại Phước,THọc-Tiểu Học Phước Khánh -Phạm Thái Bường-Ấp 2- Phước Khánh-,Tiểu học
 Thành phố Đồng Nai,Xã Đại Phước,Trường Mầm non Phú Hữu,Mầm non
-Thành phố Đồng Nai,Xã Đại Phước,Trường Tiểu học Phú Hữu,Tiểu học
 Thành phố Đồng Nai,Xã Đại Phước,Trường Tiểu học Đại Phước,Tiểu học
 Thành phố Đồng Nai,Xã Đại Phước,Trường Trung học cơ sở Dương Văn Thì,THCS
 Thành phố Đồng Nai,Xã Đại Phước,Trường Trung học phổ thông Nhơn Trạch,THPT
@@ -6046,6 +6097,7 @@ Tỉnh Cà Mau,Xã Khánh Hưng,Trường Mầm non Khánh Hải,Mầm non
 Tỉnh Cà Mau,Xã Khánh Hưng,Trường Tiểu học Khánh Hải 1,Tiểu học
 Tỉnh Cà Mau,Xã Khánh Hưng,Trường Tiểu học Khánh Hải 3,Tiểu học
 Tỉnh Cà Mau,Xã Khánh Hưng,Trường Trung học cơ sở Khánh Hải 1,THCS
+Tỉnh Cà Mau,Xã Khánh Lâm,Trường Tiểu học – Trung học Cơ sở Nguyễn Bỉnh Khiêm,Liên cấp
 Tỉnh Cà Mau,Xã Long Điền,Trường Trung học phổ thông Điền Hải,THPT
 Tỉnh Cà Mau,Xã Lương Thế Trân,Trường Tiểu học Thạnh Phú 2,Tiểu học
 Tỉnh Cà Mau,Xã Ninh Quới,Trường Trung học phổ thông Ninh Quới,THPT
@@ -6097,6 +6149,7 @@ Tỉnh Gia Lai,Phường An Nhơn,Trường THPT Nguyễn Trường Tộ,THPT
 Tỉnh Gia Lai,Phường An Nhơn,Trường Tiểu Học số 1 Đập Đá,Tiểu học
 Tỉnh Gia Lai,Phường An Nhơn,Trường Tiểu học Nhơn Hậu (điểm trường Nam Tân),Tiểu học
 Tỉnh Gia Lai,Phường An Nhơn,Trường Tiểu học số 2 Phường Đập Đá,Tiểu học
+Tỉnh Gia Lai,Phường An Nhơn Bắc,Trường THCS Nhơn Thành,THCS
 Tỉnh Gia Lai,Phường An Nhơn Nam,Trường Tiểu học Số 1 Nhơn Hòa,Tiểu học
 Tỉnh Gia Lai,Phường An Nhơn Đông,Trường Mẫu giáo Nhơn Hưng,Mầm non
 Tỉnh Gia Lai,Phường An Nhơn Đông,Trường THCS Nhơn Hưng,THCS
@@ -6157,12 +6210,12 @@ Tỉnh Gia Lai,Phường Quy Nhơn,Trường Trung học phổ thông Trưng Vư
 Tỉnh Gia Lai,Phường Quy Nhơn,Trường Trung học phổ thông chuyên Lê Quý Đôn,THPT
 Tỉnh Gia Lai,Phường Quy Nhơn,Trường tiểu học Lý Thường Kiệt,Tiểu học
 Tỉnh Gia Lai,Phường Quy Nhơn Bắc,Ischool Quy Nhơn,
-Tỉnh Gia Lai,Phường Quy Nhơn Bắc,Trường THCS Nhơn Phú,THCS
-Tỉnh Gia Lai,Phường Quy Nhơn Bắc,Trường THCS Trần Quang Diệu,THCS
 Tỉnh Gia Lai,Phường Quy Nhơn Bắc,Trường THPT Hùng Vương,THPT
 Tỉnh Gia Lai,Phường Quy Nhơn Bắc,Trường Tiểu học Nguyễn Khuyến,Tiểu học
 Tỉnh Gia Lai,Phường Quy Nhơn Bắc,Trường Tiểu học Ngô Quyền,Tiểu học
 Tỉnh Gia Lai,Phường Quy Nhơn Bắc,Trường Tiểu học Số 1 Nhơn Phú,Tiểu học
+Tỉnh Gia Lai,Phường Quy Nhơn Bắc,Trường Trung học cơ sở Nhơn Phú,THCS
+Tỉnh Gia Lai,Phường Quy Nhơn Bắc,Trường Trung học cơ sở Trần Quang Diệu,THCS
 Tỉnh Gia Lai,Phường Quy Nhơn Bắc,Trường tiểu Học Số 2 Nhơn Phú,Tiểu học
 Tỉnh Gia Lai,Phường Quy Nhơn Nam,Truờng Trung học phổ thông Nguyễn Thái Học,THPT
 Tỉnh Gia Lai,Phường Quy Nhơn Nam,Trường PT Dân Tộc Nội Trú Bình Định,
@@ -6179,10 +6232,15 @@ Tỉnh Gia Lai,Phường Thống Nhất,Trường Phổ Thông Dân Tộc Nội 
 Tỉnh Gia Lai,Phường Thống Nhất,Trường Tiểu học Nguyễn Bỉnh Khiêm,Tiểu học
 Tỉnh Gia Lai,Phường Thống Nhất,Trường Trung học cơ sở Tôn Đức Thắng,THCS
 Tỉnh Gia Lai,Xã An Hòa,Trường Trung học phổ thông An Lão,THPT
+Tỉnh Gia Lai,Xã An Lão,Trường PTDTBT THCS An Lão,THCS
+Tỉnh Gia Lai,Xã An Lão,Trường THPT số 2 An Lão,THPT
+Tỉnh Gia Lai,Xã An Lão,Trường Tiểu Học An Lão,Tiểu học
 Tỉnh Gia Lai,Xã An Lão,Trường Tiểu học An Tân,Tiểu học
 Tỉnh Gia Lai,Xã An Lão,Trường Trung học cơ sở An Tân,THCS
+Tỉnh Gia Lai,Xã An Lương,Trường THCS Mỹ Cát,THCS
 Tỉnh Gia Lai,Xã An Nhơn Tây,Trường THCS Nhơn Tân,THCS
 Tỉnh Gia Lai,Xã An Nhơn Tây,Trường Tiểu học Nhơn Tân,Tiểu học
+Tỉnh Gia Lai,Xã An Vinh,Trường Tiểu Học An Dũng,Tiểu học
 Tỉnh Gia Lai,Xã Biển Hồ,Trường Trung học phổ thông Lê Hồng Phong,THPT
 Tỉnh Gia Lai,Xã Bình An,Trường THCS Tây Bình,THCS
 Tỉnh Gia Lai,Xã Bình An,Trường THCS Tây Vinh,THCS
@@ -6203,12 +6261,15 @@ Tỉnh Gia Lai,Xã Bờ Ngoong,Trường Tiểu Học Lê Văn Tám,Tiểu học
 Tỉnh Gia Lai,Xã Bờ Ngoong,Trường Tiểu Học Trần Quốc Toản,Tiểu học
 Tỉnh Gia Lai,Xã Bờ Ngoong,Trường Trung học cơ sở và Trung học phổ thông Nguyễn Văn Cừ,Liên cấp
 Tỉnh Gia Lai,Xã Canh Vinh,Mầm non Mây Kids,Mầm non
+Tỉnh Gia Lai,Xã Chư A Thai,Trường Tiểu học Nguyễn Tri Phương,Tiểu học
 Tỉnh Gia Lai,Xã Chư Păh,Trường Phổ Thông Dân Tộc Nội Trú THCS Chư Păh,THCS
 Tỉnh Gia Lai,Xã Chư Păh,Trường THCS Nghĩa Hòa,THCS
 Tỉnh Gia Lai,Xã Chư Păh,Trường THCS Phú Hòa,THCS
 Tỉnh Gia Lai,Xã Chư Păh,Trường THPT Mạc Đĩnh Chi,THPT
 Tỉnh Gia Lai,Xã Chư Păh,Trường Tiểu học Nghĩa Hòa,Tiểu học
 Tỉnh Gia Lai,Xã Chư Păh,Trường Tiểu học Phú Hòa,Tiểu học
+Tỉnh Gia Lai,Xã Chư Pưh,Trường Tiểu Học Nguyễn Viết Xuân,Tiểu học
+Tỉnh Gia Lai,Xã Chư Pưh,Trường Trung Học Cơ Sở Nguyễn Trãi,THCS
 Tỉnh Gia Lai,Xã Chư Pưh,Trường Trung học cơ sở Dân tộc Nội trú Xã Chư Pưh,THCS
 Tỉnh Gia Lai,Xã Chư Pưh,Trường Trung học phổ thông Nguyễn Thái Học,THPT
 Tỉnh Gia Lai,Xã Chư Sê,Trường Mầm non Hoa Mai,Mầm non
@@ -6250,14 +6311,26 @@ Tỉnh Gia Lai,Xã Kông Chro,Trường TH & THCS Lê Quý Đôn,Liên cấp
 Tỉnh Gia Lai,Xã Kông Chro,Trường THCS Dân tộc Nội trú Huyện Kông Chro,THCS
 Tỉnh Gia Lai,Xã Kông Chro,Trường THCS Quang Trung,THCS
 Tỉnh Gia Lai,Xã Kông Chro,Trường Tiểu học Nguyễn Thị Minh Khai,Tiểu học
+Tỉnh Gia Lai,Xã Phù Cát,Trường Mầm non Cát Tân,Mầm non
+Tỉnh Gia Lai,Xã Phù Cát,Trường Mẫu Giáo Cát Trinh,Mầm non
 Tỉnh Gia Lai,Xã Phù Cát,Trường TH Số 1 Cát Trinh,Tiểu học
 Tỉnh Gia Lai,Xã Phù Cát,Trường THCS Cát Trinh,THCS
+Tỉnh Gia Lai,Xã Phù Cát,Trường THCS Cát Tân,THCS
+Tỉnh Gia Lai,Xã Phù Cát,Trường THCS Ngô Mây,THCS
+Tỉnh Gia Lai,Xã Phù Cát,Trường THPT Ngô Mây,THPT
+Tỉnh Gia Lai,Xã Phù Cát,Trường Tiểu học Ngô Mây,Tiểu học
+Tỉnh Gia Lai,Xã Phù Cát,Trường Tiểu học Số 2 Cát Trinh,Tiểu học
 Tỉnh Gia Lai,Xã Phù Cát,Trường Trung học phổ thông Số 1 Phù Cát,THPT
 Tỉnh Gia Lai,Xã Phù Mỹ,Trường THCS Phù Mỹ,THCS
 Tỉnh Gia Lai,Xã Phù Mỹ,Trường THPT số 1 Phù Mỹ,THPT
 Tỉnh Gia Lai,Xã Phù Mỹ,Trường Tiểu Học Số 1 Thị Trấn Phù Mỹ,Tiểu học
 Tỉnh Gia Lai,Xã Phù Mỹ,Trường Trung Học Cơ Sở Mỹ Quang,THCS
 Tỉnh Gia Lai,Xã Phù Mỹ,Trường Trung học phổ thông Nguyễn Trung Trực,THPT
+Tỉnh Gia Lai,Xã Phú Thiện,Trường TH-THCS Nguyễn Tất Thành,Liên cấp
+Tỉnh Gia Lai,Xã Phú Thiện,Trường THCS Dân Tộc Nội Trú Phú Thiện,THCS
+Tỉnh Gia Lai,Xã Phú Thiện,Trường THCS Nguyễn Trung Trực,THCS
+Tỉnh Gia Lai,Xã Phú Thiện,Trường THCS Trần Quốc Toản,THCS
+Tỉnh Gia Lai,Xã Phú Thiện,Trường THPT Trần Quốc Tuấn,THPT
 Tỉnh Gia Lai,Xã Phú Túc,Trường PT Dân tộc Nội trú huyện Krông Pa,
 Tỉnh Gia Lai,Xã Phú Túc,Trường THCS Nguyễn Bỉnh Khiêm,THCS
 Tỉnh Gia Lai,Xã Phú Túc,Trường THPT Chu Văn An,THPT
@@ -6314,10 +6387,17 @@ Tỉnh Gia Lai,Xã Đak Đoa,Trường Tiểu học số 3 Đak Đoa,Tiểu họ
 Tỉnh Gia Lai,Xã Đak Đoa,Trường tiểu học Trương Vĩnh Ký,Tiểu học
 Tỉnh Gia Lai,Xã Đề Gi,Trường TH Cát Tài,Tiểu học
 Tỉnh Gia Lai,Xã Đề Gi,Trường TH Số 1 Cát Minh,Tiểu học
+Tỉnh Gia Lai,Xã Đề Gi,Trường TH Số 1 Đề Gi,Tiểu học
 Tỉnh Gia Lai,Xã Đề Gi,Trường TH Số 2 Cát Minh,Tiểu học
 Tỉnh Gia Lai,Xã Đề Gi,Trường THCS Cát Minh,THCS
+Tỉnh Gia Lai,Xã Đề Gi,Trường THCS Số 2 Phù Cát,THCS
 Tỉnh Gia Lai,Xã Đề Gi,Trường THPT Số 2 Phù Cát,THPT
 Tỉnh Gia Lai,Xã Đức Cơ,Trường Tiểu học Võ Thị Sáu,Tiểu học
+Tỉnh Hà Tĩnh,Phường Hoành Sơn,Trường Mầm non Kỳ Phương,Mầm non
+Tỉnh Hà Tĩnh,Phường Hoành Sơn,Trường THCS Kỳ Phương,THCS
+Tỉnh Hà Tĩnh,Phường Hoành Sơn,Trường Tiểu học Kỳ Phương,Tiểu học
+Tỉnh Hà Tĩnh,Phường Nam Hồng Lĩnh,Trường Mầm non Đậu Liêu,Mầm non
+Tỉnh Hà Tĩnh,Phường Nam Hồng Lĩnh,Trường THCS Đậu Liêu,THCS
 Tỉnh Hà Tĩnh,Phường Thành Sen,Trường Mầm non Trí Đức,Mầm non
 Tỉnh Hà Tĩnh,Phường Thành Sen,Trường Tiểu học Nam Hà,Tiểu học
 Tỉnh Hà Tĩnh,Phường Thành Sen,Trường Tiểu học Đại Nài,Tiểu học
@@ -6330,10 +6410,23 @@ Tỉnh Hà Tĩnh,Phường Thành Sen,Trường Trung học cơ sở Đại Nài
 Tỉnh Hà Tĩnh,Phường Thành Sen,Trường Trung học phổ thông Phan Đình Phùng,THPT
 Tỉnh Hà Tĩnh,Phường Trần Phú,Trường Trung học phổ thông Thành Sen,THPT
 Tỉnh Hà Tĩnh,Phường Trần Phú,Trường Trung học phổ thông chuyên Hà Tĩnh,THPT
+Tỉnh Hà Tĩnh,Phường Vũng Áng,Trường Mầm non Kỳ Thịnh,Mầm non
+Tỉnh Hà Tĩnh,Phường Vũng Áng,Trường THCS Kỳ Thịnh,THCS
+Tỉnh Hà Tĩnh,Phường Vũng Áng,Trường Tiểu học Kỳ Thịnh,Tiểu học
 Tỉnh Hà Tĩnh,Xã Can Lộc,Trường Trung học cơ sở Nguyễn Tất Thành,THCS
 Tỉnh Hà Tĩnh,Xã Can Lộc,Trường Trung học cơ sở Xuân Diệu,THCS
 Tỉnh Hà Tĩnh,Xã Cẩm Bình,Trường Trung học phổ thông Cẩm Bình,THPT
+Tỉnh Hà Tĩnh,Xã Cẩm Trung,Trường Mầm non Cẩm Trung,Mầm non
+Tỉnh Hà Tĩnh,Xã Cẩm Trung,Trường Tiểu Học Xã Cẩm Trung,Tiểu học
 Tỉnh Hà Tĩnh,Xã Hương Sơn,Trường Trung học cơ sở Phố Diệm,THCS
+Tỉnh Hà Tĩnh,Xã Kỳ Anh,Trường Mầm Non Kỳ Anh 1,Mầm non
+Tỉnh Hà Tĩnh,Xã Kỳ Anh,Trường THCS Nguyễn Trọng Bình 1,THCS
+Tỉnh Hà Tĩnh,Xã Kỳ Anh,Trường Tiểu Học Kỳ Anh 1,Tiểu học
+Tỉnh Hà Tĩnh,Xã Kỳ Khang,Trường Mầm non Kỳ Khang,Mầm non
+Tỉnh Hà Tĩnh,Xã Kỳ Khang,Trường THCS Kỳ Khang,THCS
+Tỉnh Hà Tĩnh,Xã Kỳ Khang,Trường THPT Nguyễn Thị Bích Châu,THPT
+Tỉnh Hà Tĩnh,Xã Kỳ Khang,Trường Tiểu Học Kỳ Khang 1,Tiểu học
+Tỉnh Hà Tĩnh,Xã Kỳ Xuân,Trường Mầm non Kỳ Xuân,Mầm non
 Tỉnh Hà Tĩnh,Xã Thạch Hà,Trường Trung học phổ thông Lý Tự Trọng,THPT
 Tỉnh Hà Tĩnh,Xã Tiên Điền,Trường Trung học phổ thông Nguyễn Du,THPT
 Tỉnh Hà Tĩnh,Xã Tứ Mỹ,Trường Mầm non Sơn Châu,Mầm non
@@ -6575,8 +6668,10 @@ Tỉnh Khánh Hòa,Phường Nam Nha Trang,Trường Trung học cơ sở Lê Th
 Tỉnh Khánh Hòa,Phường Nam Nha Trang,Trường Trung học phổ thông chuyên Lê Quý Đôn,THPT
 Tỉnh Khánh Hòa,Phường Nha Trang,Craduation 86 tran phu,Mầm non
 Tỉnh Khánh Hòa,Phường Nha Trang,Trường Mầm Non phường Tân Lập,Mầm non
+Tỉnh Khánh Hòa,Phường Nha Trang,Trường Mầm non Lộc Thọ 1,Mầm non
 Tỉnh Khánh Hòa,Phường Nha Trang,Trường THCS Trần Nhật Duật,THCS
 Tỉnh Khánh Hòa,Phường Nha Trang,Trường THPT Lý Tự Trọng,THPT
+Tỉnh Khánh Hòa,Phường Nha Trang,Trường Tiểu học Lộc Thọ,Tiểu học
 Tỉnh Khánh Hòa,Phường Nha Trang,Trường Tiểu học Phước Hòa 1,Tiểu học
 Tỉnh Khánh Hòa,Phường Nha Trang,Trường Tiểu học Phước Tiến,Tiểu học
 Tỉnh Khánh Hòa,Phường Nha Trang,Trường Tiểu học Phước Tân,Tiểu học
@@ -6595,7 +6690,7 @@ Tỉnh Khánh Hòa,Phường Nha Trang,mẫu giáo 3/2,Mầm non
 Tỉnh Khánh Hòa,Phường Ninh Chử,Trường Mầm non Ninh Hải,Mầm non
 Tỉnh Khánh Hòa,Phường Ninh Chử,Trường Tiểu học Dư Khánh,Tiểu học
 Tỉnh Khánh Hòa,Phường Ninh Chử,Trường Tiểu học Ninh Chữ,Tiểu học
-Tỉnh Khánh Hòa,Phường Ninh Chử,Trường Tiểu học Văn Hải 4,Tiểu học
+Tỉnh Khánh Hòa,Phường Ninh Chử,Trường Tiểu học Văn Hải 1,Tiểu học
 Tỉnh Khánh Hòa,Phường Ninh Chử,Trường Trung học cơ sở Đinh Bộ Lĩnh,THCS
 Tỉnh Khánh Hòa,Phường Ninh Chử,Trường Trung học cơ sở Đoàn Thị Điểm,THCS
 Tỉnh Khánh Hòa,Phường Ninh Chử,Trường Trung học phổ thông Ninh Hải,THPT
@@ -7062,6 +7157,7 @@ Tỉnh Lâm Đồng,Phường La Gi,Trường Tiểu học Tân An 2,Tiểu họ
 Tỉnh Lâm Đồng,Phường La Gi,Trường Trung học phổ thông Lý Thường Kiệt,THPT
 Tỉnh Lâm Đồng,Phường La Gi,Trường Trung học phổ thông Nguyễn Huệ,THPT
 Tỉnh Lâm Đồng,Phường Lang Biang - Đà Lạt,Da Nghit,Mầm non
+Tỉnh Lâm Đồng,Phường Lang Biang - Đà Lạt,Trường Tiểu học Bạch Đằng,Tiểu học
 Tỉnh Lâm Đồng,Phường Lang Biang - Đà Lạt,Trường Tiểu học Đa Thành,Tiểu học
 Tỉnh Lâm Đồng,Phường Lang Biang - Đà Lạt,Trường Trung học cơ sở & Trung học phổ thông Đống Đa,Liên cấp
 Tỉnh Lâm Đồng,Phường Lâm Viên - Đà Lạt,Tiny Stars,Mầm non
@@ -7120,14 +7216,31 @@ Tỉnh Lâm Đồng,Xã Bảo Lâm 2,Trường Tiểu học Nguyễn Trãi,Tiể
 Tỉnh Lâm Đồng,Xã Bảo Lâm 3,Trường Tiểu học Nguyễn Khuyến,Tiểu học
 Tỉnh Lâm Đồng,Xã Bảo Lâm 3,Trường Trung học Cơ sở Lộc Thành,THCS
 Tỉnh Lâm Đồng,Xã Bảo Lâm 4,Trường Tiểu học & Trung học cơ sở Lương Thế Vinh,Liên cấp
+Tỉnh Lâm Đồng,Xã Bảo Lâm 5,Trường Tiểu học & THCS Lộc Bắc,Liên cấp
+Tỉnh Lâm Đồng,Xã Bảo Lâm 5,Trường Tiểu học Lộc Bảo,Tiểu học
+Tỉnh Lâm Đồng,Xã Bảo Lâm 5,Trường Tiểu học Lộc Bắc,Tiểu học
+Tỉnh Lâm Đồng,Xã Bảo Thuận,Trường Mẫu giáo Đinh Lạc,Mầm non
 Tỉnh Lâm Đồng,Xã Bảo Thuận,Trường THCS Đinh Lạc,THCS
+Tỉnh Lâm Đồng,Xã Bảo Thuận,Trường Tiểu học Tân Nghĩa 2,Tiểu học
+Tỉnh Lâm Đồng,Xã Bảo Thuận,Trường Tiểu học Đinh Lạc,Tiểu học
 Tỉnh Lâm Đồng,Xã Bắc Bình,Trường Tiểu học Chợ Lầu 2,Tiểu học
 Tỉnh Lâm Đồng,Xã Bắc Bình,Trường Trung học cơ sở Chợ Lầu,THCS
 Tỉnh Lâm Đồng,Xã Bắc Bình,Trường Trung học phổ thông Bắc Bình,THPT
+Tỉnh Lâm Đồng,Xã Cát Tiên,Trường Mầm Non Phù Mỹ,Mầm non
+Tỉnh Lâm Đồng,Xã Cát Tiên,Trường Mầm non Đồng Nai,Mầm non
+Tỉnh Lâm Đồng,Xã Cát Tiên,Trường THCS Nam Ninh,THCS
+Tỉnh Lâm Đồng,Xã Cát Tiên,Trường THCS Phù Mỹ,THCS
+Tỉnh Lâm Đồng,Xã Cát Tiên,Trường THCS Đồng Nai,THCS
+Tỉnh Lâm Đồng,Xã Cát Tiên,Trường Tiểu Học Phù Mỹ,Tiểu học
+Tỉnh Lâm Đồng,Xã Cát Tiên,Trường Tiểu học Lê Hồng Phong,Tiểu học
+Tỉnh Lâm Đồng,Xã Cát Tiên,Trường Tiểu học Nam Ninh,Tiểu học
 Tỉnh Lâm Đồng,Xã Cát Tiên,Trường Trung học cơ sở Quảng Ngãi,THCS
-Tỉnh Lâm Đồng,Xã Cát Tiên 2,phước cát 1,Mầm non
-Tỉnh Lâm Đồng,Xã Cát Tiên 2,trường thcs phước cát 1,THCS
-Tỉnh Lâm Đồng,Xã Cát Tiên 2,trường trung học phổ thông quang trung,THPT
+Tỉnh Lâm Đồng,Xã Cát Tiên 2,Trường Mầm Non Phước Cát,Mầm non
+Tỉnh Lâm Đồng,Xã Cát Tiên 2,Trường THCS Phước Cát,THCS
+Tỉnh Lâm Đồng,Xã Cát Tiên 2,Trường THPT Quang Trung,THPT
+Tỉnh Lâm Đồng,Xã Cát Tiên 2,Trường Tiểu Học Phước Cát,Tiểu học
+Tỉnh Lâm Đồng,Xã Cát Tiên 3,Trường THCS Gia Viễn,THCS
+Tỉnh Lâm Đồng,Xã Cát Tiên 3,Trường THPT Gia Viễn,THPT
 Tỉnh Lâm Đồng,Xã Cát Tiên 3,Trường Tiểu học và Trung học Cơ sở Đồng Nai Thượng,Liên cấp
 Tỉnh Lâm Đồng,Xã Cư Jút,Trường Trung học phổ thông Phan Chu Trinh,THPT
 Tỉnh Lâm Đồng,Xã D''Ran',Trường Mẫu Giáo Vành Khuyên,Mầm non
@@ -7143,6 +7256,7 @@ Tỉnh Lâm Đồng,Xã Di Linh,Trường Mẫu giáo Gung Ré,Mầm non
 Tỉnh Lâm Đồng,Xã Di Linh,Trường Phổ thông Dân Tộc Nội Trú Di Linh,THPT
 Tỉnh Lâm Đồng,Xã Di Linh,Trường THCS Gung Ré,THCS
 Tỉnh Lâm Đồng,Xã Di Linh,Trường THCS Lê Lợi,THCS
+Tỉnh Lâm Đồng,Xã Di Linh,Trường THPT Di Linh,THPT
 Tỉnh Lâm Đồng,Xã Di Linh,Trường THPT Phan Bội Châu,THPT
 Tỉnh Lâm Đồng,Xã Di Linh,Trường Tiểu học Kim Đồng,Tiểu học
 Tỉnh Lâm Đồng,Xã Di Linh,Trường Tiểu học Lam Sơn,Tiểu học
@@ -7190,6 +7304,7 @@ Tỉnh Lâm Đồng,Xã Liên Hương,Trường TH Liên Hương 3,Tiểu học
 Tỉnh Lâm Đồng,Xã Liên Hương,Trường TH Liên Hương 4,Tiểu học
 Tỉnh Lâm Đồng,Xã Liên Hương,Trường Tiểu học Liên Hương 1,Tiểu học
 Tỉnh Lâm Đồng,Xã Liên Hương,Trường Tiểu học Liên Hương 2,Tiểu học
+Tỉnh Lâm Đồng,Xã Liên Hương,Trường Tiểu học Liên Hương 3,Tiểu học
 Tỉnh Lâm Đồng,Xã Liên Hương,Trường Tiểu học Liên Hương 3 (Cơ sở 2),Tiểu học
 Tỉnh Lâm Đồng,Xã Liên Hương,Trường Tiểu học Liên Hương 4,Tiểu học
 Tỉnh Lâm Đồng,Xã Liên Hương,Trường Trung học cơ sở Lê Văn Tám,THCS
@@ -7261,6 +7376,12 @@ Tỉnh Lâm Đồng,Xã Tân Minh,Trường Trung học cơ sở Tân Phúc,THCS
 Tỉnh Lâm Đồng,Xã Tân Minh,Trường Trung học phổ thông Đức Tân,THPT
 Tỉnh Lâm Đồng,Xã Tân Thành,Trường Tiểu học Tân Thành 1,Tiểu học
 Tỉnh Lâm Đồng,Xã Tân Thành,Trường Tiểu học Tân Thành 2,Tiểu học
+Tỉnh Lâm Đồng,Xã Tân Thành,Trường Trung Học Cơ Sở Tân Thuận,THCS
+Tỉnh Lâm Đồng,Xã Đam Rông 1,Trường THCS Phi Liêng,THCS
+Tỉnh Lâm Đồng,Xã Đam Rông 1,Trường THPT Nguyễn Chí Thanh,THPT
+Tỉnh Lâm Đồng,Xã Đam Rông 1,Trường Tiểu học Chu Văn An,Tiểu học
+Tỉnh Lâm Đồng,Xã Đam Rông 1,Trường Tiểu học Dơngle,Tiểu học
+Tỉnh Lâm Đồng,Xã Đam Rông 1,Trường Tiểu học Phi Liêng,Tiểu học
 Tỉnh Lâm Đồng,Xã Đam Rông 2,Trường Tiểu học Bằng Lăng,Tiểu học
 Tỉnh Lâm Đồng,Xã Đam Rông 2,Trường Trung học cơ sở & Trung học phổ thông Võ Nguyên Giáp,Liên cấp
 Tỉnh Lâm Đồng,Xã Đam Rông 3,Trường Tiểu học Lương Thế Vinh,Tiểu học
@@ -7269,6 +7390,20 @@ Tỉnh Lâm Đồng,Xã Đam Rông 3,Trường Trung học cơ sở Lê Hồng P
 Tỉnh Lâm Đồng,Xã Đam Rông 3,Trường Trung học phổ thông Phan Đình Phùng,THPT
 Tỉnh Lâm Đồng,Xã Đam Rông 4,Trường THCS Đạ Long,THCS
 Tỉnh Lâm Đồng,Xã Đam Rông 4,Trường Tiểu Học Đạ Long,Tiểu học
+Tỉnh Lâm Đồng,Xã Đinh Trang Thượng,Trường Mẫu giáo Tân Thượng,Mầm non
+Tỉnh Lâm Đồng,Xã Đinh Trang Thượng,Trường THCS Tân Thượng,THCS
+Tỉnh Lâm Đồng,Xã Đinh Trang Thượng,Trường Tiểu Học Tân Thượng,Tiểu học
+Tỉnh Lâm Đồng,Xã Đinh Văn Lâm Hà,Trường Mầm Non 1 Đinh Văn,Mầm non
+Tỉnh Lâm Đồng,Xã Đinh Văn Lâm Hà,Trường Mầm Non Tư Thục Thông Xanh,Mầm non
+Tỉnh Lâm Đồng,Xã Đinh Văn Lâm Hà,Trường Mầm non Bình Thạnh,Mầm non
+Tỉnh Lâm Đồng,Xã Đinh Văn Lâm Hà,Trường THPT Lâm Hà,THPT
+Tỉnh Lâm Đồng,Xã Đinh Văn Lâm Hà,Trường THPT Lý Tự Trọng,THPT
+Tỉnh Lâm Đồng,Xã Đinh Văn Lâm Hà,Trường Tiểu Học Tân Văn 1,Tiểu học
+Tỉnh Lâm Đồng,Xã Đinh Văn Lâm Hà,Trường Tiểu Học Đinh Văn 4,Tiểu học
+Tỉnh Lâm Đồng,Xã Đinh Văn Lâm Hà,Trường Tiểu học Bình Thạnh,Tiểu học
+Tỉnh Lâm Đồng,Xã Đinh Văn Lâm Hà,Trường Tiểu học Đinh Văn 2,Tiểu học
+Tỉnh Lâm Đồng,Xã Đinh Văn Lâm Hà,Trường Tiểu học Đinh Văn 5,Tiểu học
+Tỉnh Lâm Đồng,Xã Đinh Văn Lâm Hà,Trường Tiễu học Đinh Văn 1,
 Tỉnh Lâm Đồng,Xã Đơn Dương,Trường Mầm Non Sơn Ca,Mầm non
 Tỉnh Lâm Đồng,Xã Đơn Dương,Trường THCS Thạnh Mỹ,THCS
 Tỉnh Lâm Đồng,Xã Đơn Dương,Trường THCS Tu Tra,THCS
@@ -7282,14 +7417,21 @@ Tỉnh Lâm Đồng,Xã Đạ Huoai,Trường Tiểu Học Xã MaĐaGuôi,Tiểu
 Tỉnh Lâm Đồng,Xã Đạ Huoai,Trường Tiểu học Trần Quốc Toản,Tiểu học
 Tỉnh Lâm Đồng,Xã Đạ Huoai,Trường Trung học cơ sở Đạ Oai,THCS
 Tỉnh Lâm Đồng,Xã Đạ Huoai,Trường Trung học phổ thông Đạ Huoai,THPT
+Tỉnh Lâm Đồng,Xã Đạ Huoai 2,Trường THCS Phước Lộc,THCS
 Tỉnh Lâm Đồng,Xã Đạ Huoai 2,Trường THPT Thị trấn Đạm Ri,THPT
 Tỉnh Lâm Đồng,Xã Đạ Huoai 3,Trường Mầm non Hoạ Mi,Mầm non
 Tỉnh Lâm Đồng,Xã Đạ Huoai 3,Trường Tiểu học Đoàn Kết,Tiểu học
 Tỉnh Lâm Đồng,Xã Đạ Huoai 3,Trường Tiểu học Đạ Ploa,Tiểu học
 Tỉnh Lâm Đồng,Xã Đạ Tẻh,Trường Tiểu học Võ Thị Sáu,Tiểu học
 Tỉnh Lâm Đồng,Xã Đạ Tẻh,Trường Trung học Phổ thông Đạ Tẻh,THPT
+Tỉnh Lâm Đồng,Xã Đạ Tẻh 2,Trường Mầm Non Đạ Pal,Mầm non
+Tỉnh Lâm Đồng,Xã Đạ Tẻh 2,Trường THCS Xuân Thành,THCS
 Tỉnh Lâm Đồng,Xã Đạ Tẻh 2,Trường Tiểu học Triệu Hải,Tiểu học
 Tỉnh Lâm Đồng,Xã Đạ Tẻh 2,Trường Trung học Cơ sở Triệu Hải,THCS
+Tỉnh Lâm Đồng,Xã Đạ Tẻh 3,Trường Mầm non Hoàng Anh,Mầm non
+Tỉnh Lâm Đồng,Xã Đạ Tẻh 3,Trường THCS Lê Quý Đôn,THCS
+Tỉnh Lâm Đồng,Xã Đạ Tẻh 3,Trường THPT Lê Quý Đôn,THPT
+Tỉnh Lâm Đồng,Xã Đạ Tẻh 3,Trường Tiểu học Mỹ Đức,Tiểu học
 Tỉnh Lâm Đồng,Xã Đắk Wil,Trường Tiểu Học Nguyễn Huệ,Tiểu học
 Tỉnh Lâm Đồng,Xã Đắk Wil,Trường Trung học cơ sở Phạm Hồng Thái,THCS
 Tỉnh Lâm Đồng,Xã Đồng Kho,Tiểu học Đồng Kho 1,Tiểu học
@@ -7382,6 +7524,7 @@ Tỉnh Nghệ An,Xã Mường Xén,Trường Trung học phổ thông Kỳ Sơn,
 Tỉnh Nghệ An,Xã Nghi Lộc,Trường Mầm non Nghi Trung,Mầm non
 Tỉnh Nghệ An,Xã Nghi Lộc,Trường Tiểu học Nghi Trung,Tiểu học
 Tỉnh Nghệ An,Xã Nghi Lộc,Trường Trung học cơ sở Nghi Trung,THCS
+Tỉnh Nghệ An,Xã Quỳnh Văn,THPT Quỳnh Lưu 2,THPT
 Tỉnh Nghệ An,Xã Thiên Nhẫn,TRƯỜNG THPT NAM ĐÀN 2,THPT
 Tỉnh Ninh Bình,Phường Duy Tiên,Mẫu giáo Chuyên Ngoại,Mầm non
 Tỉnh Ninh Bình,Phường Duy Tiên,Trường Trung học phổ thông A Duy Tiên,THPT
@@ -7737,6 +7880,9 @@ Tỉnh Quảng Ngãi,Phường Đức Phổ,Trường Trung học phổ thông s
 Tỉnh Quảng Ngãi,Xã An Phú,Trường Mầm non Nghĩa Dũng,Mầm non
 Tỉnh Quảng Ngãi,Xã An Phú,Trường THCS Nghĩa Dũng,THCS
 Tỉnh Quảng Ngãi,Xã An Phú,Trường Tiểu học Nghĩa Dũng,Tiểu học
+Tỉnh Quảng Ngãi,Xã Ba Tơ,Trường Phổ Thông Dân Tộc Nội Trú THCS Ba Tơ,THCS
+Tỉnh Quảng Ngãi,Xã Ba Tơ,Trường THPT Ba Tơ,THPT
+Tỉnh Quảng Ngãi,Xã Ba Tơ,Trường Tiểu học Ba Tơ,Tiểu học
 Tỉnh Quảng Ngãi,Xã Bình Sơn,Trường THCS Nguyễn Tự Tân,THCS
 Tỉnh Quảng Ngãi,Xã Bình Sơn,Trường THPT Bình Sơn,THPT
 Tỉnh Quảng Ngãi,Xã Bình Sơn,Trường THPT Lê Quý Đôn,THPT
@@ -7752,6 +7898,7 @@ Tỉnh Quảng Ngãi,Xã Bờ Y,Trường THPT Nguyễn Trãi (cơ sở 2),THPT
 Tỉnh Quảng Ngãi,Xã Bờ Y,Trường Tiểu Học Số 2 Thị Trấn Plei Cần,Tiểu học
 Tỉnh Quảng Ngãi,Xã Bờ Y,Trường Tiểu Học Đắk Xú,Tiểu học
 Tỉnh Quảng Ngãi,Xã Bờ Y,Trường tiểu học Trần Quốc Toản,Tiểu học
+Tỉnh Quảng Ngãi,Xã Dục Nông,THPT Phan Chu Trinh,THPT
 Tỉnh Quảng Ngãi,Xã Dục Nông,Trường Mầm Non Đăk Nông,Mầm non
 Tỉnh Quảng Ngãi,Xã Dục Nông,Trường Tiểu học - THCS Đăk Nông,Liên cấp
 Tỉnh Quảng Ngãi,Xã Dục Nông,Trường Tiểu học Đắk Nông,Tiểu học
@@ -7762,7 +7909,7 @@ Tỉnh Quảng Ngãi,Xã Ia Chim,Trường THCS Lý Thường Kiệt,THCS
 Tỉnh Quảng Ngãi,Xã Ia Chim,Trường THPT Phan Bội Châu,THPT
 Tỉnh Quảng Ngãi,Xã Kon Braih,Dak Tre,Mầm non
 Tỉnh Quảng Ngãi,Xã Kon Braih,Trường Tiểu học Tân Lập,Tiểu học
-Tỉnh Quảng Ngãi,Xã Kon Braih,Trường Trung học phổ thông Chu Văn An,THPT
+Tỉnh Quảng Ngãi,Xã Kon Braih,Trường Trung học phổ thông Phan Đình Phùng,THPT
 Tỉnh Quảng Ngãi,Xã Kon Đào,Trường THCS Đăk Trăm,THCS
 Tỉnh Quảng Ngãi,Xã Long Phụng,Trường Tiểu học Đức Hiệp,Tiểu học
 Tỉnh Quảng Ngãi,Xã Lân Phong,Trường Mầm non Đức Phong.,Mầm non
@@ -7771,6 +7918,7 @@ Tỉnh Quảng Ngãi,Xã Lân Phong,Trường Tiểu học-Trung học cơ sở 
 Tỉnh Quảng Ngãi,Xã Lân Phong,Trường Tiểu học-Trung học cơ sở Bắc Phong (Cơ sở 2),Liên cấp
 Tỉnh Quảng Ngãi,Xã Lân Phong,Trường Trung học phổ thông Trần Quang Diệu,THPT
 Tỉnh Quảng Ngãi,Xã Minh Long,Trường THCS Long Hiệp,THCS
+Tỉnh Quảng Ngãi,Xã Măng Ri,Trường Tiểu học Măng Ri,Tiểu học
 Tỉnh Quảng Ngãi,Xã Măng Đen,Trường Mầm non-Tiểu học Măng Cành (điểm trường thôn Măng Cành),Liên cấp
 Tỉnh Quảng Ngãi,Xã Măng Đen,Trường Phổ thông Dân tộc Nội trú Kon Plông,THPT
 Tỉnh Quảng Ngãi,Xã Măng Đen,Trường Trung học cơ sở Măng Đen,THCS
@@ -7802,6 +7950,10 @@ Tỉnh Quảng Ngãi,Xã Phước Giang,Trường THCS Hành Nhân,THCS
 Tỉnh Quảng Ngãi,Xã Phước Giang,Trường Tiểu Học Hành Minh,Tiểu học
 Tỉnh Quảng Ngãi,Xã Phước Giang,Trường Tiểu học Hành Dũng,Tiểu học
 Tỉnh Quảng Ngãi,Xã Phước Giang,Trường Tiểu học số 2 Hành Nhân,Tiểu học
+Tỉnh Quảng Ngãi,Xã Sa Thầy,Trường Phổ thông Dân tộc nội trú Sa Thầy,THPT
+Tỉnh Quảng Ngãi,Xã Sa Thầy,Trường Tiểu học Hùng Vương,Tiểu học
+Tỉnh Quảng Ngãi,Xã Sa Thầy,Trường Trung học cơ sở Nguyễn Tất Thành,THCS
+Tỉnh Quảng Ngãi,Xã Sa Thầy,Trường Trung học phổ thông Quang Trung,THPT
 Tỉnh Quảng Ngãi,Xã Sơn Hạ,Trường Mầm non 17/3,Mầm non
 Tỉnh Quảng Ngãi,Xã Sơn Hạ,Trường THPT Sơn Hà,THPT
 Tỉnh Quảng Ngãi,Xã Sơn Hạ,Trường Tiểu Học Thị Trấn Di Lăng Số 1,Tiểu học
@@ -7834,6 +7986,7 @@ Tỉnh Quảng Ngãi,Xã Đông Sơn,Trường Tiểu học xã Tịnh Hoà - C�
 Tỉnh Quảng Ngãi,Xã Đông Trà Bồng,Trường Mầm Non Trà Phú,Mầm non
 Tỉnh Quảng Ngãi,Xã Đông Trà Bồng,Trường THCS Trà Phú,THCS
 Tỉnh Quảng Ngãi,Xã Đông Trà Bồng,Trường Tiểu học Trà Phú,Tiểu học
+Tỉnh Quảng Ngãi,Xã Đăk Hà,THPT Trần Hưng Đạo,THPT
 Tỉnh Quảng Ngãi,Xã Đăk Pék,Trường Mầm Non Thị Trấn Đăk Glei,Mầm non
 Tỉnh Quảng Ngãi,Xã Đăk Pék,Trường PTDTNT huyện Đăk Glei,
 Tỉnh Quảng Ngãi,Xã Đăk Pék,Trường THCS Dak Pet,THCS
@@ -7851,8 +8004,14 @@ Tỉnh Quảng Ngãi,Xã Đăk Tô,Trường Tiểu Học Lê Quý Đôn,Tiểu 
 Tỉnh Quảng Ngãi,Xã Đăk Tô,Trường Tiểu học Kim Đồng,Tiểu học
 Tỉnh Quảng Ngãi,Xã Đăk Tô,Trường Tiểu học Nguyễn Bá Ngọc,Tiểu học
 Tỉnh Quảng Ngãi,Xã Đăk Tờ Kan,Trường Tiểu học Đắk Tờ Kan,Tiểu học
+Tỉnh Quảng Ngãi,Đặc khu Lý Sơn,Trường Trung học phổ thông Lý Sơn,THPT
+Tỉnh Quảng Ngãi,Đặc khu Lý Sơn,Trường mầm non Huyện Lý Sơn,Mầm non
 Tỉnh Quảng Trị,Phường Ba Đồn,Trường Mầm non Quảng Phong,Mầm non
+Tỉnh Quảng Trị,Phường Ba Đồn,Trường Mầm non Tân Xuân,Mầm non
+Tỉnh Quảng Trị,Phường Ba Đồn,Trường THCS Quảng Phong,THCS
+Tỉnh Quảng Trị,Phường Ba Đồn,Trường THPT Lương Thế Vinh,THPT
 Tỉnh Quảng Trị,Phường Ba Đồn,Trường Tiểu học Quảng Phong,Tiểu học
+Tỉnh Quảng Trị,Phường Ba Đồn,Trường Tiểu học Số 1 Ba Đồn,Tiểu học
 Tỉnh Quảng Trị,Phường Bắc Gianh,Trường Tiểu học Nhân Hải,Tiểu học
 Tỉnh Quảng Trị,Phường Nam Đông Hà,Trường Chính Trị Lê Duẩn (Trường Đảng),
 Tỉnh Quảng Trị,Phường Nam Đông Hà,Trường THPT Chuyên Lê Quý Đôn,THPT
@@ -7861,6 +8020,9 @@ Tỉnh Quảng Trị,Phường Nam Đông Hà,Trường Trung học cơ sở Ngu
 Tỉnh Quảng Trị,Phường Nam Đông Hà,Trường Trung học phổ thông số 1 Lê Lợi,THPT
 Tỉnh Quảng Trị,Phường Nam Đông Hà,iSchool Quảng Trị,
 Tỉnh Quảng Trị,Phường Quảng Trị,Trường TH & THCS Lý Tự Trọng,Liên cấp
+Tỉnh Quảng Trị,Phường Quảng Trị,Trường THPT Nguyễn Huệ,THPT
+Tỉnh Quảng Trị,Phường Quảng Trị,Trường Tiểu học Nguyễn Trãi,Tiểu học
+Tỉnh Quảng Trị,Phường Quảng Trị,Trường Tiểu học Trần Quốc Toản,Tiểu học
 Tỉnh Quảng Trị,Phường Quảng Trị,Trường Trung học phổ thông Quảng Trị,THPT
 Tỉnh Quảng Trị,Phường Đông Hà,Trường THCS Trần Hưng Đạo,THCS
 Tỉnh Quảng Trị,Phường Đông Hà,Trường Tiểu học Hùng Vương,Tiểu học
@@ -7876,6 +8038,10 @@ Tỉnh Quảng Trị,Phường Đồng Hới,Trường Trung học phổ thông 
 Tỉnh Quảng Trị,Phường Đồng Sơn,Trường Trung học phổ thông Đồng Hới,THPT
 Tỉnh Quảng Trị,Phường Đồng Thuận,Trường Trung học cơ sở số 1 Bắc Lý,THCS
 Tỉnh Quảng Trị,Phường Đồng Thuận,Trường Trung học cơ sở số 2 Bắc Lý,THCS
+Tỉnh Quảng Trị,Xã Bến Hải,Trường TH Và THCS Trung Giang,Liên cấp
+Tỉnh Quảng Trị,Xã Bến Hải,Trường Tiểu học & THCS Trung Giang,Liên cấp
+Tỉnh Quảng Trị,Xã Cửa Tùng,Trường THCS Cửa Tùng,THCS
+Tỉnh Quảng Trị,Xã Cửa Tùng,Trường THPT Cửa Tùng,THPT
 Tỉnh Quảng Trị,Xã Diên Sanh,Trường TH & THCS Bùi Dục Tài,Liên cấp
 Tỉnh Quảng Trị,Xã Diên Sanh,Trường TH& THCS Thị trấn Hải Lăng,Liên cấp
 Tỉnh Quảng Trị,Xã Diên Sanh,Trường THCS Hải Thọ,THCS
@@ -7900,12 +8066,20 @@ Tỉnh Quảng Trị,Xã Lệ Ninh,Trường Mầm non Lệ Ninh,Mầm non
 Tỉnh Quảng Trị,Xã Lệ Ninh,Trường Tiểu học Lệ Ninh,Tiểu học
 Tỉnh Quảng Trị,Xã Lệ Ninh,Trường Trung học cơ sở Lệ Ninh,THCS
 Tỉnh Quảng Trị,Xã Lệ Ninh,Trường Trung học phổ thông Hoàng Hoa Thám,THPT
+Tỉnh Quảng Trị,Xã Lệ Thủy,Trường Mầm non Hoa Mai,Mầm non
+Tỉnh Quảng Trị,Xã Lệ Thủy,Trường THCS Phong Thủy,THCS
+Tỉnh Quảng Trị,Xã Lệ Thủy,Trường THPT Nguyễn Chí Thanh,THPT
+Tỉnh Quảng Trị,Xã Lệ Thủy,Trường Tiểu học Số 1 An Thủy,Tiểu học
+Tỉnh Quảng Trị,Xã Lệ Thủy,Trường Tiểu học Số 2 Kiến Giang,Tiểu học
 Tỉnh Quảng Trị,Xã Nam Cửa Việt,Trường Trung học cơ sở Triệu Phước,THCS
 Tỉnh Quảng Trị,Xã Nam Gianh,Trường Tiểu học Quảng Minh,Tiểu học
 Tỉnh Quảng Trị,Xã Nam Gianh,Trường Trung học Cơ sở Quảng Minh,THCS
 Tỉnh Quảng Trị,Xã Nam Hải Lăng,Trường Mầm non Hải Chánh,Mầm non
+Tỉnh Quảng Trị,Xã Nam Hải Lăng,Trường Mầm non Hải Sơn,Mầm non
 Tỉnh Quảng Trị,Xã Nam Hải Lăng,Trường THCS Hải Chánh,THCS
 Tỉnh Quảng Trị,Xã Nam Hải Lăng,Trường THCS Hải Tân,THCS
+Tỉnh Quảng Trị,Xã Nam Hải Lăng,Trường THPT Bùi Dục Tài,THPT
+Tỉnh Quảng Trị,Xã Nam Hải Lăng,Trường Tiểu Học Hải Sơn,Tiểu học
 Tỉnh Quảng Trị,Xã Nam Hải Lăng,Trường Tiểu học Hải Tân,Tiểu học
 Tỉnh Quảng Trị,Xã Ninh Châu,Trường Mầm non Hải Ninh,Mầm non
 Tỉnh Quảng Trị,Xã Ninh Châu,Trường Tiểu học Hải Ninh,Tiểu học
@@ -7922,24 +8096,67 @@ Tỉnh Quảng Trị,Xã Quảng Trạch,Trường Tiểu học số 3 Quảng T
 Tỉnh Quảng Trị,Xã Quảng Trạch,Trường Trung học phổ thông Nguyễn Bỉnh Khiêm,THPT
 Tỉnh Quảng Trị,Xã Triệu Bình,Trường TH & THCS Triệu Đại,Liên cấp
 Tỉnh Quảng Trị,Xã Triệu Bình,Trường THPT Nguyễn Hữu Thận,THPT
+Tỉnh Quảng Trị,Xã Triệu Cơ,Trường THCS Triệu Sơn,THCS
+Tỉnh Quảng Trị,Xã Triệu Cơ,Trường Tiểu học Triệu Sơn,Tiểu học
 Tỉnh Quảng Trị,Xã Triệu Phong,Trường THCS Triệu Thượng,THCS
 Tỉnh Quảng Trị,Xã Triệu Phong,Trường Tiểu học Triệu Thành,Tiểu học
 Tỉnh Quảng Trị,Xã Triệu Phong,Trường Trung học cơ sở Triệu Thành,THCS
+Tỉnh Quảng Trị,Xã Trường Phú,Trường Mầm non Mai Thủy,Mầm non
+Tỉnh Quảng Trị,Xã Trường Phú,Trường TH&THCS Số 2 Trường Thuỷ,Liên cấp
+Tỉnh Quảng Trị,Xã Trường Phú,Trường THCS Mai Thủy,THCS
+Tỉnh Quảng Trị,Xã Trường Phú,Trường THCS Xuân Thủy,THCS
+Tỉnh Quảng Trị,Xã Trường Phú,Trường THPT Dân tộc nội trú Lệ Thuỷ,THPT
+Tỉnh Quảng Trị,Xã Trường Phú,Trường THPT Lệ Thuỷ,THPT
+Tỉnh Quảng Trị,Xã Trường Phú,Trường Tiểu học Mai Thuỷ,Tiểu học
+Tỉnh Quảng Trị,Xã Trường Phú,Trường Tiểu học Văn Thủy,Tiểu học
+Tỉnh Quảng Trị,Xã Trường Phú,Trường Tiểu học Xuân Thủy,Tiểu học
 Tỉnh Quảng Trị,Xã Tuyên Bình,Trường Mầm Non Mai Hoá,Mầm non
 Tỉnh Quảng Trị,Xã Tuyên Bình,Trường THCS Phong Hóa,THCS
 Tỉnh Quảng Trị,Xã Tuyên Bình,Trường THPT Phan Bội Châu,THPT
 Tỉnh Quảng Trị,Xã Tuyên Hóa,Trường Trung học cơ sở Châu Hóa,THCS
 Tỉnh Quảng Trị,Xã Tuyên Hóa,Trường mầm non Châu Hóa,Mầm non
 Tỉnh Quảng Trị,Xã Tuyên Hóa,Trường tiểu học Châu Hóa,Tiểu học
+Tỉnh Quảng Trị,Xã Tuyên Phú,Trường Mầm non Đồng Hoá,Mầm non
+Tỉnh Quảng Trị,Xã Tuyên Phú,Trường THCS Đồng Hoá,THCS
+Tỉnh Quảng Trị,Xã Tuyên Phú,Trường Tiểu học Đồng Hoá,Tiểu học
+Tỉnh Quảng Trị,Xã Tân Gianh,Trường Mầm Non Quảng Thanh,Mầm non
 Tỉnh Quảng Trị,Xã Tân Gianh,Trường THCS Quảng Liên,THCS
+Tỉnh Quảng Trị,Xã Tân Gianh,Trường THCS Quảng Thanh,THCS
 Tỉnh Quảng Trị,Xã Tân Gianh,Trường Tiểu học Phù Hóa,Tiểu học
 Tỉnh Quảng Trị,Xã Tân Gianh,Trường Tiểu học Quảng Liên,Tiểu học
+Tỉnh Quảng Trị,Xã Tân Gianh,Trường Tiểu học Quảng Thanh,Tiểu học
+Tỉnh Quảng Trị,Xã Tân Gianh,Trường Tiểu học và THCS Quảng Trường,Liên cấp
 Tỉnh Quảng Trị,Xã Tân Gianh,Trường Trung học cơ sở Phù Hóa,THCS
 Tỉnh Quảng Trị,Xã Tân Lập,Trường Mầm non Tân Liên,Mầm non
 Tỉnh Quảng Trị,Xã Tân Lập,Trường Tiểu học Tân Liên,Tiểu học
 Tỉnh Quảng Trị,Xã Tân Lập,Trường Trung học cơ sở Tân Liên,THCS
+Tỉnh Quảng Trị,Xã Tân Mỹ,Trường THCS Dương Thủy,THCS
+Tỉnh Quảng Trị,Xã Tân Mỹ,Trường THCS Mỹ Thủy,THCS
+Tỉnh Quảng Trị,Xã Tân Mỹ,Trường Tiểu Học Dương Thuỷ,Tiểu học
+Tỉnh Quảng Trị,Xã Vĩnh Linh,Trường Mầm Non Sơn Ca,Mầm non
+Tỉnh Quảng Trị,Xã Vĩnh Linh,Trường Mầm non Hoa Phượng,Mầm non
+Tỉnh Quảng Trị,Xã Vĩnh Linh,Trường THCS Nguyễn Trãi,THCS
+Tỉnh Quảng Trị,Xã Vĩnh Linh,Trường THPT Vĩnh Linh,THPT
+Tỉnh Quảng Trị,Xã Vĩnh Linh,Trường Tiểu học & THCS Vĩnh Long,Liên cấp
+Tỉnh Quảng Trị,Xã Vĩnh Linh,Trường Tiểu học Kim Đồng,Tiểu học
+Tỉnh Quảng Trị,Xã Vĩnh Linh,Trường Tiểu học Nguyễn Bá Ngọc,Tiểu học
+Tỉnh Quảng Trị,Xã Vĩnh Định,Trường Mầm non Hải Quế,Mầm non
+Tỉnh Quảng Trị,Xã Vĩnh Định,Trường Mầm non Hải Vĩnh,Mầm non
 Tỉnh Quảng Trị,Xã Vĩnh Định,Trường TH & THCS Hải Xuân,Liên cấp
 Tỉnh Quảng Trị,Xã Vĩnh Định,Trường TH&THCS Lê Thị Tuyết,Liên cấp
+Tỉnh Quảng Trị,Xã Vĩnh Định,Trường Tiểu học & THCS Hải Ba,Liên cấp
+Tỉnh Quảng Trị,Xã Vĩnh Định,Trường Tiểu học & THCS Hải Quế,Liên cấp
+Tỉnh Quảng Trị,Xã Vĩnh Định,Trường Tiểu học & THCS Hải Vĩnh,Liên cấp
+Tỉnh Quảng Trị,Xã Đông Trạch,Trường Mâm non Đức Trạch,
+Tỉnh Quảng Trị,Xã Đông Trạch,Trường THCS Đồng Trạch,THCS
+Tỉnh Quảng Trị,Xã Đông Trạch,Trường THCS Đức Trạch,THCS
+Tỉnh Quảng Trị,Xã Đông Trạch,Trường Tiểu học Đồng Trạch,Tiểu học
+Tỉnh Quảng Trị,Xã Đồng Lê,Trường THCS Kim Hóa,THCS
+Tỉnh Quảng Trị,Xã Đồng Lê,Trường THCS Sơn Hoá,THCS
+Tỉnh Quảng Trị,Xã Đồng Lê,Trường THCS Đồng Lê,THCS
+Tỉnh Quảng Trị,Xã Đồng Lê,Trường THPT Tuyên Hóa,THPT
+Tỉnh Quảng Trị,Xã Đồng Lê,Trường Tiểu Học Sơn Hoá,Tiểu học
+Tỉnh Quảng Trị,Xã Đồng Lê,Trường Tiểu học số 1 Đồng Lê,Tiểu học
 Tỉnh Sơn La,Phường Chiềng Sinh,Trường Phổ thông Dân tộc Nội trú tỉnh Sơn La,THPT
 Tỉnh Sơn La,Phường Chiềng Sinh,Trường Tiểu học Kim Đồng,Tiểu học
 Tỉnh Sơn La,Phường Chiềng Sinh,Trường Trung học phổ thông chuyên Sơn La,THPT
@@ -8099,6 +8316,7 @@ Tỉnh Thái Nguyên,Xã Đồng Hỷ,Trường Trung học cơ sở Minh Lập,
 Tỉnh Thái Nguyên,Xã Đồng Hỷ,Trường Trung học cơ sở Sông Cầu,THCS
 Tỉnh Tuyên Quang,Phường An Tường,Trường Trung học phổ thông Nguyễn Văn Huyên,THPT
 Tỉnh Tuyên Quang,Phường Hà Giang 1,Trường Kinh tế Kỹ thuật Hà Giang,
+Tỉnh Tuyên Quang,Phường Hà Giang 1,Trường THPT Hà Giang,THPT
 Tỉnh Tuyên Quang,Phường Hà Giang 1,Trường Tiểu học Nguyễn Trãi,Tiểu học
 Tỉnh Tuyên Quang,Phường Hà Giang 1,Trường Tiểu học Phương Độ,Tiểu học
 Tỉnh Tuyên Quang,Phường Hà Giang 1,Trường Trung học cơ sở Phương Độ,THCS
@@ -8111,6 +8329,10 @@ Tỉnh Tuyên Quang,Phường Hà Giang 2,Trường Trung học cơ sở Minh Kh
 Tỉnh Tuyên Quang,Phường Hà Giang 2,Trường Trung học cơ sở Ngọc Hà,THCS
 Tỉnh Tuyên Quang,Phường Hà Giang 2,Trường Trung học cơ sở Quang Trung,THCS
 Tỉnh Tuyên Quang,Phường Hà Giang 2,Trường Trung học cơ sở Yên Biên,THCS
+Tỉnh Tuyên Quang,Phường Minh Xuân,Trường Mầm Non Phan Thiết,Mầm non
+Tỉnh Tuyên Quang,Phường Minh Xuân,Trường THPT Ỷ La,THPT
+Tỉnh Tuyên Quang,Phường Minh Xuân,Trường Thcs Hồng Thái Ghk,THCS
+Tỉnh Tuyên Quang,Phường Minh Xuân,Trường Tiểu học Bình Thuận,Tiểu học
 Tỉnh Tuyên Quang,Phường Minh Xuân,Trường Tiểu học Hồng Thái,Tiểu học
 Tỉnh Tuyên Quang,Phường Minh Xuân,Trường Trung học cơ sở Lê Quý Đôn,THCS
 Tỉnh Tuyên Quang,Phường Minh Xuân,Trường Trung học phổ thông chuyên Tuyên Quang,THPT
@@ -8213,6 +8435,7 @@ Tỉnh Tây Ninh,Phường Hòa Thành,Trường Tiểu học Phạm Ngũ Lão,T
 Tỉnh Tây Ninh,Phường Hòa Thành,Trường Tiểu học Đoàn Thị Điểm,Tiểu học
 Tỉnh Tây Ninh,Phường Hòa Thành,Trường Trung học cơ sở Ngô Quyền,THCS
 Tỉnh Tây Ninh,Phường Hòa Thành,Trường Trung học phổ thông Nguyễn Trung Trực,THPT
+Tỉnh Tây Ninh,Phường Kiến Tường,Trường Mầm non Vành Khuyên,Mầm non
 Tỉnh Tây Ninh,Phường Kiến Tường,Trường THPT Thiên Hộ Dương,THPT
 Tỉnh Tây Ninh,Phường Kiến Tường,Trường Trung học cơ sở Võ Duy Dương,THCS
 Tỉnh Tây Ninh,Phường Kiến Tường,Trường Trung học phổ thông Kiến Tường,THPT
@@ -8397,6 +8620,7 @@ Tỉnh Tây Ninh,Xã Thạnh Hóa,Trường Tiểu học Thị trấn Thạnh H�
 Tỉnh Tây Ninh,Xã Thạnh Hóa,Trường Trung học cơ sở Thị trấn Thạnh Hóa,THCS
 Tỉnh Tây Ninh,Xã Thạnh Hóa,Trường Trung học phổ thông Thạnh Hóa,THPT
 Tỉnh Tây Ninh,Xã Thạnh Lợi,Trường Trung học cơ sở Lương Bình,THCS
+Tỉnh Tây Ninh,Xã Thạnh Đức,Trường THCS Lê Lợi,THCS
 Tỉnh Tây Ninh,Xã Thủ Thừa,Trường Tiểu học Thị trấn Thủ Thừa,Tiểu học
 Tỉnh Tây Ninh,Xã Thủ Thừa,Trường Trung học cơ sở Thị trấn Thủ Thừa,THCS
 Tỉnh Tây Ninh,Xã Thủ Thừa,Trường Trung học cơ sở Thị trấn Thủ Thừa (cơ sở 2),THCS
@@ -8427,8 +8651,11 @@ Tỉnh Tây Ninh,Xã Tân Thạnh,Trường Trung học cơ sở Tân Thạnh,TH
 Tỉnh Tây Ninh,Xã Tân Thạnh,Trường Trung học cơ sở Đồng Rùm,THCS
 Tỉnh Tây Ninh,Xã Tân Thạnh,Trường tiểu học Tân Thành A,Tiểu học
 Tỉnh Tây Ninh,Xã Tân Thạnh,Trường tiểu học Đồng Kèn,Tiểu học
+Tỉnh Tây Ninh,Xã Tân Trụ,Trường Mầm non Tân Trụ,Mầm non
+Tỉnh Tây Ninh,Xã Tân Trụ,Trường THCS Nguyễn Văn Chiêu,THCS
+Tỉnh Tây Ninh,Xã Tân Trụ,Trường THPT Tân Trụ,THPT
 Tỉnh Tây Ninh,Xã Tân Trụ,Trường Tiểu Học Bình Trinh Đông,Tiểu học
-Tỉnh Tây Ninh,Xã Tân Trụ,Trường Trung học phổ thông Tân Trụ,THPT
+Tỉnh Tây Ninh,Xã Tân Trụ,Trường Tiểu học Huỳnh Văn Đảnh,Tiểu học
 Tỉnh Tây Ninh,Xã Tân Tây,Trường Tiểu học Tân Tây,Tiểu học
 Tỉnh Tây Ninh,Xã Tân Tây,Trường Trung học cơ sở Tân Tây,THCS
 Tỉnh Tây Ninh,Xã Tân Đông,Trường Tiểu học Nguyễn Viết Xuân,Tiểu học
@@ -8662,7 +8889,9 @@ Tỉnh Đắk Lắk,Phường Buôn Ma Thuột,tiểu học Phan Chu Trinh,Tiể
 Tỉnh Đắk Lắk,Phường Buôn Ma Thuột,trường mầm non Thống Nhất,Mầm non
 Tỉnh Đắk Lắk,Phường Bình Kiến,Trường Phổ thông Duy Tân,THPT
 Tỉnh Đắk Lắk,Phường Bình Kiến,Trường THCS Trần Cao Vân,THCS
+Tỉnh Đắk Lắk,Phường Bình Kiến,Trường THCS Trần Phú,THCS
 Tỉnh Đắk Lắk,Phường Bình Kiến,Trường Tiểu học Nguyễn Chí Thanh,Tiểu học
+Tỉnh Đắk Lắk,Phường Bình Kiến,Trường Tiểu học Nguyễn Viết Xuân,Tiểu học
 Tỉnh Đắk Lắk,Phường Cư Bao,Trường Tiểu học Nguyễn Văn Trỗi,Tiểu học
 Tỉnh Đắk Lắk,Phường Cư Bao,Trường Trung học cơ sở Ngô Quyền,THCS
 Tỉnh Đắk Lắk,Phường Ea Kao,Trường Trung học cơ sở Trần Hưng Đạo,THCS
@@ -8694,6 +8923,7 @@ Tỉnh Đắk Lắk,Phường Thành Nhất,Trường Phổ thông Dân tộc N�
 Tỉnh Đắk Lắk,Phường Thành Nhất,Trường Tiểu học Nguyễn Huệ,Tiểu học
 Tỉnh Đắk Lắk,Phường Thành Nhất,Trường Trung học cơ sở Đào Duy Từ,THCS
 Tỉnh Đắk Lắk,Phường Thành Nhất,Trường Trung học phổ thông Lê Duẩn,THPT
+Tỉnh Đắk Lắk,Phường Tuy Hòa,Trường Mầm non BaBy,Mầm non
 Tỉnh Đắk Lắk,Phường Tuy Hòa,Trường Phổ thông Dân tộc Nội trú tỉnh Phú Yên,THPT
 Tỉnh Đắk Lắk,Phường Tuy Hòa,Trường THCS Võ Văn Kiệt,THCS
 Tỉnh Đắk Lắk,Phường Tuy Hòa,Trường Tiểu học Hoà An 2,Tiểu học
@@ -8768,6 +8998,7 @@ Tỉnh Đắk Lắk,Xã Hòa Xuân,Trường tiểu học Hòa Xuân Đông,Ti�
 Tỉnh Đắk Lắk,Xã Krông Bông,Trường Trung học phổ thông Krông Bông,THPT
 Tỉnh Đắk Lắk,Xã Krông Búk,Trường Trung học cơ sở Phan Bội Châu,THCS
 Tỉnh Đắk Lắk,Xã Krông Búk,Trường Trung học phổ thông Nguyễn Văn Cừ,THPT
+Tỉnh Đắk Lắk,Xã Krông Nô,Trường THPT Nguyễn Chí Thanh,THPT
 Tỉnh Đắk Lắk,Xã Krông Nô,Trường Tiểu học Quang Trung,Tiểu học
 Tỉnh Đắk Lắk,Xã Krông Nô,Trường Trung học cơ sở Trần Hưng Đạo,THCS
 Tỉnh Đắk Lắk,Xã Krông Năng,Trường Mầm Non Phú Lộc,Mầm non
@@ -8782,6 +9013,7 @@ Tỉnh Đắk Lắk,Xã M’Drắk,Trường Tiểu học Chu Văn An,Tiểu h�
 Tỉnh Đắk Lắk,Xã M’Drắk,Trường Tiểu học Kim Đồng,Tiểu học
 Tỉnh Đắk Lắk,Xã M’Drắk,Trường Tiểu học Nguyễn Văn Trỗi,Tiểu học
 Tỉnh Đắk Lắk,Xã Phú Hòa 1,Trường Mầm Non Hòa Thắng,Mầm non
+Tỉnh Đắk Lắk,Xã Phú Hòa 1,Trường THCS Nguyễn Hòa Thắng,THCS
 Tỉnh Đắk Lắk,Xã Phú Hòa 1,Trường THCS Nguyễn Thế Bảo,THCS
 Tỉnh Đắk Lắk,Xã Phú Hòa 1,Trường THCS Thị Trấn Phú Hoà,THCS
 Tỉnh Đắk Lắk,Xã Phú Hòa 1,Trường THPT Trần Bình Trọng,THPT
@@ -8790,6 +9022,9 @@ Tỉnh Đắk Lắk,Xã Phú Hòa 1,Trường Tiểu Học Hòa Thắng 1,Tiểu
 Tỉnh Đắk Lắk,Xã Phú Hòa 1,Trường Tiểu học Hòa Thắng 2,Tiểu học
 Tỉnh Đắk Lắk,Xã Phú Hòa 1,Trường Tiểu học Số 1 Hòa Định Đông,Tiểu học
 Tỉnh Đắk Lắk,Xã Phú Hòa 1,Trường Tiểu học Thị trấn Phú Hòa,Tiểu học
+Tỉnh Đắk Lắk,Xã Phú Hòa 2,Trường Mầm Non Hòa Quang Nam,Mầm non
+Tỉnh Đắk Lắk,Xã Phú Hòa 2,Trường Tiểu Học Hòa Quang Nam,Tiểu học
+Tỉnh Đắk Lắk,Xã Phú Hòa 2,Trường Tiểu học Hòa Quang 2,Tiểu học
 Tỉnh Đắk Lắk,Xã Phú Hòa 2,Trường Trung học cơ sở Hoà Quang,THCS
 Tỉnh Đắk Lắk,Xã Phú Hòa 2,Trường Trung học cơ sở Trần Hào,THCS
 Tỉnh Đắk Lắk,Xã Phú Hòa 2,Trường Trung học phổ thông Trần Suyền,THPT
@@ -8822,6 +9057,7 @@ Tỉnh Đắk Lắk,Xã Tuy An Bắc,Trường tiểu học An Định,Tiểu h�
 Tỉnh Đắk Lắk,Xã Tuy An Nam,Trường Mầm non An Mỹ,Mầm non
 Tỉnh Đắk Lắk,Xã Tuy An Nam,Trường THCS Trần Rịa,THCS
 Tỉnh Đắk Lắk,Xã Tuy An Nam,Trường Tiểu Học Nguyễn Hữu Thọ,Tiểu học
+Tỉnh Đắk Lắk,Xã Tuy An Nam,Trường Tiểu Học Nguyễn Thị Loan,Tiểu học
 Tỉnh Đắk Lắk,Xã Tuy An Nam,Trường Trung học cơ sở Nguyễn Thái Bình,THCS
 Tỉnh Đắk Lắk,Xã Tuy An Nam,Trường Trung học phổ thông Lê Thành Phương,THPT
 Tỉnh Đắk Lắk,Xã Tuy An Tây,Trường Trung học cơ sở Nguyễn Hoa,THCS
@@ -8842,7 +9078,12 @@ Tỉnh Đắk Lắk,Xã Xuân Cảnh,Trường Tiểu học Xuân Bình,Tiểu h
 Tỉnh Đắk Lắk,Xã Xuân Lộc,Trường THCS Bùi Thị Xuân,THCS
 Tỉnh Đắk Lắk,Xã Xuân Lộc,Trường THCS Tô Vĩnh Diện,THCS
 Tỉnh Đắk Lắk,Xã Xuân Lộc,Trường Tiểu học Xuân Hải 1,Tiểu học
+Tỉnh Đắk Lắk,Xã Ô Loan,Trường Mầm Non An Hòa (Điểm Trường Tân Định),Mầm non
+Tỉnh Đắk Lắk,Xã Ô Loan,Trường THCS An Hiệp,THCS
+Tỉnh Đắk Lắk,Xã Ô Loan,Trường THCS Huỳnh Thúc Kháng,THCS
+Tỉnh Đắk Lắk,Xã Ô Loan,Trường THCS Đinh Tiên Hoàng,THCS
 Tỉnh Đắk Lắk,Xã Ô Loan,Trường Tiểu học An Hiệp,Tiểu học
+Tỉnh Đắk Lắk,Xã Ô Loan,Trường Tiểu học An Hòa Số 1,Tiểu học
 Tỉnh Đắk Lắk,Xã Đồng Xuân,Trường Trung học phổ thông Lê Lợi,THPT
 Tỉnh Đắk Lắk,Xã Đồng Xuân,Trường tiểu học Xuân Sơn Nam,Tiểu học
 Tỉnh Đồng Tháp,Phường An Bình,Tiểu học An Bình A,Tiểu học
