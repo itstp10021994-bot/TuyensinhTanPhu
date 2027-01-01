@@ -291,6 +291,23 @@ def set_trang_thai(storage: Storage, item_id: str, trang_thai: str,
     return rec
 
 
+def hoan_tac_buoc(storage: Storage, item_id: str, buoc_moi: str, buoc_cu: str,
+                  nguoi_nhan_cu: str = "") -> dict:
+    """Hoàn tác một lần chuyển bước nhanh trên thẻ (chỉ Tư vấn -> Nộp hồ sơ: không tạo / đổi bản
+    ghi nào khác). Trả lại bước cũ và người nhận hồ sơ cũ (set_trang_thai điền khi chuyển sang
+    Nộp hồ sơ). Chỉ hoàn tác được khi em đó vẫn đang ở đúng bước vừa chuyển."""
+    if buoc_moi != "Nộp hồ sơ":
+        raise ValueError("Chỉ hoàn tác được lần chuyển sang Nộp hồ sơ.")
+    rec = storage.get_item(TUYEN_SINH.name, item_id)
+    if rec is None:
+        raise ValueError("Không tìm thấy liên hệ (có thể đã bị xóa).")
+    if (rec.get("TrangThai") or "Tư vấn") != buoc_moi:
+        raise ValueError(f"Không hoàn tác: {rec.get('HoTenHS') or 'học sinh'} đã được chuyển sang "
+                         f"bước khác ({rec.get('TrangThai')}).")
+    return storage.update_item(TUYEN_SINH.name, item_id,
+                               {"TrangThai": buoc_cu, "NguoiNhanHoSo": nguoi_nhan_cu or ""})
+
+
 class LoiGiuaChung(Exception):
     """Thao tác hàng loạt dừng giữa chừng: `xong` em đã ghi xong trước khi gặp lỗi `loi`."""
 

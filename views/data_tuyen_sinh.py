@@ -149,6 +149,47 @@ def set_step(item_id: str, step: str):
         st.rerun()
 
 
+def _chuyen_nhanh(r: dict):
+    """Nút trên thẻ: Tư vấn -> Nộp hồ sơ, một lần bấm; nhớ trạng thái cũ để Hoàn tác."""
+    ten = r["HoTenHS"] or "học sinh"
+    if ui.mutate(services.set_trang_thai, storage, r["id"], "Nộp hồ sơ", nguoi=ui.current_user(),
+                 success=f"Đã chuyển {ten} sang Nộp hồ sơ") is not None:
+        S["ts_hoan_tac"] = {"id": r["id"], "ten": ten, "cu": r["TrangThai"] or "Tư vấn",
+                            "nguoi": r.get("NguoiNhanHoSo") or ""}
+        S.ts_v += 1
+
+
+def _nhap_hoc_nhanh(r: dict):
+    """Nút trên thẻ: Nộp hồ sơ -> Nhập học (đã bấm xác nhận) — tạo hồ sơ nhập học, không hoàn tác."""
+    if ui.mutate(services.set_trang_thai, storage, r["id"], "Nhập học", nguoi=ui.current_user(),
+                 success=f"Đã chuyển {r['HoTenHS'] or 'học sinh'} sang Nhập học") is not None:
+        st.toast("Đã tạo hồ sơ nhập học. Bổ sung thông tin ở mục Hồ sơ nhập học.",
+                 icon=":material/school:")
+        S.pop("ts_hoan_tac", None)
+        S.ts_v += 1
+
+
+def _hoan_tac():
+    h = S.pop("ts_hoan_tac", None)
+    if h and ui.mutate(services.hoan_tac_buoc, storage, h["id"], "Nộp hồ sơ", h["cu"], h["nguoi"],
+                       success=f"Đã hoàn tác: {h['ten']} về {h['cu']}") is not None:
+        S.ts_v += 1
+
+
+def _thanh_hoan_tac():
+    """Thanh nhỏ đầu danh sách sau khi chuyển bước nhanh trên thẻ: Hoàn tác / Đóng."""
+    h = S.get("ts_hoan_tac")
+    if not h:
+        return
+    with st.container(horizontal=True, vertical_alignment="center", gap="small",
+                      key="ts_hoan_tac_bar"):
+        st.markdown(f":material/check_circle: Đã chuyển **{h['ten']}** sang "
+                    f"**Nộp hồ sơ**.")
+        st.button("Hoàn tác", icon=":material/undo:", on_click=_hoan_tac, key="ts_undo")
+        st.button("Đóng", type="tertiary", key="ts_undo_x",
+                  on_click=lambda: S.pop("ts_hoan_tac", None))
+
+
 def card(r: dict, selected: bool):
     rid = r["id"]
     step = r["TrangThai"] or "Tư vấn"
@@ -162,6 +203,20 @@ def card(r: dict, selected: bool):
             f'<span class="k">Liên hệ {ui.fmt_date(r["NgayLienHe"])}'
             + (f' · {escape(r.get("SuKien") or "Sự kiện")}' if r["Nguon"] == NGUON_SU_KIEN
                else "") + '</span></p>')
+        # bước tiếp theo ngay trên thẻ (không cần mở menu ⋯)
+        nxt_nhanh = ui.next_step(step)
+        if nxt_nhanh == "Nộp hồ sơ":
+            st.button("Nộp hồ sơ", key=f"nhanh_{rid}", icon=":material/arrow_forward:",
+                      help="Chuyển sang Nộp hồ sơ — hoàn tác được", on_click=_chuyen_nhanh,
+                      args=(r,))
+        elif nxt_nhanh == "Nhập học":
+            with st.popover("Nhập học", icon=":material/school:", key=f"nhanh_nh_{rid}",
+                            help="Chuyển sang Nhập học"):
+                st.caption(f"Chuyển **{r['HoTenHS'] or 'học sinh'}** sang Nhập học và tạo "
+                           "hồ sơ nhập học cho em.")
+                st.button("Xác nhận nhập học", type="primary", key=f"nhanh_nh_ok_{rid}",
+                          icon=":material/check:", on_click=_nhap_hoc_nhanh, args=(r,),
+                          width="stretch")
         with menu:
             nxt = ui.next_step(step)
             if nxt and st.button(f"Chuyển sang {nxt}", key=f"nxt_{rid}", width="stretch",
@@ -485,6 +540,7 @@ def render_page():
         c2.button("Xem danh sách", icon=":material/filter_alt:", width="stretch",
                   on_click=_loc_su_kien, key="sk_xem")
 
+    _thanh_hoan_tac()
     counts = ts["TrangThai"].value_counts()
     step = st.segmented_control(
         "Bước", ["Tất cả", *TRANG_THAI], default="Tất cả", required=True, key="ts_step",

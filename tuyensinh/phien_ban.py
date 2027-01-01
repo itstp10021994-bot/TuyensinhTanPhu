@@ -8,6 +8,13 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.24.0", "01/01/2027", "Chuyển bước ngay trên thẻ, có Hoàn tác", [
+        "Thẻ học sinh ở bước Tư vấn có nút \"Nộp hồ sơ\": một lần bấm là chuyển (trước đây phải mở "
+        "menu ⋯); thanh nổi ở đáy màn hình cho Hoàn tác — trả lại bước và người nhận hồ sơ cũ.",
+        "Thẻ ở bước Nộp hồ sơ có nút \"Nhập học\" kèm ô xác nhận (vì bước này tạo hồ sơ nhập học, "
+        "không hoàn tác). Menu ⋯ giữ nguyên các thao tác cũ.",
+        "Hoàn tác từ chối nếu em đó đã được chuyển sang bước khác trong lúc đó.",
+    ]),
     ("2.23.1", "01/01/2027", "Tìm không dấu khắp app", [
         "Mọi ô tìm dùng chung một quy tắc: gõ có dấu -> tìm đúng cụm đã gõ; gõ không dấu -> khớp "
         "đầu chữ, không cần thứ tự (\"nguy va\" ra Nguyễn Văn; \"an\" không còn ra Trần, Thanh); "

@@ -131,3 +131,26 @@ def test_loc_bang():
     assert list(sv.loc_bang(df, "1b")["Lớp"]) == []                       # không khớp giữa chữ
     assert list(sv.loc_bang(pd.DataFrame({"SĐT": ["0901234567"]}), "2345")["SĐT"]) == ["0901234567"]
     assert len(sv.loc_bang(df, "")) == 2
+
+
+# ---------------------------------------------------------------- chuyển bước nhanh trên thẻ + hoàn tác
+def test_hoan_tac_tra_lai_buoc_va_nguoi_nhan(kho):
+    k, ids = kho
+    i = ids[0]
+    k.update_item("Data_TuyenSinh", i, {"NguoiNhanHoSo": ""})
+    sv.set_trang_thai(k, i, "Nộp hồ sơ", nguoi="Cô Lan")
+    assert k.get_item("Data_TuyenSinh", i)["NguoiNhanHoSo"] == "Cô Lan"
+    sv.hoan_tac_buoc(k, i, "Nộp hồ sơ", "Tư vấn", "")
+    sau = k.get_item("Data_TuyenSinh", i)
+    assert sau["TrangThai"] == "Tư vấn" and (sau.get("NguoiNhanHoSo") or "") == ""
+
+
+def test_hoan_tac_tu_choi_khi_da_doi_buoc_khac(kho):
+    k, ids = kho
+    sv.set_trang_thai(k, ids[1], "Nộp hồ sơ")
+    sv.set_trang_thai(k, ids[1], "Nhập học")  # người khác đã chuyển tiếp
+    with pytest.raises(ValueError, match="bước khác"):
+        sv.hoan_tac_buoc(k, ids[1], "Nộp hồ sơ", "Tư vấn")
+    with pytest.raises(ValueError, match="Nộp hồ sơ"):
+        sv.hoan_tac_buoc(k, ids[1], "Nhập học", "Nộp hồ sơ")  # nhập học không hoàn tác
+    assert k.get_item("Data_TuyenSinh", ids[1])["TrangThai"] == "Nhập học"

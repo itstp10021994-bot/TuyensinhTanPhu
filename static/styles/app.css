@@ -411,3 +411,21 @@ div[role="dialog"] {border: 1px solid var(--glass-edge);}
 }
 /* nút phân đoạn đang chọn (tông sáng): nền xanh trời nhạt + viền xanh */
 [data-testid="stButtonGroup"] button[aria-checked="true"] {background: var(--primary-light) !important;}
+/* nút bước tiếp theo trên thẻ: gọn, viền xanh nhạt, không lấn tên học sinh */
+[class*="st-key-cards_"] [class*="st-key-nhanh_"] button {min-height: 28px; padding: 0 10px;
+  font-size: .8rem; color: var(--primary); border-color: var(--border-strong);}
+[class*="st-key-cards_"] [class*="st-key-nhanh_"] button:hover {background: var(--primary-light);
+  border-color: var(--primary);}
+/* thanh Hoàn tác: nổi ở đáy màn hình (luôn thấy dù đang cuộn tới thẻ nào), kiểu "snackbar" */
+.st-key-ts_hoan_tac_bar {position: fixed; left: 50%; bottom: 3.6rem; transform: translateX(-50%);
+  z-index: 1000004; width: auto !important; max-width: calc(100vw - 2rem); flex-wrap: nowrap;
+  padding: .4rem .5rem .4rem 1rem; border-radius: 999px; background: #0B1B2B; color: #FFFFFF;
+  box-shadow: 0 12px 32px -8px rgba(11,27,43,.45); animation: tp-vao var(--dur-3) var(--ease-out);}
+.st-key-ts_hoan_tac_bar p, .st-key-ts_hoan_tac_bar [data-testid="stIconMaterial"] {color: #FFFFFF !important;}
+.st-key-ts_hoan_tac_bar [data-testid="stBaseButton-secondary"] {background: #FFFFFF !important;
+  color: #0B1B2B !important; border-color: #FFFFFF !important; min-height: 32px;}
+.st-key-ts_hoan_tac_bar [data-testid="stBaseButton-secondary"] * {color: #0B1B2B !important;}
+.st-key-ts_hoan_tac_bar [data-testid="stBaseButton-tertiary"], .st-key-ts_hoan_tac_bar [data-testid="stBaseButton-tertiary"] *
+  {color: #C9D6E3 !important;}
+.st-key-ts_hoan_tac_bar [data-testid="stMarkdownContainer"] p {margin: 0;}
+@media (max-width: 640px) { .stApp [class*="st-key-cards_"] [class*="st-key-nhanh_"] button {min-height: 44px;} }
