@@ -225,7 +225,7 @@ def test_tong_quan_viec_can_lam_mo_dung_bo_loc(app_env):
     assert not _loi(at), _loi(at)
     loc = [(p.proto.page, parse_qs(p.proto.query_string or "")) for p in at.get("page_link")]
     assert ("ho-so-nhap-hoc", {"gt": [sv.BS_QUA_HAN]}) in loc
-    assert ("data-tuyen-sinh", {"loc": ["cham"]}) in loc
+    assert not any(q.get("loc") == ["cham"] for _, q in loc)           # 2.32.2: đã bỏ ô này
     assert ("ho-so-nhap-hoc", {"loc": ["thieu_tin"]}) in loc
 
 

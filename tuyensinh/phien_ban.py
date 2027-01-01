@@ -8,6 +8,9 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.32.2", "01/01/2027", "Tổng quan gọn hơn", [
+        "Bỏ ô \"Tư vấn chậm\" khỏi Việc cần làm ở Tổng quan.",
+    ]),
     ("2.32.1", "01/01/2027", "Hoàn tất thủ tục: 3 nút rõ ràng, đếm giấy tờ theo số đã tick", [
         "Thẻ ở Hoàn tất thủ tục luôn có 3 nút: Thanh toán học phí, Thu hồ sơ (có dấu ✓ khi đã "
         "xong) và nút lớn Xác nhận chính thức nhập học.",

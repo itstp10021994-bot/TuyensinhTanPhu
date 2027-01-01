@@ -60,7 +60,6 @@ lọc đúng (dòng *Đang lọc … · Bỏ lọc*):
 |---|---|---|
 | Quá hạn bổ sung giấy tờ | `tinh_trang_bo_sung` = Quá hạn | Hồ sơ nhập học, lọc Giấy tờ |
 | Sắp đến hạn bổ sung | hạn trong `SAP_HAN_NGAY` (3) ngày | Hồ sơ nhập học, lọc Giấy tờ |
-| Tư vấn chậm | `tu_van_cham`: bước Tư vấn, liên hệ quá `TU_VAN_CHAM_NGAY` (14) ngày | Data tuyển sinh |
 | Hồ sơ thiếu thông tin | `ho_so_thieu_tin`: hoàn thiện < 100% | Hồ sơ nhập học |
 
 ## 2. Quy tắc xử lý

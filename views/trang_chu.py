@@ -64,9 +64,7 @@ VIEC = [  # (số, việc, mô tả, trang, bộ lọc mở sẵn, mức: do / c
     (bs.count(services.BS_SAP_HAN), "Sắp đến hạn bổ sung",
      f"hạn trong {services.SAP_HAN_NGAY} ngày tới", "views/ho_so_nhap_hoc.py",
      {"gt": services.BS_SAP_HAN}, "cam"),
-    (int(services.tu_van_cham(ts).sum()), "Tư vấn chậm",
-     f"quá {services.TU_VAN_CHAM_NGAY} ngày chưa chuyển", "views/data_tuyen_sinh.py",
-     {"loc": "cham"}, "xanh"),
+    # 2.32.2: bỏ ô "Tư vấn chậm" theo yêu cầu (bộ lọc ?loc=cham ở Data tuyển sinh vẫn còn)
     (int(services.ho_so_thieu_tin(nh_live).sum()), "Hồ sơ thiếu thông tin",
      "chưa đủ thông tin VEMIS", "views/ho_so_nhap_hoc.py", {"loc": "thieu_tin"}, "xanh"),
 ]
