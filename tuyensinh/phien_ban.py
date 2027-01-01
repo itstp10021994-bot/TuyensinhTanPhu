@@ -8,6 +8,12 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.26.1", "01/01/2027", "Phím tắt thêm mới, gợi ý lớp đúng khối", [
+        "Phím tắt Alt+N: Thêm liên hệ (Tổng quan, Data tuyển sinh) và Thêm hồ sơ (Hồ sơ nhập học); "
+        "nút hiện sẵn \"Alt + N\". Đang gõ trong ô nhập thì phím tắt không kích hoạt.",
+        "Hộp Xếp lớp từng em: gợi ý lớp đúng khối — khối 1 không còn gợi ý nhầm lớp 10A1, 11B2 "
+        "(dùng chung quy tắc với xếp lớp hàng loạt).",
+    ]),
     ("2.26.0", "01/01/2027", "Thu giấy tờ hàng loạt", [
         "Hồ sơ nhập học — chế độ Bảng: tick chọn nhiều em → Thu giấy tờ → chọn giấy tờ (vd Giấy "
         "khai sinh, bản gốc / bản sao) → ghi nhận cho cả nhóm một lần.",

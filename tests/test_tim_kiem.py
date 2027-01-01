@@ -223,3 +223,12 @@ def test_thu_giay_to_nhieu(kho):
         assert s_["NguoiNhanHoSo"] in ("Thầy Nam", r.get("NguoiNhanHoSo"))
     with pytest.raises(ValueError, match="Chưa chọn giấy tờ"):
         sv.thu_giay_to_nhieu(k, recs, {})
+
+
+def test_lop_cua_khoi():
+    lops = ["1A", "1B", "10A1", "10A2", "11B2", "6A"]
+    assert sv.lop_cua_khoi(lops, ["1"]) == ["1A", "1B"]
+    assert sv.lop_cua_khoi(lops, ["10"]) == ["10A1", "10A2"]
+    assert sv.lop_cua_khoi(lops, ["10", "11"]) == ["10A1", "10A2", "11B2"]
+    assert sv.lop_cua_khoi(lops, ["9"]) == lops          # không có lớp khối 9 -> mọi lớp
+    assert sv.lop_cua_khoi(lops, [""]) == lops

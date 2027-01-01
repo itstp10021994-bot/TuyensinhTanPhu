@@ -497,6 +497,14 @@ def cap_nhat_nhap_hoc(storage: Storage, item_id: str, data: dict) -> dict:
     return rec
 
 
+def lop_cua_khoi(lops, khois) -> list[str]:
+    """Lớp gợi ý cho (các) khối: "10A1" thuộc khối 10, khối 1 không gợi ý nhầm "10A1" / "11B2".
+    Không có lớp nào khớp -> mọi lớp."""
+    ks = [str(k).strip() for k in khois if str(k).strip()]
+    ds = [x for x in lops if any(re.match(rf"{re.escape(k)}(?!\d)", str(x)) for k in ks)]
+    return ds or list(lops)
+
+
 def xep_lop_nhieu(storage: Storage, ids: list, lop: str,
                   lop_hien_tai: dict | None = None) -> tuple[int, int]:
     """Xếp nhiều hồ sơ nhập học vào cùng một lớp — mỗi em qua cap_nhat_nhap_hoc như khi xếp lẻ.

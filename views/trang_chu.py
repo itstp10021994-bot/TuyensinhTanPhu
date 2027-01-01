@@ -19,7 +19,8 @@ H = 172  # chiều cao biểu đồ: hai hàng biểu đồ + hàng chỉ số v
 actions = ui.page_header("Tổng quan", f"Năm học {nam_hoc} · cập nhật lúc "
                          f"{ui.ago(ui.loaded_at())}")
 if ui.co_trang("views/data_tuyen_sinh.py") and \
-        actions.button("Thêm liên hệ", icon=":material/person_add:", type="primary"):
+        actions.button("Thêm liên hệ", icon=":material/person_add:", type="primary",
+                       shortcut="Alt+N", help="Phím tắt Alt+N"):
     ui.switch_page("views/data_tuyen_sinh.py", query_params={"new": "1"})
 
 if ts.empty and nh.empty:

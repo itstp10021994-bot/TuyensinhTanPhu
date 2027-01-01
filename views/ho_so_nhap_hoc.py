@@ -10,7 +10,6 @@ from dataclasses import replace
 from datetime import date, timedelta
 
 from html import escape
-import re
 
 import pandas as pd
 import streamlit as st
@@ -85,7 +84,7 @@ def xep_lop_dialog(rec: dict):
     st.markdown(f"**{rec.get('HoTen')}** · Khối {rec.get('KhoiPH') or rec.get('Khoi') or '—'}")
     khoi = str(rec.get("Khoi") or "")
     lops = sorted({x for x in ui.df(NHAP_HOC, nam_hoc)["LopHoc"] if x})
-    goi_y = [x for x in lops if khoi and x.startswith(khoi)] or lops
+    goi_y = services.lop_cua_khoi(lops, [khoi])
     cur = rec.get("LopHoc") or None
     lop = st.selectbox("Lớp", goi_y + ([cur] if cur and cur not in goi_y else []),
                        index=None if not cur else (goi_y + [cur]).index(cur),
@@ -655,9 +654,7 @@ def bang(view: pd.DataFrame):
         chon_df = view[view["id"].isin(chon)]
         khois = {str(k) for k in chon_df["Khoi"] if str(k)}
         lops = sorted({x for x in ui.df(NHAP_HOC, nam_hoc)["LopHoc"] if x})
-        # "10A1" thuộc khối 10; khối 1 không gợi ý nhầm lớp 10A1 / 11B2
-        goi_y = [x for x in lops if any(re.match(rf"{re.escape(k)}(?!\d)", x) for k in khois)] \
-            or lops
+        goi_y = services.lop_cua_khoi(lops, khois)
         lop = st.selectbox("Lớp", goi_y, index=None, accept_new_options=True, key="nh_bang_lop",
                            placeholder="Chọn hoặc gõ tên lớp (vd 10A1)")
         if len(khois) > 1:
@@ -1087,7 +1084,8 @@ def render_page():
                       help="Danh sách học sinh đã rút hồ sơ và lý do"):
         luu_tru_rut_dialog()
     actions.button("Thêm hồ sơ", icon=":material/add:", on_click=open_record, args=("new",),
-                   type="primary", help="Thêm học sinh nhập học không qua Data tuyển sinh")
+                   shortcut="Alt+N",
+                   type="primary", help="Thêm học sinh nhập học không qua Data tuyển sinh · phím tắt Alt+N")
 
     chua_co = ts[(ts["TrangThai"] == "Nhập học") & ~ts["id"].isin(nh["TuyenSinhID"])]
     if len(chua_co):

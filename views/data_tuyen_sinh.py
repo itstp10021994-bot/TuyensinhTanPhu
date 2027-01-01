@@ -526,7 +526,8 @@ def render_page():
     if actions.button("Đã rút", icon=":material/inventory_2:",
                       help="Lưu trữ danh sách rút hồ sơ và lý do"):
         luu_tru_rut_dialog()
-    add = actions.button("Thêm liên hệ", icon=":material/person_add:", type="primary")
+    add = actions.button("Thêm liên hệ", icon=":material/person_add:", type="primary",
+                         shortcut="Alt+N", help="Phím tắt Alt+N")
     if add:
         new_contact_dialog()
 
