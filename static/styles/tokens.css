@@ -1,20 +1,32 @@
 /* ===== Design tokens — nguồn duy nhất cho màu, chữ, khoảng cách, bo góc, chuyển động =====
    Python dùng cùng giá trị ở tuyensinh/ui.py (TOKENS). Theme Streamlit: .streamlit/config.toml
-   Định hướng (2.21.0): nhận diện Trường Tân Phú — xanh navy làm thương hiệu, một xanh tương tác
-   duy nhất; nền trung tính lạnh (slate); phẳng — viền mảnh thay cho đổ bóng. */
+   Định hướng (2.22.0): Modern Enterprise + Apple Minimalist + Light Glassmorphism.
+   Tông sáng: xanh da trời sang trọng — nền gradient trời nhạt, bề mặt kính mờ trắng.
+   Tông tối (tokens_dark.css): gương — graphite bóng, viền bạc, ánh phản chiếu. */
 :root {
   /* thương hiệu + màu chính (tương tác: nút, liên kết, tab đang chọn) */
   --brand: #0B3B8C; --brand-2: #072A66;
-  --primary: #1856C9; --primary-hover: #1248AD; --primary-light: #EBF1FC;
-  /* nền */
-  --bg: #F6F7F9; --surface: #FFFFFF; --surface-2: #F9FAFB;
-  /* chữ — mọi cấp đều ≥ 4.5:1 trên nền trắng (WCAG AA) */
-  --text: #0F172A; --text-2: #475569; --text-3: #64748B;
-  /* viền */
-  --border: #E2E8F0; --border-strong: #CBD5E1; --divider: #EEF2F6;
+  --primary: #0369A1; --primary-hover: #075985; --primary-light: #E0F2FE;
+  /* nền (màu đặc, dùng khi cần) + nền gradient trời của cả trang */
+  --bg: #EEF6FC; --surface: #FFFFFF; --surface-2: #F5FAFE;
+  --app-bg: radial-gradient(1100px 620px at 8% -8%, #B4DDF8 0%, rgba(180,221,248,0) 62%),
+            radial-gradient(900px 520px at 100% 0%, #CFE7FF 0%, rgba(207,231,255,0) 58%),
+            radial-gradient(800px 600px at 60% 110%, #E3F3FD 0%, rgba(227,243,253,0) 60%),
+            linear-gradient(180deg, #F1F8FD 0%, #E4F1FA 100%);
+  /* kính: đủ đục (≈ 72%) để chữ và số liệu luôn đạt tương phản ≥ 4.5:1 */
+  --glass-bg: rgba(255, 255, 255, .72); --glass-bg-2: rgba(255, 255, 255, .55);
+  --glass-bar: rgba(244, 250, 254, .72);
+  --glass-edge: rgba(255, 255, 255, .9); --glass-edge-hover: #BAE1F8;
+  --glass-shadow: 0 1px 2px rgba(3, 105, 161, .05), 0 8px 24px -12px rgba(3, 105, 161, .18),
+                  inset 0 1px 0 rgba(255, 255, 255, .9);
+  --blur: saturate(170%) blur(18px);
+  /* chữ — mọi cấp ≥ 4.5:1 trên kính trắng */
+  --text: #0B1B2B; --text-2: #3E5568; --text-3: #536B80;
+  /* viền cấu trúc (ô nhập, đường kẻ) */
+  --border: #D3E4F0; --border-strong: #A9CBE2; --divider: #E4EFF7;
   /* ngữ nghĩa — luôn đi kèm chữ / biểu tượng, không dùng màu đơn độc */
-  --success: #16A34A; --warning: #D97706; --danger: #DC2626; --info: #1856C9;
-  --success-bg: #EAF7EF; --warning-bg: #FEF5E7; --danger-bg: #FDECEC; --info-bg: #EBF1FC;
+  --success: #15803D; --warning: #B45309; --danger: #DC2626; --info: #0369A1;
+  --success-bg: #E7F6EC; --warning-bg: #FEF3E2; --danger-bg: #FDECEC; --info-bg: #E0F2FE;
   /* chữ: Be Vietnam Pro (thiết kế cho tiếng Việt) cho tiêu đề, Inter cho nội dung */
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-head: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -24,11 +36,11 @@
   /* khoảng cách (hệ 4/8px) */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 16px; --sp-4: 24px; --sp-5: 32px; --sp-6: 40px;
   /* bo góc */
-  --r-sm: 8px; --r-input: 10px; --r-card: 12px; --r-dialog: 16px; --r-panel: 18px;
-  /* bóng: chỉ dùng cho lớp nổi (menu, hộp thoại); thẻ thường dùng viền */
-  --shadow-1: 0 1px 2px rgba(15,23,42,.04);
-  --shadow-2: 0 8px 24px rgba(15,23,42,.08), 0 0 0 1px rgba(15,23,42,.04);
-  --focus: 0 0 0 3px rgba(24,86,201,.32);
+  --r-sm: 8px; --r-input: 10px; --r-card: 14px; --r-dialog: 18px; --r-panel: 20px;
+  /* bóng cho lớp nổi (menu, hộp thoại) */
+  --shadow-1: 0 1px 2px rgba(11,27,43,.05);
+  --shadow-2: 0 24px 60px -20px rgba(3,105,161,.35), 0 0 0 1px rgba(255,255,255,.7);
+  --focus: 0 0 0 3px rgba(3,105,161,.32);
   /* chuyển động: ngắn, easing "ra nhanh – dừng êm" (kiểu Linear / Vercel) */
   --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-in-out: cubic-bezier(.65, 0, .35, 1);
   --dur-1: 120ms; --dur-2: 180ms; --dur-3: 260ms;

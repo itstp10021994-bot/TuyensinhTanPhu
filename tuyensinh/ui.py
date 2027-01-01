@@ -1,7 +1,7 @@
 """Hệ thống thiết kế + thành phần giao diện dùng chung.
 
 Nguyên tắc:
-- Nhận diện Trường Tân Phú: navy #0B3B8C + một màu tương tác #1856C9, nền slate #F6F7F9, thẻ trắng; màu chỉ dùng để truyền đạt trạng thái.
+- Light Glassmorphism: xanh da trời #0369A1 trên nền gradient trời, kính mờ trắng (tối: gương graphite), thẻ trắng; màu chỉ dùng để truyền đạt trạng thái.
 - Trạng thái luôn có chữ đi kèm (không dựa vào màu), nhất quán giữa bảng, badge và biểu đồ.
 - Mỗi trang: tiêu đề + mô tả ngắn + vùng hành động bên phải; nội dung chia thành các khối.
 - Danh sách → chọn dòng → trang chi tiết (drill-in) cho bản ghi dài; biểu mẫu ngắn mở dạng hộp thoại.
@@ -41,11 +41,11 @@ except Exception:  # altair cũ: bỏ qua
 # Cùng giá trị với static/styles/tokens.css (CSS) — dùng cho biểu đồ, HTML sinh từ Python.
 TOKENS = {
     "brand": "#0B3B8C",
-    "primary": "#1856C9", "primary_hover": "#1248AD", "primary_light": "#EBF1FC",
-    "bg": "#F6F7F9", "surface": "#FFFFFF", "surface_2": "#F9FAFB",
-    "text": "#0F172A", "text_2": "#475569", "text_3": "#64748B",
-    "border": "#E2E8F0", "divider": "#EEF2F6",
-    "success": "#16A34A", "warning": "#D97706", "danger": "#DC2626", "info": "#1856C9",
+    "primary": "#0369A1", "primary_hover": "#075985", "primary_light": "#E0F2FE",
+    "bg": "#EEF6FC", "surface": "#FFFFFF", "surface_2": "#F5FAFE",
+    "text": "#0B1B2B", "text_2": "#3E5568", "text_3": "#536B80",
+    "border": "#D3E4F0", "divider": "#E4EFF7",
+    "success": "#15803D", "warning": "#B45309", "danger": "#DC2626", "info": "#0369A1",
 }
 # Màu trạng thái: tên màu theme của Streamlit (tự đổi theo sáng/tối) + mã hex ngữ nghĩa.
 # Luôn đi kèm biểu tượng + chữ — không truyền đạt trạng thái chỉ bằng màu.

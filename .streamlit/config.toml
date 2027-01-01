@@ -24,33 +24,33 @@ headingFontWeights = [700, 600, 600, 600, 600, 600]
 metricValueFontSize = "1.625rem"
 metricValueFontWeight = 600
 linkUnderline = false
-chartCategoricalColors = ["#1856C9", "#E08A00", "#1F9D55", "#7A8699", "#7C4DDB", "#D6336C"]
+chartCategoricalColors = ["#0284C7", "#E08A00", "#1F9D55", "#7A8699", "#7C4DDB", "#D6336C"]
 
 [theme.light]
-# Nhận diện Trường Tân Phú: xanh tương tác #1856C9, nền slate lạnh (tokens.css)
-primaryColor = "#1856C9"
-backgroundColor = "#F6F7F9"
+# Light Glassmorphism — xanh da trời (tokens.css); nền gradient vẽ bằng CSS
+primaryColor = "#0369A1"
+backgroundColor = "#F4FAFE"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#0F172A"
-borderColor = "#E2E8F0"
-dataframeHeaderBackgroundColor = "#F9FAFB"
-linkColor = "#1856C9"
+textColor = "#0B1B2B"
+borderColor = "#D3E4F0"
+dataframeHeaderBackgroundColor = "#F0F7FC"
+linkColor = "#0369A1"
 
 [theme.light.sidebar]
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F6F7F9"
-borderColor = "#E2E8F0"
+secondaryBackgroundColor = "#EEF6FC"
+borderColor = "#D3E4F0"
 
 [theme.dark]
-primaryColor = "#2F6FE4"
-backgroundColor = "#0F1115"
-secondaryBackgroundColor = "#171A20"
-textColor = "#E7E9EE"
-borderColor = "#272C35"
-dataframeHeaderBackgroundColor = "#1C2027"
-linkColor = "#7FADFF"
+primaryColor = "#3B5C82"
+backgroundColor = "#0F1218"
+secondaryBackgroundColor = "#181C24"
+textColor = "#ECEFF4"
+borderColor = "#2A303B"
+dataframeHeaderBackgroundColor = "#1C212B"
+linkColor = "#A9C4E6"
 
 [theme.dark.sidebar]
-backgroundColor = "#13161B"
-secondaryBackgroundColor = "#1C2027"
-borderColor = "#272C35"
+backgroundColor = "#11141A"
+secondaryBackgroundColor = "#1C212B"
+borderColor = "#2A303B"

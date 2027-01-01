@@ -23,18 +23,26 @@
 | Accessibility | Màu là tín hiệu duy nhất | Trạng thái luôn có chữ + biểu tượng; nhãn hiển thị cho mọi ô nhập; tương phản AA (kể cả chế độ tối); `aria-current` cho stepper; tôn trọng *reduced motion* |
 | Performance | File VEMIS (3.321 xã) dựng lại mỗi lần tương tác; mỗi phiên có bộ đệm riêng nên dễ thấy dữ liệu cũ | Tải file lazy; bộ đếm phiên bản dữ liệu dùng chung cho mọi người dùng, ghi xong là mọi phiên đọc lại |
 
-## Token (2.21.0 — nguồn: `static/styles/tokens.css`, `tokens_dark.css`, `ui.TOKENS`, `.streamlit/config.toml`)
+## Token (2.22.0 — nguồn: `static/styles/tokens.css`, `tokens_dark.css`, `ui.TOKENS`, `.streamlit/config.toml`)
 
-Định hướng: công cụ nội bộ làm việc hằng ngày, nhiều dữ liệu → **phẳng, dày đặc vừa phải, một màu
-tương tác**, nhận diện theo Trường Tân Phú (navy trên logo, chân trang, QR, biểu mẫu công khai).
+Định hướng: **Modern Enterprise + Apple Minimalist + Light Glassmorphism**. Tông sáng: xanh da trời sang
+trọng — nền gradient trời cố định, bề mặt kính trắng mờ. Tông tối: **gương** — graphite bóng, viền bạc,
+vệt phản chiếu ở mép trên, chân trang kim loại. Thanh chân trang tông sáng giữ navy của trường.
 
 | Vai trò | Sáng | Tối |
 |---|---|---|
-| Thương hiệu (dải chân trang, tiêu đề khung chi tiết, banner) | `#0B3B8C` | `#0B3B8C` |
-| Màu tương tác (nút chính, liên kết, tab đang chọn) | `#1856C9` | nút `#2F6FE4`, chữ `#5B95FF` |
-| Nền / bề mặt / bề mặt phụ | `#F6F7F9` / `#FFFFFF` / `#F9FAFB` | `#0F1115` / `#171A20` / `#1C2027` |
-| Viền / viền đậm (rê chuột) | `#E2E8F0` / `#CBD5E1` | `#272C35` / `#363C47` |
-| Chữ / phụ / mờ | `#0F172A` / `#475569` / `#64748B` (đều ≥ 4.5:1) | `#E7E9EE` / `#A9B1BF` / `#8A94A6` |
+| Màu tương tác (nút chính, liên kết, tab đang chọn) | `#0369A1` (chữ trắng 5.0:1) | nút `#3B5C82` (6.7:1), chữ nhấn `#A9C4E6` |
+| Nền trang | gradient `#B4DDF8 → #E4F1FA` | gradient graphite `#171B24 → #0C0E13` |
+| Kính (thẻ, ô chỉ số, bảng chính) | `rgba(255,255,255,.72)` + mép `rgba(255,255,255,.9)` | `rgba(18,21,28,.78)` + vệt sáng 7.5% + mép bạc 13% |
+| Chữ / phụ / mờ | `#0B1B2B` / `#3E5568` / `#536B80` | `#ECEFF4` / `#B3BCC9` / `#959FAE` |
+
+Gương (tối): viền crôm = `background: mặt padding-box, gradient crôm border-box` với viền 1px trong suốt;
+bóng soi `-webkit-box-reflect` chỉ cho ô chỉ số (Chrome/Edge/Safari, trình duyệt khác bỏ qua); nút chính mặt bạc
+chữ `#0B0F14` (14:1).
+
+Kính đục ≈ 72% (không phải 15–30% như mẫu glassmorphism thường) vì app dày số liệu — chữ luôn ≥ 4.5:1.
+`backdrop-filter` chỉ cho thanh trên, thanh bên, hộp thoại, menu — không cho từng thẻ (danh sách vài chục
+thẻ vẫn cuộn mượt). Máy bật *giảm độ trong suốt* hoặc trình duyệt không hỗ trợ → nền đặc.
 
 Trạng thái (dùng chung bảng, badge, biểu đồ): **Tư vấn** `#1856C9` · **Nộp hồ sơ** `#D97706` ·
 **Nhập học** `#16A34A` · **Rút hồ sơ** `#7A8699`; luôn kèm chữ / biểu tượng.

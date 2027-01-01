@@ -113,9 +113,9 @@ h1, h2, h3, .tp-title {letter-spacing: -0.018em;}
 .stApp :is(h1, h2, h3, h4) {text-wrap: balance;}
 .stApp p {text-wrap: pretty;}
 /* thanh đầu trang mờ kính */
-header[data-testid="stHeader"] {background: rgba(246,247,249,.8) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--border);}
+header[data-testid="stHeader"] {background: var(--glass-bar) !important;
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border-bottom: 1px solid var(--glass-edge);}
 [data-testid="stTopNavLinkContainer"] a {border-radius: 8px;}
 /* thanh bên trái: menu theo bộ phận */
 [data-testid="stSidebarNav"] [data-testid="stNavSectionHeader"] {font-size: .8rem;
@@ -130,11 +130,12 @@ header[data-testid="stHeader"] {background: rgba(246,247,249,.8) !important;
   {order: 0 !important;}
 .rc-overflow > .rc-overflow-item:has([data-testid="stTopNavSection"]) {order: 1 !important;}
 .rc-overflow > .rc-overflow-item-rest {order: 3 !important;}
-/* thẻ phẳng: nền trắng + viền mảnh (không đổ bóng); rê chuột chỉ đậm viền */
-[class*="st-key-tp_card_"], [data-testid="stMetric"] {background: var(--surface);
-  border: 1px solid var(--border) !important; border-radius: var(--r-card) !important;
-  box-shadow: none; transition: border-color var(--dur-2) var(--ease-out);}
-[class*="st-key-tp_card_"]:hover, [data-testid="stMetric"]:hover {border-color: var(--border-strong) !important;}
+/* thẻ kính: nền trắng mờ trên gradient trời, mép sáng, bóng xanh rất nhẹ; rê chuột mép chuyển xanh */
+[class*="st-key-tp_card_"], [data-testid="stMetric"] {background: var(--glass-bg);
+  border: 1px solid var(--glass-edge) !important; border-radius: var(--r-card) !important;
+  box-shadow: var(--glass-shadow);
+  transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);}
+[class*="st-key-tp_card_"]:hover, [data-testid="stMetric"]:hover {border-color: var(--glass-edge-hover) !important;}
 [class*="st-key-tp_card_"] {padding: 1rem 1.15rem;}
 /* thanh phân đoạn (một tổng chia nhiều phần) */
 .tp-seg-bar {display: flex; gap: 2px; height: var(--seg-h); border-radius: 6px; overflow: hidden;}
@@ -166,8 +167,8 @@ header[data-testid="stHeader"] {background: rgba(246,247,249,.8) !important;
 .bi-banner span {font-size: .85rem; opacity: .9;}
 /* dashboard báo cáo: dải ô số liệu lớn */
 .bi-dai {display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: .6rem;}
-.bi-o {background: var(--surface); border-radius: var(--r-card); padding: .6rem .9rem .65rem;
-  border: 1px solid var(--border); position: relative; overflow: hidden; min-width: 0;}
+.bi-o {background: var(--glass-bg); border-radius: var(--r-card); padding: .6rem .9rem .65rem;
+  border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); position: relative; overflow: hidden; min-width: 0;}
 /* chấm màu nhỏ góc phải thay cho sọc trái (gọn, vẫn phân biệt ô) */
 .bi-o::before {content: ""; position: absolute; right: .8rem; top: .8rem; width: 8px; height: 8px;
   border-radius: 50%; background: #2a78d6;}
@@ -207,10 +208,10 @@ header[data-testid="stHeader"] {background: rgba(246,247,249,.8) !important;
 [data-testid="stMetricValue"] {letter-spacing: -0.02em;}
 /* nút: phẳng, phản hồi bằng màu + nhấn nhẹ (không đổ bóng) */
 .stApp [data-testid="stBaseButton-primary"] {box-shadow: none;}
-.stApp [data-testid="stBaseButton-secondary"] {background: var(--surface); box-shadow: none;}
+.stApp [data-testid="stBaseButton-secondary"] {background: var(--glass-bg); box-shadow: none;}
 /* tab dạng "segmented control": tab đang chọn là ô trắng có viền mảnh */
 [data-testid="stTabs"] [role="tablist"] {gap: .15rem; padding: .2rem; margin-bottom: .5rem;
-  background: rgba(100,116,139,.10); border-radius: 10px; width: fit-content; max-width: 100%;
+  background: var(--glass-bg-2); border: 1px solid var(--glass-edge); border-radius: 12px; width: fit-content; max-width: 100%;
   overflow-x: auto; scrollbar-width: none;}
 [data-testid="stTabs"] [role="tablist"]::-webkit-scrollbar {display: none;}
 [data-testid="stTabs"] [role="tab"] {padding: .26rem .75rem !important; height: auto;
@@ -219,10 +220,10 @@ header[data-testid="stHeader"] {background: rgba(246,247,249,.8) !important;
 [data-testid="stTabs"] [role="tab"] p {font-size: .82rem; font-weight: 500; margin: 0;}
 [data-testid="stTabs"] [role="tab"] [data-testid="stIconMaterial"] {font-size: 1rem;}
 /* thẻ nổi: bảng chính của trang (vd bảng nhập đánh giá) */
-[class*="st-key-the_noi"] {background: var(--surface); border-radius: var(--r-card); padding: 1rem 1.1rem;
-  border: 1px solid var(--border); box-shadow: var(--shadow-1);}
+[class*="st-key-the_noi"] {background: var(--glass-bg); border-radius: var(--r-card); padding: 1rem 1.1rem;
+  border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow);}
 [class*="st-key-the_noi"] [data-testid="stDataFrame"] {box-shadow: none;}
-[data-testid="stTabs"] [role="tab"]:hover {background: rgba(255,255,255,.7); color: var(--text);}
+[data-testid="stTabs"] [role="tab"]:hover {background: rgba(255,255,255,.6); color: var(--text);}
 [data-testid="stTabs"] [role="tab"][aria-selected="true"] {background: var(--surface); color: var(--primary);
   box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgba(15,23,42,.05);}
 [data-testid="stTabs"] [role="tab"][aria-selected="true"] p {font-weight: 600;}
@@ -318,10 +319,10 @@ section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding-botto
 .stMainBlockContainer, [data-testid="stMainBlockContainer"] {padding-bottom: 4rem !important;}
 
 /* Sự kiện tuyển sinh: 3 ô bản in / phiếu giấy bằng nhau, nổi bật */
-[class*="st-key-sk_o_"] {background: linear-gradient(180deg, #F3F7FE 0%, var(--surface, #fff) 70%);
-  border: 1px solid #D5E2F7; border-radius: var(--r-card); padding: 14px 14px 12px;
+[class*="st-key-sk_o_"] {background: var(--glass-bg);
+  border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); border-radius: var(--r-card); padding: 14px 14px 12px;
   justify-content: space-between; transition: border-color var(--dur-2) var(--ease-out);}
-[class*="st-key-sk_o_"]:hover {border-color: #AFC6EE;}
+[class*="st-key-sk_o_"]:hover {border-color: var(--glass-edge-hover);}
 .tp-o-in {display: grid; grid-template-columns: 42px 1fr; column-gap: 10px; align-items: center;}
 .tp-o-in .ico {font-family: "Material Symbols Rounded"; grid-row: span 2; width: 42px; height: 42px; border-radius: 12px; display: flex;
   align-items: center; justify-content: center; font-size: 24px; color: #fff;
@@ -371,3 +372,39 @@ section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding-botto
 /* danh sách thẻ: bỏ khung ngoài (tránh "thẻ lồng thẻ"), chỉ giữ viền của từng thẻ */
 div[class*="st-key-cards_"] {border-color: transparent !important; background: transparent;
   padding-left: 0 !important; padding-right: .25rem !important;}
+
+/* ===== 2.22.0 — Light Glassmorphism =====
+   Nền gradient trời cố định; làm mờ nền (backdrop-filter) chỉ dùng cho lớp "nổi" ít và lớn:
+   thanh trên, thanh bên, hộp thoại, menu — không dùng cho từng thẻ để cuộn danh sách vẫn mượt. */
+.stApp {background: var(--app-bg) !important; background-attachment: fixed !important;}
+[data-testid="stAppViewContainer"], [data-testid="stMain"], .stMain, [data-testid="stBottom"] > div
+  {background: transparent !important;}
+section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div:first-child {
+  background: var(--glass-bar) !important; -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);}
+section[data-testid="stSidebar"] {border-right: 1px solid var(--glass-edge);}
+[data-testid="stPopoverBody"], div[data-baseweb="popover"] > div {
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);}
+div[role="dialog"] {border: 1px solid var(--glass-edge);}
+/* ô nhập: nền trắng đặc (đọc rõ khi gõ), viền cấu trúc */
+.stApp [data-baseweb="input"], .stApp [data-baseweb="select"] > div, .stApp [data-baseweb="textarea"] {
+  background-color: var(--surface);}
+/* bảng dữ liệu đặt trong khung kính */
+.stApp [data-testid="stDataFrame"] {border-radius: var(--r-input); overflow: hidden;
+  box-shadow: 0 0 0 1px var(--border);}
+/* nút chính: ánh sáng mảnh phía trên (cảm giác kính) */
+.stApp [data-testid="stBaseButton-primary"] {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 16px -8px rgba(3,105,161,.55);}
+.stApp [data-testid="stBaseButton-primary"]:hover {box-shadow: inset 0 1px 0 rgba(255,255,255,.3),
+  0 8px 20px -8px rgba(3,105,161,.65);}
+/* máy bật "giảm độ trong suốt" hoặc không hỗ trợ backdrop-filter: dùng nền đặc */
+@media (prefers-reduced-transparency: reduce) {
+  :root {--glass-bg: var(--surface); --glass-bg-2: var(--surface-2); --glass-bar: var(--surface);}
+  .stApp {background: var(--bg) !important;}
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {--glass-bar: var(--surface);}
+}
+/* nút phân đoạn đang chọn (tông sáng): nền xanh trời nhạt + viền xanh */
+[data-testid="stButtonGroup"] button[aria-checked="true"] {background: var(--primary-light) !important;}

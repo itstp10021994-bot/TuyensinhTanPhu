@@ -1,25 +1,83 @@
-/* Giao diện tối: chỉ nạp khi theme tối (bổ sung cho app.css). Màu lấy từ tokens_dark.css. */
-header[data-testid="stHeader"] {background: rgba(15,17,21,.78) !important;
-  border-bottom-color: var(--border);}
-[class*="st-key-the_noi"] {background: var(--surface); border-color: var(--border);
-  box-shadow: none;}
+/* Giao diện tối "gương": chỉ nạp khi theme tối (bổ sung cho app.css). Màu lấy từ tokens_dark.css. */
+header[data-testid="stHeader"] {border-bottom-color: var(--glass-edge);}
 .tp-seg-ds {color: var(--text-2);} .tp-seg-i b {color: var(--text);}
 .tq-todo {border-bottom-color: var(--divider);}
 .tq-todo .n {background: rgba(217,89,38,.22); color: #ffb08f;}
-.bi-o {background: var(--surface); border-color: var(--border);}
-.bi-o b {color: var(--text);} .bi-o .do {background: rgba(91,149,255,.18);}
+.bi-o b {color: var(--text);} .bi-o .do {background: rgba(169,196,230,.16);}
 .bi-o .do i {background: var(--primary);}
-[class*="st-key-tp_card_"], [data-testid="stMetric"] {background: var(--surface);
-  border-color: var(--border) !important; box-shadow: none;}
-.stApp [data-testid="stBaseButton-secondary"] {background: var(--surface-2);}
-.stApp [data-testid="stBaseButton-secondary"]:hover {background: #242933;}
+.stApp [data-testid="stBaseButton-secondary"] {background: var(--glass-bg);
+  border-color: var(--glass-edge);}
+.stApp [data-testid="stBaseButton-secondary"]:hover {background: rgba(255,255,255,.08);
+  border-color: var(--glass-edge-hover);}
 .stApp [data-testid="stSidebarNav"] a:hover {background: rgba(255,255,255,.05);}
-[data-testid="stTabs"] [role="tablist"] {background: rgba(255,255,255,.05);}
 [data-testid="stTabs"] [role="tab"] {color: var(--text-2);}
 [data-testid="stTabs"] [role="tab"]:hover {background: rgba(255,255,255,.06); color: var(--text);}
-[data-testid="stTabs"] [role="tab"][aria-selected="true"] {background: var(--surface-2); color: #FFFFFF;
-  box-shadow: 0 0 0 1px var(--border-strong);}
-.stApp ::-webkit-scrollbar-thumb {background: rgba(255,255,255,.18);}
-[class*="st-key-sk_o_"] {background: var(--surface); border-color: var(--border);}
-[class*="st-key-sk_o_"]:hover {border-color: var(--border-strong);}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {color: #FFFFFF;
+  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px var(--glass-edge);}
+.stApp ::-webkit-scrollbar-thumb {background: rgba(220,230,245,.2);}
 .bc-trong {border-color: var(--border-strong);}
+/* nút chính: mặt kim loại xanh bạc, vệt sáng phản chiếu */
+.stApp [data-testid="stBaseButton-primary"] {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 55%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 20px -10px rgba(0,0,0,.8);}
+.stApp [data-testid="stBaseButton-primary"]:hover {box-shadow: inset 0 1px 0 rgba(255,255,255,.34),
+  0 10px 24px -10px rgba(0,0,0,.85);}
+.stApp [data-testid="stDataFrame"] {box-shadow: 0 0 0 1px var(--glass-edge);}
+/* chân trang: thanh kim loại graphite bóng như gương */
+.tp-chan {background: linear-gradient(180deg, #4A5261 0%, #2A303B 22%, #171B22 62%, #0E1116 100%);
+  border-top-color: rgba(230, 238, 250, .28);
+  box-shadow: 0 -8px 22px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .32),
+    inset 0 -3px 0 rgba(0, 0, 0, .4), inset 0 10px 14px -10px rgba(255, 255, 255, .22);}
+/* nút phân đoạn / pills đang chọn: chữ bạc sáng (màu chính của theme tối quá đậm để làm chữ) */
+[data-testid="stButtonGroup"] button[aria-checked="true"] {color: var(--primary) !important;
+  border-color: rgba(169,196,230,.55) !important; background: rgba(169,196,230,.12) !important;}
+[data-testid="stButtonGroup"] button[aria-checked="true"] * {color: var(--primary) !important;}
+/* nhãn trạng thái (màu viết cho nền sáng): làm sáng lên để đọc rõ trên nền tối */
+.tp-pill {filter: brightness(1.75) saturate(1.1);}
+
+/* ===== 2.22.0 — hiệu ứng GƯƠNG ===== */
+/* thẻ, ô chỉ số, bảng chính, ô bản in: mặt gương đen + viền crôm (viền gradient bằng background-clip) */
+[class*="st-key-tp_card_"], [data-testid="stMetric"], .bi-o, [class*="st-key-the_noi"],
+[class*="st-key-sk_o_"], [class*="st-key-cards_"] [class*="st-key-card_"] {
+  border: 1px solid transparent !important;
+  background: var(--mirror-face) padding-box, var(--chrome-edge) border-box !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 18px 36px -22px rgba(0,0,0,.9) !important;}
+[class*="st-key-tp_card_"]:hover, [data-testid="stMetric"]:hover,
+[class*="st-key-cards_"] [class*="st-key-card_"]:hover {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 1px rgba(230,238,250,.18),
+    0 22px 40px -22px rgba(0,0,0,.95) !important;}
+/* bóng soi ngược như đặt trên mặt gương (Chrome, Edge, Safari; trình duyệt khác bỏ qua) */
+[data-testid="stMetric"], .bi-o {-webkit-box-reflect: below 3px var(--mirror-reflect);}
+/* chữ bạc kim loại cho số liệu lớn và tiêu đề trang */
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] div, .bi-o b, .tp-title {
+  background: var(--chrome-text); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: #E6EBF2;}
+/* nút chính: mặt gương bạc, chữ tối (tương phản > 10:1) */
+.stApp [data-testid="stBaseButton-primary"] {color: #0B0F14 !important; border: 1px solid #E8EDF4 !important;
+  background: linear-gradient(180deg, #FAFBFD 0%, #D9DFE8 46%, #AEB8C6 52%, #E3E8EF 100%) !important;
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0,0,0,.25), 0 10px 24px -12px rgba(0,0,0,.9) !important;}
+.stApp [data-testid="stBaseButton-primary"] * {color: #0B0F14 !important;}
+.stApp [data-testid="stBaseButton-primary"]:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E6EBF1 46%, #BCC5D2 52%, #EEF2F6 100%) !important;}
+/* thanh bên và thanh trên: tấm gương dọc có vệt sáng */
+section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div:first-child {
+  background: linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 30%,
+    rgba(255,255,255,0) 60%), rgba(12,14,19,.82) !important;}
+section[data-testid="stSidebar"] {border-right: 1px solid rgba(220,230,245,.22);
+  box-shadow: inset -1px 0 0 rgba(255,255,255,.06);}
+header[data-testid="stHeader"] {background: linear-gradient(180deg, rgba(255,255,255,.07),
+  rgba(255,255,255,0)), rgba(10,12,16,.7) !important; border-bottom-color: rgba(220,230,245,.18);}
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+  background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.05)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1px rgba(220,230,245,.18);}
+[data-testid="stSidebarNav"] a[aria-current="page"] span {color: #FFFFFF !important;}
+/* hộp thoại: tấm gương lớn */
+div[role="dialog"] {border: 1px solid transparent !important;
+  background: var(--mirror-face) padding-box, var(--chrome-edge) border-box !important;}
+@media (prefers-reduced-transparency: reduce) {
+  [data-testid="stMetric"], .bi-o {-webkit-box-reflect: unset;}
+}
+/* thẻ đang chọn trong danh sách: viền trái bạc sáng */
+[class*="st-key-cards_"] [class*="st-key-card_sel"] {box-shadow: inset 3px 0 0 #E6EBF2,
+  inset 0 1px 0 rgba(255,255,255,.22), 0 18px 36px -22px rgba(0,0,0,.9) !important;}

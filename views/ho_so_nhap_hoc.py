@@ -28,7 +28,7 @@ F = NHAP_HOC.get
 
 TT_COLOR = {"Đang nhập hồ sơ": "blue", "Đang đóng phí": "orange", "Đã đóng phí": "green",
             "Học tiếp": "violet", "Không học tiếp": "gray", "Rút hồ sơ": "red"}
-TT_HEX = {"Đang nhập hồ sơ": "#1856C9", "Đang đóng phí": "#D97706", "Đã đóng phí": "#16A34A",
+TT_HEX = {"Đang nhập hồ sơ": "#0284C7", "Đang đóng phí": "#D97706", "Đã đóng phí": "#16A34A",
           "Học tiếp": "#7C4DDB", "Không học tiếp": "#7A8699", "Rút hồ sơ": "#DC2626"}
 DANG_HOC = "Đang theo học"  # bộ lọc mặc định: bỏ HS đã rút / không học tiếp
 

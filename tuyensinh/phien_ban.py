@@ -8,6 +8,17 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.22.0", "01/01/2027", "Giao diện Light Glassmorphism: sáng xanh da trời, tối gương", [
+        "Tông sáng: nền gradient xanh da trời, thẻ / ô chỉ số / bảng là kính trắng mờ có mép sáng, "
+        "thanh trên và thanh bên kính mờ; nút chính xanh trời #0369A1 có ánh sáng mảnh.",
+        "Tông tối \"gương\": nền đen bóng có dải sáng chéo; thẻ, ô chỉ số, hộp thoại là mặt gương "
+        "đen viền crôm (bạc sáng – tối như kim loại đánh bóng) có vệt phản chiếu chéo; ô chỉ số có "
+        "bóng soi ngược bên dưới; số liệu và tiêu đề chữ bạc; nút chính mặt gương bạc chữ tối "
+        "(tương phản 14:1); thanh bên, thanh trên, chân trang kim loại graphite.",
+        "Kính đủ đục để chữ luôn đạt tương phản WCAG AA; tự chuyển nền đặc khi máy bật giảm độ "
+        "trong suốt. Nút phân đoạn đang chọn và nhãn trạng thái đọc rõ ở tông tối.",
+        "Chỉ đổi giao diện — nghiệp vụ, dữ liệu, phân quyền và biểu mẫu gửi phụ huynh giữ nguyên.",
+    ]),
     ("2.21.1", "01/01/2027", "Rà soát khả năng tiếp cận theo bộ quy tắc UI/UX", [
         "Không còn chữ nhỏ hơn 12px (nhãn trạng thái, tên nhóm menu, chân thanh bên, số liệu "
         "báo cáo, thanh bản quyền trên điện thoại).",
