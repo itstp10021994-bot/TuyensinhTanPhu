@@ -623,14 +623,8 @@ def chan_trang():
 
 
 def chan_thanh_ben():
-    """Chân thanh bên: người đang dùng (chữ cái đầu, họ tên, vai trò); bản quyền ở chan_trang()."""
-    tk = st.session_state.get("tk") or {}
-    ten = current_user() or "Chưa đăng nhập"
-    vai = tk.get("VaiTro") or ("Microsoft 365" if ten != "Chưa đăng nhập" else "")
-    chu = "".join(w[0] for w in ten.split()[-2:]).upper() or "?"
-    with st.sidebar:
-        st.html(f'<div class="tp-side-user"><span class="av" aria-hidden="true">{escape(chu)}'
-                f'</span><span class="ten"><b>{escape(ten)}</b><em>{escape(vai)}</em></span></div>')
+    """Chân trang (bản quyền). Từ 2.33.0 menu nằm ngang trên cùng, không còn thanh bên: người
+    đang dùng xem ở nút tài khoản trên thanh công cụ."""
     chan_trang()
 
 

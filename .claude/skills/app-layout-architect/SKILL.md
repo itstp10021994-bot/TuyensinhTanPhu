@@ -40,7 +40,7 @@ mặc định hợp lý và giải thích). Trả lời bằng tiếng Việt. K
 
 ## 2. Bố cục — Sidebar · Topbar · Dashboard · Data Table · Form · Detail Panel
 
-- Sidebar nhóm theo nghiệp vụ (`app.py` `_NHOM`), topbar = năm học + người dùng + đổi tông + tải lại.
+- Menu ngang trên cùng (`st.navigation(position="top")`, nhóm theo nghiệp vụ `app.py` `_NHOM`, mỗi nhóm thả xuống) — không còn thanh bên; bên phải thanh trên = năm học + người dùng + đổi tông + tải lại.
 - Trang danh sách: tiêu đề (`ui.page_header`) → thanh phân đoạn có số đếm → ô tìm + Bộ lọc (popover)
   + Thẻ / Bảng → danh sách (`ui.card_list`) hoặc bảng chọn nhiều (`ui.bang_chon`).
 - Thẻ: thao tác thường dùng đặt **ngay trên thẻ** (key `nhanh_*`), thao tác hiếm / nguy hiểm trong ⋯.

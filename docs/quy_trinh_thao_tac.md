@@ -49,7 +49,7 @@ giữ nguyên tình trạng (đóng nốt phí không đưa em về Hoàn tất 
 | Thu cùng giấy tờ cho nhiều em | Bảng → tick → Thu giấy tờ → chọn giấy tờ → Ghi nhận | 3 + tick |
 | Nhắc em quá hạn bổ sung | Tổng quan → *Cần xử lý* → **Quá hạn bổ sung giấy tờ** → mở sẵn danh sách | 1 |
 
-**Menu** (theo hành trình): Tổng quan · **Tuyển sinh** (Data tuyển sinh, Sự kiện tuyển sinh) ·
+**Menu ngang trên cùng** (2.33.0, thay thanh bên trái; mỗi nhóm là danh sách thả xuống; điện thoại: nút » ở góc trái): Tổng quan · **Tuyển sinh** (Data tuyển sinh, Sự kiện tuyển sinh) ·
 **Học sinh** (Hồ sơ nhập học, Email phụ huynh, Nội trú) · **Phân tích** (Báo cáo, Xu hướng) ·
 **Hệ thống** (Giấy tờ cần thu, Cài đặt & đồng bộ).
 

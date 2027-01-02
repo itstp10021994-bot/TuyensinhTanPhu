@@ -239,7 +239,8 @@ _FILE = {"home": "trang_chu", "ts": "data_tuyen_sinh", "sk": "su_kien", "nh": "h
          "nt": "noi_tru", "bc": "bao_cao", "cd": "cai_dat"}
 # liên kết giữa các trang chỉ hiện khi tài khoản được vào trang đích (ui.page_link)
 S["_trang_duoc_vao"] = {f"views/{_FILE[k]}.py" for k in P if P[k] in _pages}
-# Thanh bên trái, nhóm theo bộ phận (nhóm không có trang được phép thì ẩn)
+# Menu ngang trên cùng (2.33.0, trước là thanh bên trái), nhóm theo hành trình — mỗi nhóm là một
+# danh sách thả xuống; nhóm không có trang được phép thì ẩn. Điện thoại: Streamlit tự gom vào ☰.
 _NHOM = [("", ["home"]), ("Tuyển sinh", ["ts", "sk"]), ("Học sinh", ["nh", "em", "nt"]),
          ("Phân tích", ["bc", "xh"]), ("Hệ thống", ["gt", "cd"])]
 _nav = {}
@@ -247,7 +248,7 @@ for _ten, _ks in _NHOM:
     _ds = [P[k] for k in _ks if P[k] in _pages]
     if _ds:
         _nav[_ten] = _ds
-pg = st.navigation(_nav, position="sidebar", expanded=True)
+pg = st.navigation(_nav, position="top")
 # tải trước (nền) dữ liệu của các trang được vào -> chuyển trang không phải chờ SharePoint
 from tuyensinh.schema import (GIAY_TO as _GT, NHAP_HOC as _NH, NOI_TRU_DANH_GIA as _NTD,
                               NOI_TRU_PHONG as _NTP, TUYEN_SINH as _TS)

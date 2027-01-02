@@ -8,6 +8,13 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.33.0", "02/01/2027", "Menu ngang trên cùng, bỏ thanh bên", [
+        "Các mục menu (Tổng quan · Tuyển sinh · Học sinh · Phân tích · Hệ thống) chuyển lên thanh "
+        "trên cùng, cạnh logo; mỗi nhóm bấm vào là thả xuống các trang. Bỏ thanh bên trái nên nội "
+        "dung rộng hơn (thêm một cột thẻ trên màn hình rộng).",
+        "Tên người đang đăng nhập xem ở nút tài khoản góc phải thanh trên. Điện thoại: menu mở bằng "
+        "nút » ở góc trái.",
+    ]),
     ("2.32.3", "02/01/2027", "Giao diện gọn cho màn hình 16:9", [
         "Bỏ khoảng trống thừa ở đầu mọi trang (nội dung bắt đầu ngay dưới thanh trên cùng) và giữa "
         "ô tìm kiếm với danh sách thẻ.",
