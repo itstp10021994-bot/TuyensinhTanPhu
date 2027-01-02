@@ -86,7 +86,7 @@ nên có thể quay lại từng phần:
       (dashboard + Trình chiếu), Cài đặt mở bình thường.
 - [ ] Lưu thử một hồ sơ → Cài đặt → Nhật ký hoạt động có dòng mới.
 - [ ] Tài khoản không phải Quản trị không thấy nút **Xóa liên hệ**.
-- [ ] `pytest` chạy đủ (178 bài) trước khi đẩy mã mới.
+- [ ] `pytest` chạy đủ (185 bài) trước khi đẩy mã mới.
 - [ ] Thêm một mục mới lên đầu `tuyensinh/phien_ban.py` (số phiên bản lớn hơn bản trước); phiên bản
   ở chân trang và tab Cài đặt → Lịch sử phiên bản tự lấy theo mục này.
 
@@ -99,3 +99,18 @@ nên có thể quay lại từng phần:
 - `requirements-dev.txt`: thêm pytest, ruff, shapely (chỉ cho kiểm thử / script), không cài trên Cloud.
 - GitHub Actions **Kiểm thử** (`.github/workflows/kiem-thu.yml`) tự chạy lint + toàn bộ pytest mỗi
   lần đẩy code / mở pull request. Đỏ = không đưa lên bản chạy thật.
+
+
+## Sao lưu định kỳ (2.34.0)
+
+- App lưu file `SaoLuu_TuyenSinh_<ngày>_<giờ>.xlsx` vào thư viện tài liệu SharePoint, thư mục
+  `Shared Documents/SaoLuu_TuyenSinh` (đổi bằng secret `SAO_LUU_THU_MUC`), giữ 12 bản
+  (`SAO_LUU_GIU`), chu kỳ 7 ngày (`SAO_LUU_NGAY`). Tải lên qua chính flow Power Automate của app
+  (body `{"$content-type", "$content"}` = nội dung nhị phân).
+- Lịch hằng tuần: workflow `.github/workflows/sao-luu.yml` (00:23 thứ Hai giờ VN). Cần tạo secret
+  repo **STREAMLIT_SECRETS** = dán nguyên nội dung Secrets của app trên Streamlit Cloud (GitHub →
+  Settings → Secrets and variables → Actions). Chưa có secret thì workflow bỏ qua. File sao lưu
+  không lưu trên GitHub.
+- Dự phòng: Quản trị mở app khi bản mới nhất đã quá 7 ngày → app tự sao lưu ở nền.
+- Lần đầu: Cài đặt → Sao lưu → **Sao lưu ngay** để kiểm tra flow tải file lên được (nếu báo lỗi,
+  dùng **Tải file sao lưu về máy** và kiểm tra flow có cho phép POST tới `_api/web/.../Files/add`).

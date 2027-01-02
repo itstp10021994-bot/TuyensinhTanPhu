@@ -97,7 +97,8 @@ def _base_storage() -> Storage:
 
 class _UserStorage:
     """Kho dữ liệu của phiên làm việc: mỗi lần ghi Data tuyển sinh / Hồ sơ nhập học tự lưu
-    tên người thao tác (tài khoản Microsoft 365 đăng nhập) vào cột Người cập nhật."""
+    tên người thao tác (tài khoản Microsoft 365 đăng nhập) vào cột Người cập nhật, và (2.34.0) ghi
+    Lịch sử sửa hồ sơ — trường nào đổi từ gì sang gì (ghi nền, lỗi không chặn thao tác)."""
 
     def __init__(self, base: Storage, user: str):
         self._base, self._user = base, user
@@ -112,27 +113,87 @@ class _UserStorage:
             data = {**data, "NguoiCapNhat": self._user}
         return data
 
+    def _cu(self, list_name, item_id) -> dict | None:
+        from . import lich_su
+
+        if list_name not in lich_su.THEO_DOI:
+            return None
+        cu = _ban_ghi_dem(list_name, item_id)
+        if cu is None:
+            try:
+                cu = self._base.get_item(list_name, item_id)
+            except Exception:
+                log.debug("Không đọc được bản cũ để ghi lịch sử", exc_info=True)
+        return dict(cu) if cu else None
+
     # Mỗi lần ghi cập nhật luôn dòng đó trong bộ nhớ đệm (không tải lại cả list từ SharePoint)
     def create_item(self, list_name, data):
         rec = self._base.create_item(list_name, self._stamp(list_name, data))
         _ghi_dem(list_name, rec)
+        ghi_lich_su(list_name, rec.get("id"), "Tạo", None, rec, rec)
         return rec
 
-    def update_item(self, list_name, item_id, data):
+    def update_item(self, list_name, item_id, data, _hanh_dong: str = "Sửa"):
         data = self._stamp(list_name, data)
         cu = _ban_ghi_dem(list_name, item_id)
+        truoc = self._cu(list_name, item_id) if cu is None else dict(cu)
         if cu is not None and hasattr(self._base, "cap_nhat_nhanh"):
             # Power Automate: ghi rồi ghép với bản đang có (bớt 1 lần đọc lại qua flow)
             rec = self._base.cap_nhat_nhanh(list_name, item_id, data, cu)
         else:
             rec = self._base.update_item(list_name, item_id, data)
         _ghi_dem(list_name, rec, item_id)
+        if truoc is not None:
+            ghi_lich_su(list_name, item_id, _hanh_dong, truoc, data, rec)
         return rec
 
     def delete_item(self, list_name, item_id):
+        truoc = self._cu(list_name, item_id)
         out = self._base.delete_item(list_name, item_id)
         _ghi_dem(list_name, None, item_id)
+        if truoc is not None:
+            ghi_lich_su(list_name, item_id, "Xóa", truoc, None, truoc)
         return out
+
+
+_LS_POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="lich_su")  # ghi lần lượt
+
+
+def ghi_lich_su(list_name: str, item_id, hanh_dong: str, cu: dict | None, moi: dict | None,
+                ban_ghi: dict | None) -> None:
+    """Ghi một dòng Lịch sử sửa hồ sơ ở nền (chỉ Data tuyển sinh / Hồ sơ nhập học). List chưa tạo
+    thì bỏ qua cho tới lần tải lại dữ liệu (Quản trị tạo ở Cài đặt → Lịch sử sửa hồ sơ)."""
+    from . import lich_su
+    from .schema import LICH_SU_HS
+
+    ld = lich_su.THEO_DOI.get(list_name)
+    store = _data_store()
+    if ld is None or store.get("lich_su_tat"):
+        return
+    tk = (st.session_state.get("tk") or {}) if _co_phien() else {}
+    d = lich_su.dong(list_name, item_id, hanh_dong, lich_su.so_sanh(ld, cu, moi),
+                     ban_ghi or {}, current_user() if _co_phien() else "", tk.get("VaiTro", ""))
+    if d is None:
+        return
+
+    def ghi():
+        try:
+            _ghi_dem(LICH_SU_HS.name, _base_storage().create_item(LICH_SU_HS.name, d))
+        except Exception as e:  # list chưa có: tắt tới lần tải lại
+            if "does not exist" in str(e) or "no such" in str(e).lower():
+                store["lich_su_tat"] = True
+            else:
+                log.warning("Không ghi được lịch sử sửa hồ sơ", exc_info=True)
+
+    _LS_POOL.submit(ghi)
+
+
+def _co_phien() -> bool:
+    try:
+        from streamlit.runtime.scriptrunner import get_script_run_ctx
+        return get_script_run_ctx() is not None
+    except Exception:
+        return False
 
 
 def storage() -> Storage:
@@ -350,6 +411,7 @@ def refresh():
     with store["lock"]:
         store["lists"].clear()
     store.pop("nhat_ky_tat", None)
+    store.pop("lich_su_tat", None)
     invalidate()
     st.toast("Đã tải lại dữ liệu mới nhất từ SharePoint", icon=":material/refresh:")
 

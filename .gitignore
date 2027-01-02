@@ -13,3 +13,7 @@ data_tuyensinh*.xlsx
 # File Excel / dữ liệu học sinh tải lên để xử lý — không đưa lên git
 *.xls
 /*.xlsx
+
+# Bản sao lưu cục bộ (có dữ liệu học sinh) — không commit
+sao_luu/
+SaoLuu_TuyenSinh_*.xlsx

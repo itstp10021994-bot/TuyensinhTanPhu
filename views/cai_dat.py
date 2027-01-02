@@ -4,7 +4,7 @@ import hmac
 import pandas as pd
 import streamlit as st
 
-from tuyensinh import config, importer, services, tai_khoan, ui
+from tuyensinh import config, importer, services, tai_khoan, ui, ui_quan_tri
 from tuyensinh import noi_tru as NT
 from tuyensinh.schema import (ALL_LISTS, NHAP_DUOC, NHAT_KY, GIAY_TO, NHAP_HOC, NOI_TRU_DANH_GIA,
                               NOI_TRU_PHONG, QUYEN_MAC_DINH, TAI_KHOAN, TRANG, TUYEN_SINH, VAI_TRO)
@@ -164,9 +164,10 @@ with _k[3]:
               width="stretch", help="Đọc lại toàn bộ list từ SharePoint")
     st.caption("Sửa thẳng trên SharePoint sẽ hiện lên app sau tối đa 10 phút, hoặc bấm nút này.")
 
-tab_tk, tab_dl, tab_dm, tab_nk, tab_pb, tab_kn = st.tabs([
+tab_tk, tab_dl, tab_dm, tab_nk, tab_ls, tab_sl, tab_pb, tab_kn = st.tabs([
     ":material/manage_accounts: Tài khoản & phân quyền", ":material/swap_vert: Nhập / xuất dữ liệu",
     ":material/checklist: Danh mục", ":material/history: Nhật ký hoạt động",
+    ":material/manage_history: Lịch sử sửa hồ sơ", ":material/backup: Sao lưu",
     ":material/new_releases: Lịch sử phiên bản", ":material/cloud_sync: Kết nối SharePoint"],
                                         key="cd_tab", on_change="rerun")
 
@@ -456,6 +457,12 @@ with tab_dm:
 # ------------------------------------------------------------------ nhật ký
 with tab_nk:
     render_nhat_ky()
+
+# ------------------------------------------------------------------ lịch sử sửa hồ sơ · sao lưu
+with tab_ls:
+    ui_quan_tri.render_lich_su()
+with tab_sl:
+    ui_quan_tri.render_sao_luu()
 
 # ------------------------------------------------------------------ lịch sử phiên bản
 with tab_pb:

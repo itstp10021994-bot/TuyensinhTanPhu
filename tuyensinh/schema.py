@@ -419,9 +419,27 @@ CAP_NHAT_EMAIL = ListDef(
     ),
 )
 
+# Lịch sử sửa hồ sơ (2.34.0): mỗi lần lưu Data tuyển sinh / Hồ sơ nhập học ghi một dòng — trường nào
+# đổi từ gì sang gì, ai đổi, lúc nào (chỉ Quản trị xem; khôi phục giá trị cũ được)
+LICH_SU_HS = ListDef(
+    name="LichSu_SuaHoSo",
+    title="Lịch sử sửa hồ sơ (trường nào đổi từ gì sang gì)",
+    fields=(
+        Field("ThoiGian", "Thời gian"),
+        Field("NguoiDung", "Người sửa"),
+        Field("VaiTro", "Vai trò"),
+        Field("DanhSach", "Danh sách"),
+        Field("HoSoID", "Mã hồ sơ"),
+        Field("HoTen", "Họ tên HS"),
+        Field("HanhDong", "Hành động"),
+        Field("SoTruong", "Số trường đổi"),
+        Field("ThayDoi", "Thay đổi (JSON)", NOTE),
+    ),
+)
+
 # list có file mẫu nhập Excel (nhật ký do app tự ghi, không nhập tay)
 NHAP_DUOC = (TUYEN_SINH, NHAP_HOC, GIAY_TO, TAI_KHOAN, NOI_TRU_PHONG, NOI_TRU_DANH_GIA)
-ALL_LISTS = NHAP_DUOC + (NHAT_KY, RUT_HO_SO, CAP_NHAT_EMAIL)
+ALL_LISTS = NHAP_DUOC + (NHAT_KY, RUT_HO_SO, CAP_NHAT_EMAIL, LICH_SU_HS)
 
 
 # Cột của Data_NhapHoc không có trong biểu mẫu VEMIS (chỉ dùng trong app / SharePoint)

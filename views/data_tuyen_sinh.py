@@ -8,7 +8,7 @@ from html import escape
 import pandas as pd
 import streamlit as st
 
-from tuyensinh import services, ui, ui_rut_ho_so
+from tuyensinh import services, ui, ui_quan_tri, ui_rut_ho_so
 from tuyensinh.schema import (CHE_DO, KHOI, NGUON, NGUON_SU_KIEN, NHAP_HOC, TRANG_THAI,
                               TUYEN_SINH)
 
@@ -386,6 +386,7 @@ def render_right(item_id: str | None):
                    ("Cập nhật", ui.fmt_date(rec.get("Modified")))])
 
     khoa.__exit__(None, None, None)
+    ui_quan_tri.xem_ho_so(TUYEN_SINH.name, item_id)  # chỉ Quản trị thấy
     save_bottom = False
     if sua:
         b1, b2 = st.columns([3, 1])

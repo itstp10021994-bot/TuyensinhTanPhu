@@ -8,6 +8,18 @@ from __future__ import annotations
 
 # (phiên bản, ngày phát hành dd/mm/yyyy, tiêu đề, các thay đổi) — mới nhất trước
 LICH_SU: list[tuple[str, str, str, list[str]]] = [
+    ("2.34.0", "02/01/2027", "Quản trị: Lịch sử sửa hồ sơ và Sao lưu định kỳ", [
+        "Lịch sử sửa hồ sơ (Cài đặt → Lịch sử sửa hồ sơ): mỗi lần lưu Data tuyển sinh / Hồ sơ nhập "
+        "học — kể cả thao tác hàng loạt — app tự ghi ai sửa, lúc nào, trường nào đổi từ gì sang "
+        "gì. Lọc theo danh sách, người sửa, hành động, khoảng ngày; tìm theo tên học sinh / giá trị; "
+        "tải Excel.",
+        "Khôi phục giá trị cũ: tick một dòng → Khôi phục (chỉ đổi đúng trường đó, có ghi lại).",
+        "Trong cửa sổ hồ sơ, Quản trị thấy mục Lịch sử sửa của riêng hồ sơ đó.",
+        "Sao lưu (Cài đặt → Sao lưu): toàn bộ dữ liệu ra một file Excel (không chép mật khẩu), lưu "
+        "vào thư viện tài liệu SharePoint, giữ 12 bản mới nhất; Sao lưu ngay / Tải về máy.",
+        "Tự sao lưu mỗi 7 ngày: lịch GitHub hằng tuần (cần secret STREAMLIT_SECRETS) và dự phòng "
+        "khi Quản trị mở app lúc đã đến hạn.",
+    ]),
     ("2.33.0", "02/01/2027", "Menu ngang trên cùng, bỏ thanh bên", [
         "Các mục menu (Tổng quan · Tuyển sinh · Học sinh · Phân tích · Hệ thống) chuyển lên thanh "
         "trên cùng, cạnh logo; mỗi nhóm bấm vào là thả xuống các trang. Bỏ thanh bên trái nên nội "

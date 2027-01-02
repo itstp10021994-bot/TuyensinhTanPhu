@@ -1,0 +1,45 @@
+# Sao lưu định kỳ: mỗi tuần đọc toàn bộ list SharePoint qua flow Power Automate của app và lưu một
+# file Excel vào thư viện tài liệu SharePoint của trường (giữ 12 bản mới nhất). File có dữ liệu học
+# sinh nên KHÔNG lưu trong GitHub (không commit, không artifact).
+# Cần một secret của repo: STREAMLIT_SECRETS = toàn bộ nội dung Secrets của app trên Streamlit Cloud
+# (Settings → Secrets and variables → Actions → New repository secret). Chưa có -> bỏ qua.
+# Chạy tay: tab Actions → "Sao lưu dữ liệu" → Run workflow.
+name: Sao lưu dữ liệu
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 17 * * 0"   # 00:23 thứ Hai giờ Việt Nam (17:23 UTC Chủ nhật)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sao-luu
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Cài thư viện
+        run: pip install -r requirements.txt
+      - name: Sao lưu lên SharePoint
+        env:
+          STREAMLIT_SECRETS: ${{ secrets.STREAMLIT_SECRETS }}
+        run: |
+          if [ -z "$STREAMLIT_SECRETS" ]; then
+            echo "Chưa có secret STREAMLIT_SECRETS — bỏ qua sao lưu."
+            exit 0
+          fi
+          mkdir -p .streamlit
+          printf '%s' "$STREAMLIT_SECRETS" > .streamlit/secrets.toml
+          python -m tuyensinh.sao_luu
+          rm -f .streamlit/secrets.toml

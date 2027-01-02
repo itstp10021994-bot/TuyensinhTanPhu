@@ -14,7 +14,8 @@ from html import escape
 import pandas as pd
 import streamlit as st
 
-from tuyensinh import bien_nhan, config, export_vemis, importer, services, ui, ui_rut_ho_so
+from tuyensinh import (bien_nhan, config, export_vemis, importer, services, ui, ui_quan_tri,
+                       ui_rut_ho_so)
 from tuyensinh.schema import (G_CHUNG, G_DIACHI, G_GIADINH, G_GIAYTO, G_HOCPHI, G_HOCTAP,
                               G_KHANCAP, G_LIENLAC, G_MON, G_NGANHANG, GIAY_TO_NHAP_HOC, MON_HOC,
                               NHAP_HOC, NOI_TRU_PHONG, TINH_TRANG_HS, TUYEN_SINH)
@@ -981,6 +982,8 @@ def render_right(item_id: str | None):
     save_bottom = bar[3].button("Lưu hồ sơ", type="secondary" if thu_tuc else "primary",
                                 icon=":material/save:", key="save_bot", width="stretch")
 
+    if not new:
+        ui_quan_tri.xem_ho_so(NHAP_HOC.name, item_id)  # chỉ Quản trị thấy
     confirmed = S.pop("_nh_dup_ok", False)
     if save_top or save_bottom or confirmed:
         values["NamHoc"] = values.get("NamHoc") or nam_hoc

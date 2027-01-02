@@ -328,6 +328,12 @@ try:
 
         ui.preload(TUYEN_SINH, NHAP_HOC, GIAY_TO, optional=(GIAY_TO,))
     ui.apply_giay_to()
+    try:  # dự phòng cho lịch sao lưu GitHub: Quản trị mở app khi đã quá hạn -> tự sao lưu ở nền
+        from tuyensinh import ui_quan_tri
+
+        ui_quan_tri.tu_sao_luu()
+    except Exception:
+        log.warning("Không kiểm tra được lịch sao lưu", exc_info=True)
     pg.run()
 except Exception as e:  # lỗi kết nối SharePoint, cấu hình...
     if type(e).__name__ in ("StopException", "RerunException", "RerunData"):
